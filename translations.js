@@ -15,6 +15,7 @@ const TRANSLATIONS = {
     nav_competencies: "Competencies",
     nav_credentials: "Credentials & Education",
     nav_credentials_short: "Credentials",
+    nav_mcp: "MCP",
     nav_contact: "Contact",
 
     // Sidebar Bio & Identity
@@ -114,6 +115,10 @@ const TRANSLATIONS = {
     edu_2: "<strong>M.A. International Relations</strong> &middot; Corvinus University of Budapest",
     edu_3: "<strong>B.S. Security &amp; Defense Policy</strong> &middot; Zrínyi Miklós National Defence University",
 
+    // Section 5: Live MCP Server
+    section_mcp: "MCP Server",
+    section_mcp_subtitle: "Live AI Agent Interface",
+
     // Section 5: Contact
     section_contact: "Contact",
     contact_badge: "Direct Inquiries · Open to Opportunities",
@@ -159,6 +164,7 @@ const TRANSLATIONS = {
     nav_competencies: "Kompetenzen",
     nav_credentials: "Qualifikationen & Ausbildung",
     nav_credentials_short: "Qualifikationen",
+    nav_mcp: "MCP",
     nav_contact: "Kontakt",
 
     // Seitenleiste Bio & Identität
@@ -258,6 +264,10 @@ const TRANSLATIONS = {
     edu_2: "<strong>M.A. Internationale Beziehungen</strong> &middot; Corvinus-Universität Budapest",
     edu_3: "<strong>B.S. Sicherheits- und Verteidigungspolitik</strong> &middot; Nationale Verteidigungsuniversität Zrínyi Miklós",
 
+    // Abschnitt 5: Live MCP Server
+    section_mcp: "MCP-Server",
+    section_mcp_subtitle: "Live KI-Agenten-Schnittstelle",
+
     // Abschnitt 5: Kontakt
     section_contact: "Kontakt",
     contact_badge: "Direkte Anfragen · Offen für neue Möglichkeiten",
@@ -303,6 +313,7 @@ const TRANSLATIONS = {
     nav_competencies: "Kompetenciák",
     nav_credentials: "Képesítések & Tanulmányok",
     nav_credentials_short: "Képesítések",
+    nav_mcp: "MCP",
     nav_contact: "Kapcsolat",
 
     // Oldalsáv Bio & Identitás
@@ -401,6 +412,10 @@ const TRANSLATIONS = {
     edu_1: "<strong>Junior Java Programozó</strong> &middot; Braining Hub Budapest (5 hónapos intenzív képzés)",
     edu_2: "<strong>M.A. Nemzetközi Kapcsolatok</strong> &middot; Budapesti Corvinus Egyetem",
     edu_3: "<strong>B.S. Biztonság- és Védelempolitika</strong> &middot; Zrínyi Miklós Nemzetvédelmi Egyetem",
+
+    // 5. szakasz: Élő MCP Szerver
+    section_mcp: "MCP Szerver",
+    section_mcp_subtitle: "Élő AI-ügynök interfész",
 
     // 5. szakasz: Kapcsolat
     section_contact: "Kapcsolat",

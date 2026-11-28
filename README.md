@@ -14,8 +14,21 @@ Features three curated responsive design variants and a live, grounded **AI Care
 
 ---
 
-## 🤖 AI Career Assistant
+## 🤖 AI Career Assistant & Live Remote MCP Server
 
+### 1. Live Remote MCP Server (`/mcp`)
+The portfolio itself acts as a zero-dependency **Model Context Protocol (MCP)** Streamable HTTP server (`mcp_server.py`, mounted in `server.py` at `/mcp`) backed by [`shared/knowledge-base.json`](shared/knowledge-base.json):
+- **Tools:** `get_profile`, `get_experience`, `get_skills`, `check_availability`, `ask_about_geza`, `send_inquiry` (rate-limited, with `dry_run` preview)
+- **Resources:** `geza://profile`, `geza://resume`, `geza://faq`
+- **Prompts:** `evaluate_candidate_fit`, `draft_recruiter_outreach`
+- **Interactive Demo:** Embedded live MCP Playground & external client connector (Claude, ChatGPT, Gemini CLI, Cursor, cURL) via [`shared/mcp-demo.js`](shared/mcp-demo.js).
+
+### 2. AI Search & Agent Discovery (GEO/AEO)
+- [`llms.txt`](llms.txt) & [`llms-full.txt`](llms-full.txt) — Clean LLM-optimized resume summaries
+- [`.well-known/agent.json`](.well-known/agent.json) & [`.well-known/mcp.json`](.well-known/mcp.json) — A2A Agent Card & MCP manifest
+- [`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml), and Schema.org JSON-LD (`ProfilePage`, `Person`, `WebAPI`) in [`index.html`](index.html)
+
+### 3. Embedded AI Career Assistant
 Directly embedded in the left sidebar below the navigation:
 - **Prominent Search-Like Input:** Enlarged gradient-bordered input with soft drop shadow.
 - **Animated 3D Thinking Orb:** Multi-layered luminous fluid orb simulating real-time processing.

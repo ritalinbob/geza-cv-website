@@ -83,9 +83,12 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.setAttribute("aria-checked", isActive ? "true" : "false");
     });
 
-    // Notify AI Career Assistant Widget
+    // Notify AI Career Assistant & Live MCP Demo Widgets
     if (window.ResumeChat && typeof window.ResumeChat.setLanguage === "function") {
       window.ResumeChat.setLanguage(lang);
+    }
+    if (window.McpDemo && typeof window.McpDemo.setLanguage === "function") {
+      window.McpDemo.setLanguage(lang);
     }
 
     // Update contact form button text if not currently submitting
