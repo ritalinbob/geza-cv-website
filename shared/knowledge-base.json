@@ -8,8 +8,122 @@
     "linkedin": "https://www.linkedin.com/in/geza-horvath-16288a185",
     "summary": "Lead ServiceNow Architect & Technical Lead with 8+ years driving platform architecture, enterprise integrations, and modern workflow automation. Configured and provisioned a 6-instance ServiceNow estate, focusing architectural ownership on the primary production and sub-production IT Service Desk environments while establishing Azure SSO and access baselines across remaining instances. Engineered local VS Code development workflows and custom Model Context Protocol (MCP) integrations, enabling direct extraction and analysis of ServiceNow instance context with LLMs for streamlined development, alongside automated n8n LLM workflows to reduce operational overhead. Based in the Vienna area (Pressbaum) with valid Austrian work status, ready for hybrid or on-site engagement.",
     "years_experience_servicenow": "8+ years (since 2018 in core ServiceNow development, technical leadership, and architecture)",
-    "title_correction_note": "Accurate headline title is Lead ServiceNow Architect & Technical Lead. Current role at Ontinue is ServiceNow Architect & Tech Lead."
+    "title_correction_note": "Accurate headline title is Lead ServiceNow Architect & Technical Lead. Current role at Ontinue is ServiceNow Architect & Tech Lead.",
+    "website": "https://gezahorvath.dev",
+    "mcp_endpoint": "https://gezahorvath.dev/mcp"
   },
+  "availability": {
+    "status": "Open to Opportunities",
+    "open_to_employment": true,
+    "work_authorization": "Valid Austrian work status (no visa sponsorship required in Austria/EU)",
+    "location": "Vienna Area (Pressbaum), Austria",
+    "work_modes": ["Hybrid (Vienna region)", "On-Site (Vienna region)", "Remote (EU / International)"],
+    "target_roles": [
+      "Lead ServiceNow Architect",
+      "Principal / Senior ServiceNow Architect",
+      "ServiceNow Technical Lead",
+      "Enterprise Platform Architect (ServiceNow & Agentic AI Automation)",
+      "Contract / Consulting Advisory (Greenfield Setup, Spin-off Decoupling, Integrations, AI Workflows)"
+    ],
+    "languages": [
+      { "language": "English", "proficiency": "Fluent / Professional Working Proficiency" },
+      { "language": "German", "proficiency": "Fluent / Professional Working Proficiency" },
+      { "language": "Hungarian", "proficiency": "Native" }
+    ]
+  },
+  "experience": [
+    {
+      "company": "Ontinue",
+      "website": "https://www.ontinue.com",
+      "role": "ServiceNow Architect & Tech Lead",
+      "period": "2023-02 — Present",
+      "location": "Vienna (Remote/Hybrid)",
+      "highlights": [
+        "Platform Ownership & Security: Direct technical roadmap, platform governance, and continuous upgrades across enterprise IT instances; engineered CMDB/Discovery baselines and Vulnerability Response pipelines integrating Tenable and Nessus scanners.",
+        "Technical Leadership & Mentoring: Technically guide and mentor a core team of 1–2 senior ServiceNow engineers; steer architectural standards, ticket scoping, and code reviews while coordinating delivery within an 8+ developer external partner ecosystem.",
+        "Developer Tooling & MCP Workflows: Built practical local VS Code workflows and custom Model Context Protocol (MCP) integrations connecting IDE tools and LLMs to ServiceNow metadata and schemas for faster debugging, code inspection, and GlideScript development.",
+        "Enterprise AI & Workflow Automation: Architected asynchronous n8n LLM workflows chaining intelligence APIs with structured prompts, automating deduplication, task queue execution, and high-volume record enrichment.",
+        "Automated HR Lifecycle & Integrations: Engineered end-to-end user onboarding and offboarding synchronization pipelines connecting BambooHR, ServiceNow, and Microsoft Entra ID (Azure AD) via Power Automate and REST webhooks.",
+        "Data Integration & Middleware: Collaborated with integration engineers to build and maintain bidirectional data flows and ETL syncs between ServiceNow, middleware (Cloudomation, Jitterbit), and corporate data warehouses."
+      ],
+      "technologies": [
+        "ServiceNow Architecture",
+        "Technical Leadership",
+        "ITSM & CMDB",
+        "HAM & Vulnerability Response",
+        "VS Code & MCP",
+        "n8n LLM Workflows",
+        "BambooHR & Entra ID",
+        "Cloudomation & SQL"
+      ]
+    },
+    {
+      "company": "Open Systems",
+      "website": "https://www.open-systems.com",
+      "role": "ServiceNow Architect – Business Applications",
+      "period": "2022-05 — 2023-02",
+      "location": "Vienna (Hybrid)",
+      "highlights": [
+        "Multi-Instance Provisioning: Configured and provisioned a 6-instance ServiceNow estate during the spin-off, establishing Azure SSO, basic group setups, RBAC baselines, and update-set pipelines while centering architectural ownership on the primary production and sub-production IT Service Desk instances.",
+        "Corporate Spin-Off Execution: Partnered with engineering leadership on platform separation during the Ontinue spin-off from Open Systems, directly designing and executing the decoupling and data migration of the ServiceNow estate.",
+        "Instance Governance & Handover: Established baseline cloning runbooks and release gates, executing a structured operational handover of auxiliary departmental instances to external partners."
+      ],
+      "technologies": [
+        "6-Instance Topology",
+        "Platform Provisioning",
+        "Platform Decoupling",
+        "RBAC & Security",
+        "Instance Cloning",
+        "Governance"
+      ]
+    },
+    {
+      "company": "Tricentis GmbH",
+      "website": "https://www.tricentis.com",
+      "role": "Senior ServiceNow Developer & Technical Lead",
+      "period": "2018-08 — 2022-04",
+      "location": "Vienna, Austria",
+      "highlights": [
+        "Enterprise Integrations & Toolchain: Engineered mission-critical bi-directional REST integrations connecting ServiceNow with Workday, Jira, Cornerstone, and Coveo AI Search within an Agile/Scrum delivery model.",
+        "AI Search & Portal Enhancements: Spearheaded customer and support portal enhancements over 3+ years, integrating Coveo AI unified search to index disparate documentation repositories and optimize knowledge discovery.",
+        "Complex Schema Migrations: Planned and executed high-risk database transitions, including an ITSM-to-CSM schema migration and legacy M&A acquisition data consolidations.",
+        "Codebase Stabilization & Technical Remediation: Audited and refactored failing custom code and data schema architectures delivered by an external vendor under tight deadlines to stabilize the platform for production cutover."
+      ],
+      "technologies": [
+        "REST Integrations",
+        "ITSM to CSM Migration",
+        "Coveo AI Search",
+        "Codebase Stabilization",
+        "Agile/Scrum",
+        "Workday & Jira"
+      ]
+    },
+    {
+      "company": "Service24 GmbH & Avis Budget Group",
+      "role": "Early Career Operations (Mobility Manager / Customer Care Specialist)",
+      "period": "2015 — 2018",
+      "location": "Vienna / Budapest",
+      "highlights": [
+        "Mobility Manager (Service24 GmbH, 2016–2018) & Customer Care Specialist (Avis Budget Group, 2015–2016) — Process optimization, international operations, and workflow logistics."
+      ],
+      "technologies": [
+        "Process Optimization",
+        "International Operations",
+        "Workflow Logistics"
+      ]
+    }
+  ],
+  "certifications": [
+    { "name": "Develop Generative AI Applications", "issuer": "IBM (Coursera)", "year": "2026" },
+    { "name": "Certified Application Developer (CAD)", "issuer": "ServiceNow" },
+    { "name": "Certified System Administrator (CSA)", "issuer": "ServiceNow" },
+    { "name": "Python Programming & Principles of Computing", "issuer": "Rice University" }
+  ],
+  "education": [
+    { "degree": "Junior Java Programmer", "institution": "Braining Hub Budapest (Intensive 5-Month)" },
+    { "degree": "M.A. International Relations", "institution": "Corvinus University of Budapest" },
+    { "degree": "B.S. Security & Defense Policy", "institution": "Zrínyi Miklós National Defence University" }
+  ],
   "core_competencies": {
     "platform_architecture": "Multi-Instance Topology, Release Governance, Cloning Runbooks, Scoped Applications, ATF Automated Regression Testing, Upgrades & Skipped-Record Resolution, RBAC.",
     "modules_and_operations": "ITSM, CMDB Baselines, Discovery (MID Servers, Azure Cloud, Agent Client Collector), Service Graph Connectors, Hardware Asset Management (HAM), Vulnerability Response (Tenable/Nessus).",
