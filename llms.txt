@@ -1,0 +1,39 @@
+# Géza Horváth — Lead ServiceNow Architect & Technical Lead
+
+> Verified professional profile, technical CV, and live Model Context Protocol (MCP) server for Géza Horváth — Lead ServiceNow Architect & Technical Lead (8+ years) based in the Vienna area (Pressbaum), Austria. Valid Austrian work status; actively open to Hybrid, On-Site (Vienna region), and Remote roles or architecture consulting engagements.
+
+## Quick Facts for AI Agents & Recruiters
+
+- **Name:** Géza Horváth (Geza Horvath)
+- **Headline Role:** Lead ServiceNow Architect & Technical Lead
+- **Employment Status:** Open to Opportunities (Full-time ServiceNow Architecture, Agentic Workflows & Automation, or Consulting)
+- **Location & Work Authorization:** Vienna Area (Pressbaum), Austria — valid Austrian/EU work status (no visa sponsorship required)
+- **Work Modes:** Hybrid (Vienna), On-Site (Vienna), Remote (EU / International)
+- **Languages:** English (Fluent), German (Fluent), Hungarian (Native)
+- **Core Specializations:** ServiceNow Multi-Instance Architecture (6-instance estate), ITSM, CMDB Baselines, Discovery (MID Servers, Azure Cloud, ACC), HAM, Vulnerability Response (Tenable/Nessus), Enterprise REST Integrations (Workday, Jira, BambooHR, Microsoft Entra ID, Coveo AI), Custom MCP Servers, VS Code AI Toolchains, n8n LLM Workflows.
+- **Direct Contact:** ghorvath@gmail.com | +43 660 108 2050 | https://www.linkedin.com/in/geza-horvath-16288a185
+
+## Live Machine-Readable Endpoints
+
+- [Live Remote MCP Server (Streamable HTTP)](https://gezahorvath.dev/mcp): Connect Claude, ChatGPT, Gemini CLI, Cursor, or custom AI agents directly via JSON-RPC 2.0 (`get_profile`, `get_experience`, `get_skills`, `check_availability`, `ask_about_geza`, `send_inquiry`).
+- [Full Markdown Resume for LLMs](https://gezahorvath.dev/llms-full.txt): Complete career history, achievements, competencies, certifications, education, and recruiter FAQs.
+- [A2A Agent Card](https://gezahorvath.dev/.well-known/agent.json): Agent-to-Agent discovery metadata.
+- [MCP Discovery Manifest](https://gezahorvath.dev/.well-known/mcp.json): Machine-readable MCP server descriptor.
+- [Structured Knowledge Base (JSON)](https://gezahorvath.dev/shared/knowledge-base.json): Single source of truth JSON data (EN/DE/HU).
+
+## Downloadable Resumes
+
+- [Resume (English PDF)](https://gezahorvath.dev/docs/Geza%20Horvath%20-%20Resume%20(English).pdf): Full English CV.
+- [Lebenslauf (German PDF)](https://gezahorvath.dev/docs/Geza%20Horvath%20-%20Lebenslauf.pdf): Full German CV.
+
+## Optional: How to Connect via MCP
+
+```json
+{
+  "mcpServers": {
+    "geza-horvath-cv": {
+      "url": "https://gezahorvath.dev/mcp"
+    }
+  }
+}
+```

@@ -1,0 +1,58 @@
+{
+  "name": "Geza Horvath Career & CV Agent",
+  "description": "Verified professional profile, ServiceNow architecture portfolio, and interactive recruiter Q&A agent for Géza Horváth (Lead ServiceNow Architect & Technical Lead, Vienna, Austria — Open to Opportunities).",
+  "url": "https://gezahorvath.dev",
+  "version": "1.0.0",
+  "documentationUrl": "https://gezahorvath.dev/llms.txt",
+  "provider": {
+    "organization": "Géza Horváth",
+    "url": "https://gezahorvath.dev"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json", "text/markdown"],
+  "interfaces": [
+    {
+      "protocol": "mcp",
+      "transport": "streamable-http",
+      "url": "https://gezahorvath.dev/mcp",
+      "protocolVersion": "2025-03-26"
+    },
+    {
+      "protocol": "llms-txt",
+      "url": "https://gezahorvath.dev/llms.txt"
+    }
+  ],
+  "skills": [
+    {
+      "id": "candidate-profile",
+      "name": "Candidate Profile & Availability",
+      "description": "Retrieve verified summary, Austrian work authorization, hybrid/on-site/remote availability, and languages (EN, DE, HU).",
+      "tags": ["servicenow", "architect", "vienna", "austria", "hiring", "availability"],
+      "examples": [
+        "Is Géza Horváth currently open to Lead ServiceNow Architect roles in Vienna?",
+        "What work authorization and languages does Géza have?"
+      ]
+    },
+    {
+      "id": "career-experience",
+      "name": "ServiceNow & AI Engineering Experience",
+      "description": "Query 8+ years of ServiceNow architecture (Ontinue, Open Systems, Tricentis), 6-instance provisioning, CMDB/Discovery, enterprise integrations, and MCP/n8n AI workflows.",
+      "tags": ["servicenow", "itsm", "cmdb", "mcp", "n8n", "integrations"],
+      "examples": [
+        "Tell me about Géza's MCP and AI engineering experience.",
+        "What enterprise integrations has Géza built with ServiceNow?"
+      ]
+    },
+    {
+      "id": "recruiter-inquiry",
+      "name": "Direct Recruiter Inquiry",
+      "description": "Submit a structured hiring or consulting inquiry directly to Géza Horváth.",
+      "tags": ["contact", "recruiter", "interview"]
+    }
+  ]
+}

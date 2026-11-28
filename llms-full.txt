@@ -1,0 +1,101 @@
+# Géza Horváth — Full Verified Resume & Technical Profile
+
+- **Title:** Lead ServiceNow Architect & Technical Lead
+- **Location:** Vienna Area (Pressbaum), Austria
+- **Work Authorization:** Valid Austrian work status (ready for Hybrid / On-Site in Vienna region or Remote across EU/International)
+- **Availability:** Open to Opportunities (Full-time ServiceNow Architecture, Agentic Automation, Contract / Consulting Advisory)
+- **Languages:** English (Fluent), German (Fluent), Hungarian (Native)
+- **Website:** https://gezahorvath.dev
+- **Live MCP Endpoint:** https://gezahorvath.dev/mcp
+- **LinkedIn:** https://www.linkedin.com/in/geza-horvath-16288a185
+- **Email:** ghorvath@gmail.com
+- **Phone:** +43 660 108 2050
+
+---
+
+## Executive Summary
+
+Lead ServiceNow Architect & Technical Lead with 8+ years driving platform architecture, enterprise integrations, and modern workflow automation. Configured and provisioned a 6-instance ServiceNow estate, focusing architectural ownership on the primary production and sub-production IT Service Desk environments while establishing Azure SSO and access baselines across remaining instances. Core platform governance spans ITSM, CMDB/Discovery, HAM, and Vulnerability Response.
+
+Engineered local VS Code development workflows and custom Model Context Protocol (MCP) integrations, enabling direct extraction and analysis of ServiceNow instance context with LLMs for streamlined development, alongside automated n8n LLM workflows to reduce manual operational overhead. Based in the Vienna area (Pressbaum) with valid Austrian work status, ready for hybrid or on-site engagement.
+
+---
+
+## Professional Experience
+
+### ServiceNow Architect & Tech Lead · Ontinue (2023-02 — Present)
+*Vienna (Remote/Hybrid)* · https://www.ontinue.com
+
+- **Platform Ownership & Security:** Direct technical roadmap, platform governance, and continuous upgrades across enterprise IT instances; engineered CMDB/Discovery baselines and Vulnerability Response pipelines integrating Tenable and Nessus scanners.
+- **Technical Leadership & Mentoring:** Technically guide and mentor a core team of 1–2 senior ServiceNow engineers; steer architectural standards, ticket scoping, and code reviews while coordinating delivery within an 8+ developer external partner ecosystem.
+- **Developer Tooling & MCP Workflows:** Built practical local VS Code workflows and custom Model Context Protocol (MCP) integrations connecting IDE tools and LLMs to ServiceNow metadata and schemas for faster debugging, code inspection, and GlideScript development.
+- **Enterprise AI & Workflow Automation:** Architected asynchronous n8n LLM workflows chaining intelligence APIs with structured prompts, automating deduplication, task queue execution, and high-volume record enrichment.
+- **Automated HR Lifecycle & Integrations:** Engineered end-to-end user onboarding and offboarding synchronization pipelines connecting BambooHR, ServiceNow, and Microsoft Entra ID (Azure AD) via Power Automate and REST webhooks.
+- **Data Integration & Middleware:** Collaborated with integration engineers to build and maintain bidirectional data flows and ETL syncs between ServiceNow, middleware (Cloudomation, Jitterbit), and corporate data warehouses.
+
+### ServiceNow Architect – Business Applications · Open Systems (2022-05 — 2023-02)
+*Vienna (Hybrid)* · https://www.open-systems.com
+
+- **Multi-Instance Provisioning:** Configured and provisioned a 6-instance ServiceNow estate during the spin-off, establishing Azure SSO, basic group setups, RBAC baselines, and update-set pipelines while centering architectural ownership on the primary production and sub-production IT Service Desk instances.
+- **Corporate Spin-Off Execution:** Partnered with engineering leadership on platform separation during the Ontinue spin-off from Open Systems, directly designing and executing the decoupling and data migration of the ServiceNow estate.
+- **Instance Governance & Handover:** Established baseline cloning runbooks and release gates, executing a structured operational handover of auxiliary departmental instances to external partners.
+
+### Senior ServiceNow Developer & Technical Lead · Tricentis GmbH (2018-08 — 2022-04)
+*Vienna, Austria* · https://www.tricentis.com
+
+- **Enterprise Integrations & Toolchain:** Engineered mission-critical bi-directional REST integrations connecting ServiceNow with Workday, Jira, Cornerstone, and Coveo AI Search within an Agile/Scrum delivery model.
+- **AI Search & Portal Enhancements:** Spearheaded customer and support portal enhancements over 3+ years, integrating Coveo AI unified search to index disparate documentation repositories and optimize knowledge discovery.
+- **Complex Schema Migrations:** Planned and executed high-risk database transitions, including an ITSM-to-CSM schema migration and legacy M&A acquisition data consolidations.
+- **Codebase Stabilization & Technical Remediation:** Audited and refactored failing custom code and data schema architectures delivered by an external vendor under tight deadlines to stabilize the platform for production cutover.
+
+### Early Career Operations · Service24 GmbH & Avis Budget Group (2015 — 2018)
+- **Mobility Manager** (Service24 GmbH, 2016–2018) & **Customer Care Specialist** (Avis Budget Group, 2015–2016) — Process optimization, international operations, and workflow logistics.
+
+---
+
+## Core Competencies
+
+- **Platform Architecture & Governance:** Multi-Instance Topology, Release Governance, Cloning Runbooks, Scoped Applications, ATF Automated Regression Testing, Upgrades & Skipped-Record Resolution, RBAC.
+- **IT Operations & Modules:** ITSM, CMDB Baselines, Discovery (MID Servers, Azure Cloud, Agent Client Collector), Service Graph Connectors, Hardware Asset Management (HAM), Vulnerability Response (Tenable/Nessus).
+- **AI & Agentic Engineering:** Custom Model Context Protocol (MCP) Server Wrappers, In-IDE VS Code Agent Toolchains, n8n LLM Workflows, Context Parsing, Code Review Automation, Prompt Engineering.
+- **Integrations & Identity:** Scripted REST APIs, Webhooks, Microsoft Entra ID (Azure AD), BambooHR, Power Automate, Jitterbit, Cloudomation (Python ETL), SQL Data Warehousing, Git Version Control.
+
+---
+
+## Certifications & Education
+
+### Certifications
+- **Develop Generative AI Applications** — IBM (Coursera, 2026)
+- **Certified Application Developer (CAD)** — ServiceNow
+- **Certified System Administrator (CSA)** — ServiceNow
+- **Python Programming & Principles of Computing** — Rice University
+
+### Education
+- **Junior Java Programmer** · Braining Hub Budapest (Intensive 5-Month)
+- **M.A. International Relations** · Corvinus University of Budapest
+- **B.S. Security & Defense Policy** · Zrínyi Miklós National Defence University
+
+---
+
+## Frequently Asked Recruiter Questions
+
+- **How does Geza develop software?** Builds practical local VS Code workflows connecting IDE tools and LLMs to ServiceNow metadata and schemas via custom Model Context Protocol (MCP) integrations for faster debugging, context extraction, and code inspection. Emphasizes clean architecture, automated regression testing (ATF), and reproducible deployment pipelines.
+- **What is Geza's approach to Out-of-the-Box (OOB) vs. custom code?** Strongly adheres to an OOB-first platform philosophy: leverage native ServiceNow capabilities and standard schema models wherever possible to minimize upgrade debt and skipped records. Custom code is cleanly isolated in Scoped Applications and protected with ATF regression tests.
+- **What is Geza most proud of?** Partnering with engineering leadership on separation planning and executing the ServiceNow platform decoupling and data migration during the Ontinue spin-off from Open Systems, provisioning the 6-instance ServiceNow estate, and engineering practical VS Code MCP workflows for LLM-assisted ServiceNow development.
+- **Is he open to hybrid, on-site, or remote positions?** Yes — based in the Vienna area (Pressbaum), Austria, with valid Austrian work status, ready for hybrid or on-site engagement in the Vienna region, as well as remote opportunities.
+
+---
+
+## Live Remote MCP Server Details
+
+External AI tools (Claude, ChatGPT, Gemini CLI, Cursor, Windsurf, VS Code Copilot) can query this portfolio live via Streamable HTTP (JSON-RPC 2.0) at:
+
+`https://gezahorvath.dev/mcp`
+
+Available tools:
+- `get_profile(language?: "en"|"de"|"hu")`
+- `get_experience(topic?: string, company?: string)`
+- `get_skills(category?: "all"|"architecture"|"modules"|"integrations"|"ai")`
+- `check_availability()`
+- `ask_about_geza(question: string, language?: "en"|"de"|"hu")`
+- `send_inquiry(name, email, message, company?, role_type?, dry_run?)`
