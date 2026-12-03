@@ -13,8 +13,10 @@
 - **Core Specializations:** ServiceNow Multi-Instance Architecture (6-instance estate), ITSM, CMDB Baselines, Discovery (MID Servers, Azure Cloud, ACC), HAM, Vulnerability Response (Tenable/Nessus), Enterprise REST Integrations (Workday, Jira, BambooHR, Microsoft Entra ID, Coveo AI), Custom MCP Servers, VS Code AI Toolchains, n8n LLM Workflows.
 - **Direct Contact:** ghorvath@gmail.com | +43 660 108 2050 | https://www.linkedin.com/in/geza-horvath-16288a185
 
-## Live Machine-Readable Endpoints
+## Web Views & Machine-Readable Endpoints
 
+- [Interactive Overview & Live MCP Playground](https://gezahorvath.dev/): Product-style portfolio overview, career telemetry, projects, search, and interactive MCP playground.
+- [Full Editorial CV](https://gezahorvath.dev/cv): Structured resume page with downloadable PDFs and AI Career Assistant.
 - [Live Remote MCP Server (Streamable HTTP)](https://gezahorvath.dev/mcp): Connect Claude, ChatGPT, Gemini CLI, Cursor, or custom AI agents directly via JSON-RPC 2.0 (`get_profile`, `get_experience`, `get_skills`, `check_availability`, `ask_about_geza`, `send_inquiry`).
 - [Full Markdown Resume for LLMs](https://gezahorvath.dev/llms-full.txt): Complete career history, achievements, competencies, certifications, education, and recruiter FAQs.
 - [A2A Agent Card](https://gezahorvath.dev/.well-known/agent.json): Agent-to-Agent discovery metadata.

@@ -9,6 +9,40 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
+  // 0. Synchronized Theme Switcher (Dark Charcoal default ↔ Editorial Light)
+  // =========================================================================
+  let currentTheme = "dark";
+  try {
+    const savedTheme = localStorage.getItem("preferred_theme_v2");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      currentTheme = savedTheme;
+    }
+  } catch (e) {}
+
+  function applyTheme(theme) {
+    currentTheme = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    try {
+      localStorage.setItem("preferred_theme_v2", currentTheme);
+    } catch (e) {}
+    const btn = document.getElementById("theme-toggle-btn");
+    if (btn) {
+      const lbl = currentTheme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      btn.setAttribute("aria-label", lbl);
+      btn.setAttribute("title", lbl);
+    }
+  }
+
+  applyTheme(currentTheme);
+
+  const themeToggleBtn = document.getElementById("theme-toggle-btn");
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+  }
+
+  // =========================================================================
   // 1. Multilingual Translation System (i18n)
   // =========================================================================
   let currentLang = "en";

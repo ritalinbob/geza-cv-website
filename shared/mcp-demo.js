@@ -46,12 +46,12 @@
       liveChecking: 'Connecting to /mcp…',
       liveConnected: 'MCP Live · Streamable HTTP · {tools} tools · {ms}ms',
       liveOffline: 'MCP Demo Offline (start server.py)',
-      title: 'Connect Your AI Agent Directly to My CV',
-      subtitle: 'This website is a live Model Context Protocol (MCP) server. Connect Claude, ChatGPT, Gemini CLI, or Cursor to fetch verified facts about my ServiceNow architecture experience and employment availability — or test real JSON-RPC calls below.',
+      title: 'Live Remote MCP Server',
+      subtitle: 'Connect Claude, ChatGPT, Gemini CLI, or Cursor to /mcp for verified profile data — or run a live JSON-RPC call below.',
       endpointTag: 'MCP Endpoint',
       copyEndpoint: 'Copy URL',
-      tabPlayground: '⚡ Live MCP Playground',
-      tabConnect: '🔌 Connect Claude / ChatGPT / Gemini',
+      tabPlayground: 'Live MCP Playground',
+      tabConnect: 'Connect Claude / ChatGPT / Gemini',
       toolsLabel: 'Select an MCP tool to execute live against /mcp:',
       runTool: 'Run MCP Tool',
       running: 'Calling /mcp…',
@@ -82,12 +82,12 @@
       liveChecking: 'Verbinde mit /mcp…',
       liveConnected: 'MCP Live · Streamable HTTP · {tools} Tools · {ms}ms',
       liveOffline: 'MCP-Demo Offline (server.py starten)',
-      title: 'Verbinden Sie Ihren KI-Agenten direkt mit meinem Lebenslauf',
-      subtitle: 'Diese Website ist ein aktiver Model Context Protocol (MCP) Server. Verbinden Sie Claude, ChatGPT, Gemini CLI oder Cursor, um verifizierte Daten zu meiner ServiceNow-Erfahrung und Verfügbarkeit abzurufen – oder testen Sie echte JSON-RPC-Aufrufe direkt unten.',
+      title: 'Live Remote MCP-Server',
+      subtitle: 'Verbinden Sie Claude, ChatGPT, Gemini CLI oder Cursor mit /mcp – oder testen Sie einen Live-JSON-RPC-Aufruf unten.',
       endpointTag: 'MCP-Endpunkt',
       copyEndpoint: 'URL kopieren',
-      tabPlayground: '⚡ Live MCP-Playground',
-      tabConnect: '🔌 Claude / ChatGPT / Gemini verbinden',
+      tabPlayground: 'Live MCP-Playground',
+      tabConnect: 'Claude / ChatGPT / Gemini verbinden',
       toolsLabel: 'Wählen Sie ein MCP-Tool für einen Live-Aufruf an /mcp:',
       runTool: 'MCP-Tool ausführen',
       running: 'Rufe /mcp auf…',
@@ -118,12 +118,12 @@
       liveChecking: 'Kapcsolódás a /mcp végponthoz…',
       liveConnected: 'MCP Élő · Streamable HTTP · {tools} eszköz · {ms}ms',
       liveOffline: 'MCP Demó Offline (server.py indítása)',
-      title: 'Kapcsold AI-ügynöködet közvetlenül az önéletrajzomhoz',
-      subtitle: 'Ez a weboldal egy élő Model Context Protocol (MCP) szerver. Csatlakoztasd a Claude, ChatGPT, Gemini CLI vagy Cursor eszközödet, hogy hiteles adatokat kérdezzen le ServiceNow tapasztalatomról és elérhetőségemről — vagy próbáld ki élőben alább.',
+      title: 'Élő Remote MCP Szerver',
+      subtitle: 'Csatlakoztasd a Claude, ChatGPT, Gemini CLI vagy Cursor eszközöd a /mcp címhez — vagy futtass élő JSON-RPC hívást alább.',
       endpointTag: 'MCP Végpont',
       copyEndpoint: 'URL másolása',
-      tabPlayground: '⚡ Élő MCP Playground',
-      tabConnect: '🔌 Claude / ChatGPT / Gemini csatlakoztatása',
+      tabPlayground: 'Élő MCP Playground',
+      tabConnect: 'Claude / ChatGPT / Gemini csatlakoztatása',
       toolsLabel: 'Válassz egy MCP eszközt élő /mcp végrehajtáshoz:',
       runTool: 'MCP eszköz futtatása',
       running: '/mcp hívása…',
@@ -294,6 +294,15 @@
       pill.classList.add('is-offline');
       label.textContent = c.liveOffline;
     }
+    try {
+      window.dispatchEvent(new CustomEvent('mcp:status', {
+        detail: {
+          connected: state.connected,
+          toolCount: state.toolCount,
+          latencyMs: ms || state.lastLatencyMs || null
+        }
+      }));
+    } catch (e) {}
   }
 
   function buildToolArguments(toolName) {
@@ -644,6 +653,17 @@
       state.mounted = true;
       renderWidget();
       initializeMcp();
+    },
+    selectAndRunTool: function (toolName) {
+      if (!state.mounted) {
+        this.init();
+      }
+      state.mode = 'playground';
+      if (toolName) {
+        state.activeTool = toolName;
+      }
+      renderWidget();
+      runActiveTool();
     },
     setLanguage: function (lang) {
       if (['en', 'de', 'hu'].indexOf(lang) === -1) return;

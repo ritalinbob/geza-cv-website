@@ -72,6 +72,8 @@ class ProxyHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         if path in DISCOVERY_STATIC_PATHS:
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Cache-Control", "public, max-age=300")
+        elif path in ("/", "/index.html", "/cv", "/cv/", "/cv.html"):
+            self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
         super().end_headers()
 
     def do_OPTIONS(self):
@@ -116,6 +118,12 @@ class ProxyHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header("Cache-Control", "no-cache")
             self.end_headers()
             self.wfile.write(body)
+            return
+
+        if path in ("/cv", "/cv/"):
+            parsed = urllib.parse.urlsplit(self.path)
+            self.path = "/cv.html" + (f"?{parsed.query}" if parsed.query else "")
+            super().do_GET()
             return
 
         super().do_GET()

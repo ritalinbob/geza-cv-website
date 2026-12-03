@@ -10,6 +10,8 @@ const TRANSLATIONS = {
     meta_description: "Lead ServiceNow Architect & Technical Lead with 8+ years driving platform architecture, enterprise integrations, and modern workflow automation.",
 
     // Top Navigation
+    nav_mode_overview: "Overview",
+    nav_mode_cv: "CV",
     nav_about: "About",
     nav_experience: "Experience",
     nav_competencies: "Competencies",
@@ -159,6 +161,8 @@ const TRANSLATIONS = {
     meta_description: "Lead ServiceNow Architect & Technical Lead mit über 8 Jahren Erfahrung in Plattformarchitektur, Enterprise-Integrationen und moderner Prozessautomatisierung.",
 
     // Hauptnavigation
+    nav_mode_overview: "Übersicht",
+    nav_mode_cv: "CV",
     nav_about: "Über mich",
     nav_experience: "Erfahrung",
     nav_competencies: "Kompetenzen",
@@ -308,6 +312,8 @@ const TRANSLATIONS = {
     meta_description: "Lead ServiceNow Architekt & Technikai Vezető több mint 8 év tapasztalattal a platformarchitektúra, vállalati integrációk és modern munkafolyamat-automatizálás területén.",
 
     // Felső navigáció
+    nav_mode_overview: "Áttekintés",
+    nav_mode_cv: "CV",
     nav_about: "Rólam",
     nav_experience: "Tapasztalat",
     nav_competencies: "Kompetenciák",

@@ -55,6 +55,30 @@ body:has(.page-frame) .ai-assistant-container {
   --ai-status-text: #15803D;
 }
 
+/* Theme Adaptation: Editorial Dark Mode (#333333 / #FFFEF2 / #E5A93C) */
+[data-theme="dark"] body.editorial-theme,
+[data-theme="dark"] .ai-assistant-container {
+  --ai-text-title: #FFFEF2;
+  --ai-text-sub: #A3A196;
+  --ai-text-body: #D7D5CA;
+  --ai-accent: #E5A93C;
+  --ai-accent-hover: #EFC062;
+  --ai-accent-rgb: 229, 169, 60;
+  --ai-input-bg: #262626;
+  --ai-input-border: #484848;
+  --ai-input-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.45);
+  --ai-input-shadow-focus: 0 12px 30px -8px rgba(229, 169, 60, 0.28), 0 0 0 2px rgba(229, 169, 60, 0.25);
+  --ai-bubble-bg: #3B3B3B;
+  --ai-bubble-border: #484848;
+  --ai-bubble-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+  --ai-pill-bg: #2A2A2A;
+  --ai-pill-hover: #3B3B3B;
+  --ai-pill-text: #D7D5CA;
+  --ai-status-bg: rgba(95, 211, 141, 0.14);
+  --ai-status-text: #5FD38D;
+  --ai-status-dot: #5FD38D;
+}
+
 /* Theme Adaptation: 21st.dev Dark Mode */
 html.dark .ai-assistant-container,
 body.dark .ai-assistant-container,
