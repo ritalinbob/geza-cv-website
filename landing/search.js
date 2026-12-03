@@ -229,6 +229,9 @@
     var el = document.querySelector(hash);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.AgenticBuild) {
+        window.AgenticBuild.focusSection(hash);
+      }
     }
   }
 

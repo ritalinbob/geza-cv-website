@@ -33,6 +33,12 @@
         if (saved === 'light' || saved === 'dark') {
           document.documentElement.setAttribute('data-theme', saved);
         }
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('ab-preinit');
+          setTimeout(function () {
+            document.documentElement.classList.remove('ab-preinit');
+          }, 1200);
+        }
       } catch (e) { }
     })();
   </script>
@@ -111,6 +117,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="landing/styles.css?v=9">
   <link rel="stylesheet" href="shared/mcp-demo.css?v=landing4">
+  <link rel="stylesheet" href="landing/agentic-build.css?v=5">
 </head>
 
 <body class="landing-body">
@@ -607,9 +614,10 @@
   <!-- Scripts -->
   <script src="data/landing-content.js?v=6"></script>
   <script src="landing/charts.js?v=5"></script>
-  <script src="landing/search.js?v=1"></script>
+  <script src="landing/search.js?v=2"></script>
   <script src="shared/mcp-demo.js?v=landing2"></script>
-  <script src="landing/app.js?v=5"></script>
+  <script src="landing/agentic-build.js?v=6"></script></script></script></script>
+  <script src="landing/app.js?v=6"></script>
 </body>
 
 </html>

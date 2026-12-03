@@ -396,6 +396,9 @@
         var id = card.getAttribute('data-spec-id');
         state.openSpecs[id] = !state.openSpecs[id];
         renderOffDuty();
+        if (window.AgenticBuild) {
+          window.AgenticBuild.refreshSection('off-duty', { flash: false });
+        }
       });
     });
   }
@@ -711,6 +714,9 @@
     if (window.McpDemo && typeof window.McpDemo.setLanguage === 'function') {
       window.McpDemo.setLanguage(lang);
     }
+    if (window.AgenticBuild) {
+      window.AgenticBuild.refreshAll({ flash: true });
+    }
   }
 
   /* =========================================================================
@@ -775,6 +781,9 @@
       btn.addEventListener('click', function () {
         state.range = btn.getAttribute('data-range') || 'all';
         renderTrajectory();
+        if (window.AgenticBuild) {
+          window.AgenticBuild.refreshSection('trajectory', { flash: true });
+        }
       });
     });
 
@@ -836,6 +845,11 @@
     // Init relocated Live MCP Server Demo
     if (window.McpDemo) {
       window.McpDemo.init();
+    }
+
+    // Init Agentic Build live choreography across Overview sections
+    if (window.AgenticBuild) {
+      window.AgenticBuild.init();
     }
   });
 })();
