@@ -730,16 +730,19 @@
   function prepareChartBars() {
     var focusSvg = document.querySelector('#focus-evolution-chart svg');
     if (focusSvg) {
-      var rects = focusSvg.querySelectorAll('rect');
-      var barIdx = 0;
-      rects.forEach(function (r) {
-        if (r.closest('defs')) return;
-        var fill = r.getAttribute('fill') || '';
-        if (fill === 'transparent') return;
-        r.setAttribute('data-ab-bar', '1');
-        r.style.transitionDelay = Math.min(340, barIdx * 14) + 'ms';
-        barIdx += 1;
-      });
+      var tagged = focusSvg.querySelectorAll('rect[data-ab-bar]');
+      if (!tagged.length) {
+        var rects = focusSvg.querySelectorAll('rect');
+        var barIdx = 0;
+        rects.forEach(function (r) {
+          if (r.closest('defs')) return;
+          var fill = r.getAttribute('fill') || '';
+          if (fill === 'transparent' || fill === 'var(--bg-elevated)') return;
+          r.setAttribute('data-ab-bar', '1');
+          r.style.transitionDelay = Math.min(340, barIdx * 18) + 'ms';
+          barIdx += 1;
+        });
+      }
     }
 
     var ganttBars = document.querySelectorAll('#roles-gantt-chart .svg-interactive-bar');
@@ -821,9 +824,9 @@
         if (kpis[0]) pushIf(laneB, makeSpec(kpis[0], 'inline', '<kpi.years>', 'hydrating', 'b', { countUp: true, delay: 90 }));
         if (kpis[2]) pushIf(laneB, makeSpec(kpis[2], 'inline', '<kpi.integrations>', 'hydrating', 'b', { countUp: true, delay: 80 }));
 
-        if (kpis[1]) pushIf(laneC, makeSpec(kpis[1], 'inline', '<kpi.estate>', 'hydrating', 'c', { countUp: true, delay: 90 }));
+        if (kpis[1]) pushIf(laneC, makeSpec(kpis[1], 'inline', '<kpi.automation>', 'hydrating', 'c', { countUp: true, delay: 90 }));
         if (kpis[3]) pushIf(laneC, makeSpec(kpis[3], 'inline', '<kpi.mcp>', 'verifying', 'c', { countUp: true, delay: 85 }));
-        pushIf(laneC, makeSpec(sec.querySelector('.mini-chart-box'), 'panel', '<svg.focus-2015..26>', 'plotting', 'c', { chart: 'focus', delay: 105 }));
+        pushIf(laneC, makeSpec(sec.querySelector('.mini-chart-box'), 'panel', '<svg.kpi-breakdown>', 'plotting', 'c', { chart: 'focus', delay: 105 }));
 
         return [
           { lanes: { a: laneA, b: laneB, c: laneC }, offsets: { a: 0, b: 130, c: 260 } }

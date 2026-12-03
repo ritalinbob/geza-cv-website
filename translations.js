@@ -75,8 +75,8 @@ const TRANSLATIONS = {
     exp_open_period: "2022-05 &mdash; 2023-02",
     exp_open_role: "ServiceNow Architect – Business Applications · Open Systems",
     exp_open_loc: "Vienna (Hybrid)",
-    exp_open_b1: "<strong>Multi-Instance Provisioning:</strong> Configured and provisioned a 6-instance ServiceNow estate during the spin-off, establishing Azure SSO, basic group setups, RBAC baselines, and update-set pipelines while centering architectural ownership on the primary production and sub-production IT Service Desk instances.",
-    exp_open_b2: "<strong>Corporate Spin-Off Execution:</strong> Partnered with engineering leadership on platform separation during the Ontinue spin-off from Open Systems, directly designing and executing the decoupling and data migration of the ServiceNow estate.",
+    exp_open_b1: "<strong>Multi-Instance Provisioning:</strong> Configured and provisioned a standalone 6-instance ServiceNow environment, establishing Azure SSO, basic group setups, RBAC baselines, and update-set pipelines while centering architectural ownership on the primary production and sub-production IT Service Desk instances.",
+    exp_open_b2: "<strong>Platform Separation &amp; Migration:</strong> Partnered with engineering leadership to separate and migrate Ontinue onto its own ServiceNow environment from Open Systems, directly designing and executing the instance separation and data migration.",
     exp_open_b3: "<strong>Instance Governance &amp; Handover:</strong> Established baseline cloning runbooks and release gates, executing a structured operational handover of auxiliary departmental instances to external partners.",
 
     exp_tri_period: "2018-08 &mdash; 2022-04",
@@ -226,8 +226,8 @@ const TRANSLATIONS = {
     exp_open_period: "2022-05 &mdash; 2023-02",
     exp_open_role: "ServiceNow Architect – Business Applications · Open Systems",
     exp_open_loc: "Wien (Hybrid)",
-    exp_open_b1: "<strong>Multi-Instanz-Bereitstellung:</strong> Konfiguration und Bereitstellung einer 6-Instanzen-ServiceNow-Landschaft im Zuge der Ausgliederung mit Baseline-Einrichtung von Azure-SSO, Gruppenberechtigungen (RBAC) und Update-Set-Pipelines sowie architektonischem Fokus auf die produktiven und Sub-Produktions-IT-Service-Desk-Instanzen.",
-    exp_open_b2: "<strong>Corporate-Spin-Off-Umsetzung:</strong> Technische Entkopplung und Datenmigration der ServiceNow-Landschaft während der Ausgliederung von Ontinue aus Open Systems in enger Abstimmung mit dem Management.",
+    exp_open_b1: "<strong>Multi-Instanz-Bereitstellung:</strong> Konfiguration und Bereitstellung einer eigenständigen 6-Instanzen-ServiceNow-Umgebung mit Baseline-Einrichtung von Azure-SSO, Gruppenberechtigungen (RBAC) und Update-Set-Pipelines sowie architektonischem Fokus auf die produktiven und Sub-Produktions-IT-Service-Desk-Instanzen.",
+    exp_open_b2: "<strong>Plattform-Trennung &amp; Migration:</strong> Technische Trennung und Datenmigration der ServiceNow-Umgebung beim Übergang von Ontinue auf eine eigene Instanz-Landschaft (getrennt von Open Systems) in enger Abstimmung mit dem Management.",
     exp_open_b3: "<strong>Instanzen-Governance &amp; Übergabe:</strong> Erstellung standardisierter Klon-Runbooks und Release-Gates sowie strukturierte operative Übergabe von Fachbereichs-Instanzen an externe Partner.",
 
     exp_tri_period: "2018-08 &mdash; 2022-04",
@@ -377,8 +377,8 @@ const TRANSLATIONS = {
     exp_open_period: "2022-05 &mdash; 2023-02",
     exp_open_role: "ServiceNow Architekt – Üzleti Alkalmazások · Open Systems",
     exp_open_loc: "Bécs (Hibrid)",
-    exp_open_b1: "<strong>Többpéldányos Kiépítés:</strong> Egy 6 példányos ServiceNow környezet konfigurálása és előkészítése a kiválás során: Azure SSO, alapvető csoport- és jogosultsági (RBAC) alapbeállítások, valamint Update Set folyamatok kialakítása, az éles és sub-prod IT Service Desk példányok közvetlen architekturális tulajdonlásával.",
-    exp_open_b2: "<strong>Corporate Spin-Off Megvalósítás:</strong> Együttműködés a műszaki vezetéssel az Ontinue Open Systems-ből történő kiválása során a platform szétválasztásában, közvetlenül megtervezve és végrehajtva a ServiceNow környezet technikai leválasztását és adatmigrációját.",
+    exp_open_b1: "<strong>Többpéldányos Kiépítés:</strong> Egy önálló, 6 példányos ServiceNow környezet konfigurálása és előkészítése: Azure SSO, alapvető csoport- és jogosultsági (RBAC) alapbeállítások, valamint Update Set folyamatok kialakítása, az éles és sub-prod IT Service Desk példányok közvetlen architekturális tulajdonlásával.",
+    exp_open_b2: "<strong>Platform-szétválasztás &amp; Migráció:</strong> Együttműködés a műszaki vezetéssel az Ontinue saját, önálló ServiceNow környezetre való átállításában (az Open Systems-től elválasztva), közvetlenül megtervezve és végrehajtva a rendszerszétválasztást és adatmigrációt.",
     exp_open_b3: "<strong>Példány-governance &amp; Átadás:</strong> Standardizált klónozási runbookok és release-gate-ek kidolgozása, valamint a szakági példányok strukturált operatív átadása külső partnereknek.",
 
     exp_tri_period: "2018-08 &mdash; 2022-04",

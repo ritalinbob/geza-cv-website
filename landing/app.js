@@ -165,7 +165,7 @@
       kpiGrid.innerHTML = c.kpis.map(function (k) {
         var subAttr = k.liveLatencyTarget ? ' id="kpi-mcp-live-sub"' : '';
         return (
-          '<div class="kpi-cell">' +
+          '<div class="kpi-cell" data-kpi-id="' + escapeHtml(k.id) + '">' +
             '<div class="kpi-label">' + escapeHtml(loc(k.label)) + '</div>' +
             '<div class="kpi-value-row">' +
               '<span class="kpi-num">' + escapeHtml(k.value) + '</span>' +
@@ -178,10 +178,10 @@
     }
 
     if (window.LandingCharts) {
-      window.LandingCharts.renderFocusEvolution(
+      window.LandingCharts.renderKpiTelemetry(
         document.getElementById('focus-evolution-chart'),
         document.getElementById('focus-chart-legend'),
-        c.focusEvolution,
+        c.kpiTelemetry,
         state.lang
       );
     }

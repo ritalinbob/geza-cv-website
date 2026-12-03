@@ -112,155 +112,228 @@
   }
 
   /* =========================================================================
-     CHART 1: HERO FOCUS EVOLUTION (STACKED COLUMN / TELEMETRY, 2015–2026)
+     CHART 1: HERO KPI TELEMETRY BREAKDOWN (SEGMENTED PROPORTIONAL BARS)
+     Directly visualizes the 4 KPI cards above with interactive cross-highlight
      ========================================================================= */
-  function renderFocusEvolution(container, legendEl, data, lang) {
-    if (!container || !data) return;
+  function renderKpiTelemetry(container, legendEl, data, lang) {
+    if (!container || !data || !data.rows) return;
     container.innerHTML = '';
 
-    var years = data.years;
-    var series = data.series;
+    var rows = data.rows;
+    var maxUnits = data.maxUnits || 10;
 
     if (legendEl) {
-      legendEl.innerHTML = series.map(function (s) {
-        var swatch = s.hatched
-          ? '<span class="legend-swatch hatched"></span>'
-          : '<span class="legend-swatch" style="background:var(' + s.colorVar + ')"></span>';
-        return '<span class="legend-item">' + swatch + '<span>' + escapeHtml(s.label[lang] || s.label.en) + '</span></span>';
-      }).join('');
+      var lblPlatform = lang === 'de' ? 'Plattform & Auto' : (lang === 'hu' ? 'Platform & Auto' : 'Platform & Auto');
+      var lblInt = lang === 'de' ? 'Integrationen' : (lang === 'hu' ? 'Integrációk' : 'Integrations');
+      var lblMcp = lang === 'de' ? 'Live MCP' : (lang === 'hu' ? 'Élő MCP' : 'Live MCP');
+      legendEl.innerHTML =
+        '<span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary)"></span><span>' + escapeHtml(lblPlatform) + '</span></span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:var(--accent-secondary)"></span><span>' + escapeHtml(lblInt) + '</span></span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:var(--status-live)"></span><span>' + escapeHtml(lblMcp) + '</span></span>';
     }
 
     var W = 480;
-    var H = 136;
-    var padL = 28;
-    var padR = 8;
-    var padT = 10;
-    var padB = 24;
+    var padL = 112;
+    var padR = 66;
+    var padT = 8;
+    var padB = 10;
+    var rowH = 30;
     var plotW = W - padL - padR;
-    var plotH = H - padT - padB;
+    var H = padT + rows.length * rowH + padB;
 
     var svg = svgEl('svg', {
       viewBox: '0 0 ' + W + ' ' + H,
+      class: 'kpi-telemetry-svg',
       role: 'img',
-      'aria-label': 'Career domain focus evolution from 2015 to 2026'
+      'aria-label': 'Interactive KPI telemetry breakdown chart'
     });
-    addHatchDefs(svg, 'focus');
 
-    // Horizontal dashed gridlines (0, 50, 100)
-    [0, 50, 100].forEach(function (pct) {
-      var y = padT + plotH - (pct / 100) * plotH;
+    // Subtle vertical architectural guide gridlines
+    [0, 2, 4, 6, 8, 10].forEach(function (tick) {
+      var x = padL + (tick / maxUnits) * plotW;
       svg.appendChild(svgEl('line', {
-        x1: padL, y1: y, x2: W - padR, y2: y,
+        x1: x.toFixed(1),
+        y1: padT - 2,
+        x2: x.toFixed(1),
+        y2: H - padB,
         stroke: 'var(--chart-grid)',
         'stroke-width': 1,
-        'stroke-dasharray': pct === 0 ? 'none' : '3 3'
+        'stroke-dasharray': tick === 0 ? 'none' : '2.5 3'
       }));
-      var lbl = svgEl('text', {
-        x: padL - 6,
-        y: y + 3.5,
-        'text-anchor': 'end',
-        class: 'svg-axis-label'
-      });
-      lbl.textContent = pct + '%';
-      svg.appendChild(lbl);
     });
 
-    var step = plotW / years.length;
-    var barW = Math.max(12, step * 0.58);
+    var rowGroups = {};
 
-    // Vertical hover crosshair
-    var crosshair = svgEl('line', {
-      x1: 0, y1: padT, x2: 0, y2: padT + plotH,
-      stroke: 'var(--ink-muted)',
-      'stroke-width': 1,
-      'stroke-dasharray': '2 2',
-      opacity: 0
-    });
-    svg.appendChild(crosshair);
-
-    years.forEach(function (yr, i) {
-      var cx = padL + step * i + step / 2;
-      var x = cx - barW / 2;
-      var accPct = 0;
-
-      // Stack order: bottom = operations, middle = ai, top = architecture
-      var ordered = [series[2], series[1], series[0]];
-      ordered.forEach(function (s) {
-        var val = s.values[i] || 0;
-        if (val <= 0) return;
-        var segH = (val / 100) * plotH;
-        var segY = padT + plotH - ((accPct + val) / 100) * plotH;
-        accPct += val;
-
-        svg.appendChild(svgEl('rect', {
-          x: x.toFixed(1),
-          y: segY.toFixed(1),
-          width: barW.toFixed(1),
-          height: Math.max(1.5, segH - 1).toFixed(1),
-          rx: 2,
-          fill: s.hatched ? 'url(#focus-hatch-neutral)' : 'var(' + s.colorVar + ')',
-          stroke: s.hatched ? 'var(--accent-neutral)' : 'none',
-          'stroke-width': s.hatched ? 0.75 : 0
-        }));
+    function setKpiHighlight(kpiId, active) {
+      var kpiCells = document.querySelectorAll('#hero-kpi-grid .kpi-cell');
+      kpiCells.forEach(function (cell) {
+        var matches = active && cell.getAttribute('data-kpi-id') === kpiId;
+        cell.classList.toggle('is-kpi-active', matches);
       });
+      Object.keys(rowGroups).forEach(function (id) {
+        rowGroups[id].classList.toggle('is-row-active', active && id === kpiId);
+        rowGroups[id].classList.toggle('is-row-dimmed', active && id !== kpiId);
+      });
+    }
 
-      // X-axis labels (show key milestone years so labels stay crisp)
-      if (yr === 2015 || yr === 2018 || yr === 2022 || yr === 2026) {
-        var xLbl = svgEl('text', {
-          x: cx.toFixed(1),
-          y: H - 6,
-          'text-anchor': 'middle',
-          class: 'svg-axis-label'
-        });
-        xLbl.textContent = String(yr);
-        svg.appendChild(xLbl);
-      }
+    rows.forEach(function (row, rIdx) {
+      var cy = padT + rIdx * rowH + rowH / 2;
+      var barH = 14;
+      var rowLabel = (row.label && (row.label[lang] || row.label.en)) || '';
 
-      // Interactive hover hit column
-      var hit = svgEl('rect', {
-        x: (padL + step * i).toFixed(1),
-        y: padT,
-        width: step.toFixed(1),
-        height: plotH,
+      var g = svgEl('g', {
+        class: 'kpi-chart-row',
+        'data-kpi-row': row.kpiId
+      });
+      rowGroups[row.kpiId] = g;
+
+      // Full-row invisible hover zone
+      var rowHit = svgEl('rect', {
+        x: 0,
+        y: (padT + rIdx * rowH).toFixed(1),
+        width: W,
+        height: rowH,
         fill: 'transparent',
-        style: 'cursor: crosshair;'
+        style: 'cursor: pointer;'
       });
+      g.appendChild(rowHit);
 
-      var buildTipHtml = function () {
-        var rows = series.map(function (s) {
-          var v = s.values[i] || 0;
-          var dotColor = 'var(' + s.colorVar + ')';
+      // Left row label
+      var lbl = svgEl('text', {
+        x: 0,
+        y: (cy + 3.8).toFixed(1),
+        class: 'svg-kpi-row-label'
+      });
+      lbl.textContent = rowLabel;
+      g.appendChild(lbl);
+
+      // Recessed background track
+      g.appendChild(svgEl('rect', {
+        x: padL,
+        y: (cy - barH / 2).toFixed(1),
+        width: plotW,
+        height: barH,
+        rx: 4,
+        fill: 'var(--bg-elevated)',
+        opacity: 0.7
+      }));
+
+      // Build concrete named segments proportional to real units
+      var segs = row.segments || [];
+      var segGap = 2.5;
+      var cursorX = padL;
+
+      function buildRowTipHtml(activeSeg) {
+        var dotColor = 'var(' + row.colorVar + ')';
+        var header =
+          '<div class="tt-head">' +
+            '<span class="tt-label"><span class="tt-dot" style="background:' + dotColor + '"></span>' +
+            escapeHtml(rowLabel) + '</span> · ' + escapeHtml(row.badge) +
+          '</div>';
+
+        if (activeSeg) {
+          var detailStr = activeSeg.detail
+            ? (typeof activeSeg.detail === 'string' ? activeSeg.detail : (activeSeg.detail[lang] || activeSeg.detail.en))
+            : '';
+          var activeHtml =
+            '<div class="tt-row">' +
+              '<span class="tt-val">' + escapeHtml(activeSeg.name) + '</span>' +
+              (row.kpiId === 'kpi-years' && activeSeg.span ? '<span class="tt-label">~' + activeSeg.span + 'y</span>' : '') +
+            '</div>' +
+            (detailStr ? '<div class="tt-row"><span class="tt-label">' + escapeHtml(detailStr) + '</span></div>' : '');
+          var allNames = segs.map(function (s) { return s.name; }).join(' · ');
+          return header + activeHtml + '<div class="tt-note">' + escapeHtml(allNames) + '</div>';
+        }
+
+        var listHtml = segs.slice(0, 6).map(function (s) {
           return (
             '<div class="tt-row">' +
-              '<span class="tt-label"><span class="tt-dot" style="background:' + dotColor + '"></span>' +
-              escapeHtml(s.label[lang] || s.label.en) + '</span>' +
-              '<span class="tt-val">' + v + '%</span>' +
+              '<span class="tt-val">' + escapeHtml(s.name) + '</span>' +
+              (row.kpiId === 'kpi-years' && s.span ? '<span class="tt-label">~' + s.span + 'y</span>' : '') +
             '</div>'
           );
         }).join('');
-        return '<div class="tt-head">' + yr + '</div>' + rows;
-      };
+        var extra = segs.length > 6
+          ? '<div class="tt-note">' + escapeHtml(segs.map(function (s) { return s.name; }).join(' · ')) + '</div>'
+          : '';
+        return header + (segs.length > 6 ? '<div class="tt-note" style="border:none;margin:0;padding:0;">' + escapeHtml(segs.map(function (s) { return s.name; }).join(' · ')) + '</div>' : listHtml + extra);
+      }
 
-      hit.addEventListener('pointerenter', function (evt) {
-        crosshair.setAttribute('x1', cx.toFixed(1));
-        crosshair.setAttribute('x2', cx.toFixed(1));
-        crosshair.setAttribute('opacity', '0.8');
-        showTooltip(evt, buildTipHtml());
+      segs.forEach(function (seg, sIdx) {
+        var spanUnits = seg.span || 1;
+        var rawW = (spanUnits / maxUnits) * plotW;
+        var segW = Math.max(6, rawW - segGap);
+
+        var rect = svgEl('rect', {
+          x: cursorX.toFixed(1),
+          y: (cy - barH / 2).toFixed(1),
+          width: segW.toFixed(1),
+          height: barH,
+          rx: 3,
+          fill: 'var(' + row.colorVar + ')',
+          opacity: row.softTone ? '0.76' : '0.94',
+          class: 'kpi-seg-bar',
+          'data-ab-bar': '1',
+          style: 'transition-delay:' + (rIdx * 65 + sIdx * 26) + 'ms; cursor: pointer;'
+        });
+
+        rect.addEventListener('pointerenter', function (evt) {
+          setKpiHighlight(row.kpiId, true);
+          rect.setAttribute('opacity', '1');
+          showTooltip(evt, buildRowTipHtml(seg));
+        });
+        rect.addEventListener('pointermove', positionTooltip);
+        rect.addEventListener('pointerleave', function () {
+          rect.setAttribute('opacity', row.softTone ? '0.76' : '0.94');
+          setKpiHighlight(null, false);
+          hideTooltip();
+        });
+        rect.addEventListener('click', function (evt) {
+          evt.stopPropagation();
+          showTooltip(evt, buildRowTipHtml(seg));
+        });
+
+        g.appendChild(rect);
+        cursorX += rawW;
       });
-      hit.addEventListener('pointermove', positionTooltip);
-      hit.addEventListener('pointerleave', function () {
-        crosshair.setAttribute('opacity', '0');
+
+      // Right value badge
+      var valTxt = svgEl('text', {
+        x: (W - 2).toFixed(1),
+        y: (cy + 3.8).toFixed(1),
+        'text-anchor': 'end',
+        class: 'svg-kpi-val-label'
+      });
+      valTxt.textContent = row.badge;
+      g.appendChild(valTxt);
+
+      rowHit.addEventListener('pointerenter', function (evt) {
+        setKpiHighlight(row.kpiId, true);
+        showTooltip(evt, buildRowTipHtml(null));
+      });
+      rowHit.addEventListener('pointermove', positionTooltip);
+      rowHit.addEventListener('pointerleave', function () {
+        setKpiHighlight(null, false);
         hideTooltip();
       });
-      hit.addEventListener('click', function (evt) {
+      rowHit.addEventListener('click', function (evt) {
         evt.stopPropagation();
-        showTooltip(evt, buildTipHtml());
+        showTooltip(evt, buildRowTipHtml(null));
       });
 
-      svg.appendChild(hit);
+      svg.appendChild(g);
     });
 
     container.appendChild(svg);
+
+    // Wire KPI cards above to cross-highlight corresponding graph row below
+    var kpiCells = document.querySelectorAll('#hero-kpi-grid .kpi-cell');
+    kpiCells.forEach(function (cell) {
+      var kpiId = cell.getAttribute('data-kpi-id');
+      if (!kpiId || !rowGroups[kpiId]) return;
+      cell.onpointerenter = function () { setKpiHighlight(kpiId, true); };
+      cell.onpointerleave = function () { setKpiHighlight(null, false); };
+    });
   }
 
   /* =========================================================================
@@ -913,7 +986,8 @@
   }
 
   window.LandingCharts = {
-    renderFocusEvolution: renderFocusEvolution,
+    renderKpiTelemetry: renderKpiTelemetry,
+    renderFocusEvolution: renderKpiTelemetry,
     renderRolesGantt: renderRolesGantt,
     renderEcosystemGraph: renderEcosystemGraph,
     hideTooltip: hideTooltip

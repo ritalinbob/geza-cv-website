@@ -247,17 +247,17 @@ html.ab-enabled [data-ab-node][data-ab-state="patched"] {
 
 html.ab-enabled #focus-evolution-chart rect[data-ab-bar] {
   transform-box: fill-box;
-  transform-origin: bottom center;
-  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease;
+  transform-origin: left center;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
 }
 
 html.ab-enabled #focus-evolution-chart:not(.ab-chart-built) rect[data-ab-bar] {
-  transform: scaleY(0);
+  transform: scaleX(0);
   opacity: 0.15;
 }
 
 html.ab-enabled #focus-evolution-chart.ab-chart-built rect[data-ab-bar] {
-  transform: scaleY(1);
+  transform: scaleX(1);
   opacity: 1;
 }
 

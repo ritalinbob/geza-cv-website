@@ -36,8 +36,8 @@ Engineered local VS Code development workflows and custom Model Context Protocol
 ### ServiceNow Architect – Business Applications · Open Systems (2022-05 — 2023-02)
 *Vienna (Hybrid)* · https://www.open-systems.com
 
-- **Multi-Instance Provisioning:** Configured and provisioned a 6-instance ServiceNow estate during the spin-off, establishing Azure SSO, basic group setups, RBAC baselines, and update-set pipelines while centering architectural ownership on the primary production and sub-production IT Service Desk instances.
-- **Corporate Spin-Off Execution:** Partnered with engineering leadership on platform separation during the Ontinue spin-off from Open Systems, directly designing and executing the decoupling and data migration of the ServiceNow estate.
+- **Multi-Instance Provisioning:** Configured and provisioned a standalone 6-instance ServiceNow environment, establishing Azure SSO, basic group setups, RBAC baselines, and update-set pipelines while centering architectural ownership on the primary production and sub-production IT Service Desk instances.
+- **Platform Separation & Migration:** Partnered with engineering leadership to separate and migrate Ontinue onto its own ServiceNow environment from Open Systems, directly designing and executing the instance separation and data migration.
 - **Instance Governance & Handover:** Established baseline cloning runbooks and release gates, executing a structured operational handover of auxiliary departmental instances to external partners.
 
 ### Senior ServiceNow Developer & Technical Lead · Tricentis GmbH (2018-08 — 2022-04)
@@ -81,7 +81,7 @@ Engineered local VS Code development workflows and custom Model Context Protocol
 
 - **How does Geza develop software?** Builds practical local VS Code workflows connecting IDE tools and LLMs to ServiceNow metadata and schemas via custom Model Context Protocol (MCP) integrations for faster debugging, context extraction, and code inspection. Emphasizes clean architecture, automated regression testing (ATF), and reproducible deployment pipelines.
 - **What is Geza's approach to Out-of-the-Box (OOB) vs. custom code?** Strongly adheres to an OOB-first platform philosophy: leverage native ServiceNow capabilities and standard schema models wherever possible to minimize upgrade debt and skipped records. Custom code is cleanly isolated in Scoped Applications and protected with ATF regression tests.
-- **What is Geza most proud of?** Partnering with engineering leadership on separation planning and executing the ServiceNow platform decoupling and data migration during the Ontinue spin-off from Open Systems, provisioning the 6-instance ServiceNow estate, and engineering practical VS Code MCP workflows for LLM-assisted ServiceNow development.
+- **What is Geza most proud of?** Partnering with engineering leadership to separate and migrate Ontinue onto its own standalone 6-instance ServiceNow environment from Open Systems, and engineering practical VS Code MCP workflows for LLM-assisted ServiceNow development.
 - **Is he open to hybrid, on-site, or remote positions?** Yes — based in the Vienna area (Pressbaum), Austria, with valid Austrian work status, ready for hybrid or on-site engagement in the Vienna region, as well as remote opportunities.
 
 ---

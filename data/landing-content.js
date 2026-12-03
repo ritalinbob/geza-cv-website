@@ -40,7 +40,7 @@ window.LANDING_CONTENT = {
 
       heroEyebrow: "Lead ServiceNow Architect · Vienna, Austria",
       heroHeadline: "ServiceNow architecture, enterprise integrations, and grounded AI workflows.",
-      heroSub: "8+ years owning multi-instance estates, corporate spin-offs, and automated operations across ITSM, CMDB, HAM, and MCP tooling.",
+      heroSub: "8+ years owning multi-instance platforms, standalone instance migrations, and automated operations across ITSM, CMDB, HAM, and MCP tooling.",
       heroMeta: [
         "Valid AT work status",
         "Hybrid / On-Site (Vienna) / Remote",
@@ -51,8 +51,8 @@ window.LANDING_CONTENT = {
       ctaMcp: "Live MCP",
       telemetryTitle: "Telemetry",
       telemetryLive: "Available",
-      focusChartTitle: "Domain Focus (2015–2026)",
-      focusChartSub: "From operations to architecture & agentic tooling",
+      focusChartTitle: "KPI Breakdown",
+      focusChartSub: "Verified counts across tenure, automation, integrations & live MCP",
 
       secBuiltEyebrow: "01 · Systems",
       secBuiltTitle: "What I Built",
@@ -113,7 +113,7 @@ window.LANDING_CONTENT = {
 
       secContactEyebrow: "06 · Contact",
       secContactTitle: "Get in Touch",
-      secContactSub: "Open to Lead ServiceNow Architect roles, platform decoupling, and advisory.",
+      secContactSub: "Open to Lead ServiceNow Architect roles, platform migrations, and advisory.",
       labelName: "Name",
       labelEmail: "Email",
       labelCompany: "Company",
@@ -164,7 +164,7 @@ window.LANDING_CONTENT = {
 
       heroEyebrow: "Lead ServiceNow Architect · Raum Wien, Österreich",
       heroHeadline: "ServiceNow-Architektur, Enterprise-Integrationen und faktenbasierte KI-Workflows.",
-      heroSub: "8+ Jahre Verantwortung für Multi-Instanz-Landschaften, Spin-offs und Automatisierung in ITSM, CMDB, HAM und MCP-Tooling.",
+      heroSub: "8+ Jahre Verantwortung für Multi-Instanz-Landschaften, Plattform-Migrationen und Automatisierung in ITSM, CMDB, HAM und MCP-Tooling.",
       heroMeta: [
         "Gültige Arbeitserlaubnis AT",
         "Hybrid / Vor-Ort (Wien) / Remote",
@@ -175,8 +175,8 @@ window.LANDING_CONTENT = {
       ctaMcp: "Live MCP",
       telemetryTitle: "Telemetrie",
       telemetryLive: "Verfügbar",
-      focusChartTitle: "Schwerpunkte (2015–2026)",
-      focusChartSub: "Von Operations zu Architektur & Agentic Tooling",
+      focusChartTitle: "KPI-Aufschlüsselung",
+      focusChartSub: "Konkrete Werte zu Erfahrung, Automatisierung, Integrationen & Live MCP",
 
       secBuiltEyebrow: "01 · Systeme",
       secBuiltTitle: "Was ich gebaut habe",
@@ -237,7 +237,7 @@ window.LANDING_CONTENT = {
 
       secContactEyebrow: "06 · Kontakt",
       secContactTitle: "Kontakt aufnehmen",
-      secContactSub: "Offen für Lead ServiceNow Architect Rollen, Spin-offs und Beratung.",
+      secContactSub: "Offen für Lead ServiceNow Architect Rollen, Plattform-Migrationen und Beratung.",
       labelName: "Name",
       labelEmail: "E-Mail",
       labelCompany: "Unternehmen",
@@ -288,7 +288,7 @@ window.LANDING_CONTENT = {
 
       heroEyebrow: "Lead ServiceNow Architekt · Bécs környéke, Ausztria",
       heroHeadline: "ServiceNow architektúra, vállalati integrációk és tényalapú AI munkafolyamatok.",
-      heroSub: "8+ év többpéldányos platformok, vállalati spin-offok és ITSM, CMDB, HAM, valamint MCP rendszerek irányításában.",
+      heroSub: "8+ év többpéldányos platformok, önálló példánymigrációk és ITSM, CMDB, HAM, valamint MCP automatizálások irányításában.",
       heroMeta: [
         "Érvényes AT munkavállalás",
         "Hibrid / Helyszíni (Bécs) / Távmunka",
@@ -299,8 +299,8 @@ window.LANDING_CONTENT = {
       ctaMcp: "Élő MCP",
       telemetryTitle: "Telemetria",
       telemetryLive: "Elérhető",
-      focusChartTitle: "Fókuszterületek (2015–2026)",
-      focusChartSub: "Operációtól architektúráig és AI automatizálásig",
+      focusChartTitle: "KPI-bontás",
+      focusChartSub: "Konkrét mutatók: tapasztalat, automatizálás, integrációk és élő MCP",
 
       secBuiltEyebrow: "01 · Rendszerek",
       secBuiltTitle: "Amit építettem",
@@ -400,18 +400,22 @@ window.LANDING_CONTENT = {
       sub: { en: "2018 – Present", de: "2018 – Heute", hu: "2018 – Most" }
     },
     {
-      id: "kpi-instances",
-      value: "6",
-      unit: "inst",
-      label: { en: "Spin-Off Estate", de: "Spin-off-Instanzen", hu: "Spin-off példány" },
-      sub: { en: "Provisioned & decoupled", de: "Aufgebaut & entkoppelt", hu: "Kiépítve és leválasztva" }
+      id: "kpi-automation",
+      value: "50+",
+      unit: "flows",
+      label: { en: "ServiceNow Automation", de: "ServiceNow-Automatisierung", hu: "ServiceNow automatizálás" },
+      sub: { en: "HR, CMDB, VR, n8n & MCP", de: "HR, CMDB, VR, n8n & MCP", hu: "HR, CMDB, VR, n8n és MCP" }
     },
     {
       id: "kpi-integrations",
       value: "10+",
       unit: "sys",
       label: { en: "Integrations", de: "Integrationen", hu: "Integrációk" },
-      sub: { en: "Workday, Jira, Entra, Tenable", de: "Workday, Jira, Entra, Tenable", hu: "Workday, Jira, Entra, Tenable" }
+      sub: {
+        en: "BambooHR, Entra, Azure, JIRA, Jamf, Intune, n8n",
+        de: "BambooHR, Entra, Azure, JIRA, Jamf, Intune, n8n",
+        hu: "BambooHR, Entra, Azure, JIRA, Jamf, Intune, n8n"
+      }
     },
     {
       id: "kpi-mcp",
@@ -423,46 +427,89 @@ window.LANDING_CONTENT = {
     }
   ],
 
-  focusEvolution: {
-    years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
-    series: [
+  kpiTelemetry: {
+    maxUnits: 10,
+    rows: [
       {
-        key: "architecture",
+        kpiId: "kpi-years",
         colorVar: "--accent-primary",
-        label: { en: "Architecture", de: "Architektur", hu: "Architektúra" },
-        values: [0, 0, 0, 15, 25, 35, 45, 70, 65, 55, 50, 50]
+        label: { en: "ServiceNow", de: "ServiceNow", hu: "ServiceNow" },
+        badge: "8+ yrs",
+        units: 8.3,
+        segments: [
+          { name: "Tricentis", span: 3.7, detail: { en: "2018–2022 · Senior Dev & Tech Lead", de: "2018–2022 · Senior Dev & Tech Lead", hu: "2018–2022 · Senior Dev & Tech Lead" } },
+          { name: "Open Systems", span: 0.8, detail: { en: "2022–2023 · 6-Instance Migration", de: "2022–2023 · 6-Instanzen-Migration", hu: "2022–2023 · 6 példányos migráció" } },
+          { name: "Ontinue", span: 3.8, detail: { en: "2023–Present · Architect & Tech Lead", de: "2023–Heute · Architect & Tech Lead", hu: "2023–Most · Architekt & Tech Lead" } }
+        ]
       },
       {
-        key: "ai",
+        kpiId: "kpi-automation",
+        colorVar: "--accent-primary",
+        softTone: true,
+        label: { en: "SN Automation", de: "SN-Automatisierung", hu: "SN automatizálás" },
+        badge: "50+ flows",
+        units: 9,
+        segments: [
+          { name: "HR & Entra Lifecycle", span: 1.5, detail: { en: "BambooHR → ServiceNow → Entra ID", de: "BambooHR → ServiceNow → Entra ID", hu: "BambooHR → ServiceNow → Entra ID" } },
+          { name: "CMDB & Discovery", span: 1.5, detail: { en: "MID Server, Azure Cloud & ACC", de: "MID Server, Azure Cloud & ACC", hu: "MID Server, Azure Cloud és ACC" } },
+          { name: "Hardware Asset (HAM)", span: 1.5, detail: { en: "Automated asset lifecycle tracking", de: "Automatisierter Asset-Lifecycle", hu: "Automatizált eszköz-életciklus" } },
+          { name: "Vulnerability Response", span: 1.5, detail: { en: "Tenable / Nessus remediation flows", de: "Tenable / Nessus Remediation-Flows", hu: "Tenable / Nessus sebezhetőség-kezelés" } },
+          { name: "n8n LLM Pipelines", span: 1.5, detail: { en: "Async deduplication & enrichment", de: "Asynchrone Deduplizierung & Anreicherung", hu: "Aszinkron duplikáció-szűrés és gazdagítás" } },
+          { name: "VS Code MCP Tooling", span: 1.5, detail: { en: "Live schema access for GlideScript", de: "Live-Schema-Zugriff für GlideScript", hu: "Élő sémahozzáférés GlideScripthez" } }
+        ]
+      },
+      {
+        kpiId: "kpi-integrations",
         colorVar: "--accent-secondary",
-        label: { en: "Integrations & AI", de: "Integrationen & KI", hu: "Integrációk & AI" },
-        values: [0, 0, 10, 45, 55, 55, 50, 25, 30, 40, 48, 50]
+        label: { en: "Integrations", de: "Integrationen", hu: "Integrációk" },
+        badge: "10+ sys",
+        units: 10,
+        segments: [
+          { name: "BambooHR", span: 1 },
+          { name: "Entra", span: 1 },
+          { name: "Azure", span: 1 },
+          { name: "JIRA", span: 1 },
+          { name: "Jamf", span: 1 },
+          { name: "Intune", span: 1 },
+          { name: "n8n", span: 1 },
+          { name: "Workday", span: 1 },
+          { name: "Tenable", span: 1 },
+          { name: "Coveo AI", span: 1 }
+        ]
       },
       {
-        key: "operations",
-        colorVar: "--accent-neutral",
-        hatched: true,
-        label: { en: "Operations", de: "Operations", hu: "Operáció" },
-        values: [100, 100, 90, 40, 20, 10, 5, 5, 5, 5, 2, 0]
+        kpiId: "kpi-mcp",
+        colorVar: "--status-live",
+        label: { en: "Live MCP", de: "Live MCP", hu: "Élő MCP" },
+        badge: "6 tools",
+        units: 6,
+        segments: [
+          { name: "get_profile", span: 1 },
+          { name: "get_experience", span: 1 },
+          { name: "get_skills", span: 1 },
+          { name: "check_availability", span: 1 },
+          { name: "ask_about_geza", span: 1 },
+          { name: "send_inquiry", span: 1 }
+        ]
       }
     ]
   },
 
   builtAtWork: [
     {
-      id: "work-spinoff",
+      id: "work-multi-instance",
       metric: "6 instances · Azure SSO",
       title: {
-        en: "Corporate Spin-Off & 6-Instance Estate",
-        de: "Corporate Spin-off & 6-Instanzen-Aufbau",
-        hu: "Vállalati Spin-Off és 6 példányos környezet"
+        en: "Standalone 6-Instance ServiceNow Setup",
+        de: "Eigenständiger 6-Instanzen-ServiceNow-Aufbau",
+        hu: "Önálló 6 példányos ServiceNow kiépítés"
       },
       summary: {
-        en: "Decoupled and migrated ServiceNow for the Ontinue spin-off from Open Systems with Azure SSO, RBAC baselines, and release gates.",
-        de: "Entkopplung und Migration von ServiceNow für den Ontinue-Spin-off mit Azure SSO, RBAC-Baselines und Release-Gates.",
-        hu: "ServiceNow leválasztás és adatmigráció az Ontinue kiválásához Azure SSO, RBAC és kiadási szabályokkal."
+        en: "Set up and migrated Ontinue onto its own standalone 6-instance ServiceNow environment from Open Systems with Azure SSO, RBAC baselines, and release gates.",
+        de: "Aufbau und Migration von Ontinue auf eine eigenständige 6-Instanzen-ServiceNow-Umgebung getrennt von Open Systems mit Azure SSO, RBAC-Baselines und Release-Gates.",
+        hu: "Az Ontinue önálló, 6 példányos ServiceNow környezetének kiépítése és adatmigrációja az Open Systems-től elválasztva, Azure SSO, RBAC és kiadási szabályokkal."
       },
-      keywords: "Open Systems Ontinue spin-off multi-instance Azure SSO RBAC migration cloning governance"
+      keywords: "Open Systems Ontinue migration standalone multi-instance Azure SSO RBAC cloning governance"
     },
     {
       id: "work-mcp-vscode",
@@ -757,11 +804,11 @@ window.LANDING_CONTENT = {
       },
       location: { en: "Vienna (Hybrid)", de: "Wien (Hybrid)", hu: "Bécs (Hibrid)" },
       mandate: {
-        en: "Provisioned a 6-instance estate and led ServiceNow decoupling, data migration, Azure SSO/RBAC baselines, and partner handover during the Ontinue spin-off.",
-        de: "Aufbau einer 6-Instanzen-Landschaft sowie Entkopplung, Migration, Azure SSO/RBAC und Übergabe beim Ontinue-Spin-off.",
-        hu: "6 példányos környezet kiépítése, leválasztás, adatmigráció, Azure SSO/RBAC alapok és partneri átadás az Ontinue kiválásakor."
+        en: "Provisioned a standalone 6-instance ServiceNow environment and led platform separation, data migration, Azure SSO/RBAC baselines, and partner handover for Ontinue.",
+        de: "Aufbau einer eigenständigen 6-Instanzen-Umgebung sowie Plattform-Trennung, Datenmigration, Azure SSO/RBAC und Partnerübergabe für Ontinue.",
+        hu: "Önálló 6 példányos ServiceNow környezet kiépítése, rendszerszétválasztás, adatmigráció, Azure SSO/RBAC alapok és partneri átadás az Ontinue számára."
       },
-      technologies: ["6-Instance Topology", "Platform Decoupling", "Azure SSO & RBAC", "Cloning Runbooks", "Release Governance"]
+      technologies: ["6-Instance Topology", "Instance Migration", "Azure SSO & RBAC", "Cloning Runbooks", "Release Governance"]
     },
     {
       id: "role-tricentis",
@@ -842,13 +889,13 @@ window.LANDING_CONTENT = {
       colorVar: "--accent-secondary",
       title: { en: "Integrations", de: "Integrationen", hu: "Integrációk" },
       items: [
-        "REST APIs",
-        "Entra ID",
         "BambooHR",
+        "Entra & Azure",
+        "JIRA",
+        "Jamf & Intune",
+        "n8n",
         "Workday",
-        "Jira",
-        "Coveo AI",
-        "Cloudomation"
+        "REST APIs"
       ]
     },
     {
@@ -883,21 +930,21 @@ window.LANDING_CONTENT = {
     en: [
       { label: "Dev workflow", query: "How does Geza develop software?" },
       { label: "ServiceNow modules", query: "What ServiceNow modules does Geza have experience with?" },
-      { label: "Spin-off work", query: "What is Geza most proud of?" },
+      { label: "Key achievement", query: "What is Geza most proud of?" },
       { label: "OOB vs. custom", query: "What is Geza's approach to Out-of-the-Box (OOB) vs. custom code?" },
       { label: "Availability", query: "Is he open to hybrid, on-site, or remote positions?" }
     ],
     de: [
       { label: "Arbeitsweise", query: "Wie entwickelt Geza Software?" },
       { label: "Module", query: "Mit welchen ServiceNow-Modulen hat Geza Erfahrung?" },
-      { label: "Spin-off", query: "Worauf ist Geza am meisten stolz?" },
+      { label: "Wichtigstes Projekt", query: "Worauf ist Geza am meisten stolz?" },
       { label: "OOB vs. Custom", query: "Wie ist Gezas Ansatz bei Standard (OOB) vs. individuellem Code?" },
       { label: "Verfügbarkeit", query: "Ist er offen für Hybrid-, Vor-Ort- oder Remote-Positionen?" }
     ],
     hu: [
       { label: "Munkamódszer", query: "Hogyan fejleszt szoftvert Géza?" },
       { label: "Modulok", query: "Milyen ServiceNow modulokban van tapasztalata Gézának?" },
-      { label: "Spin-off", query: "Mire a legbüszkébb Géza?" },
+      { label: "Fő eredmény", query: "Mire a legbüszkébb Géza?" },
       { label: "OOB vs. egyedi", query: "Mi Géza hozzáállása az Out-of-the-Box (OOB) és az egyedi kód kérdéséhez?" },
       { label: "Elérhetőség", query: "Nyitott hibrid, helyszíni vagy távmunkára?" }
     ]
