@@ -86,12 +86,16 @@ ssh "${MAC_TARGET}" 'bash -s' << 'EOF'
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );'
 
-  # Import/update n8n workflows using Node 20 (required by n8n v2)
-  NODE_BIN="/usr/local/bin/node"
-  N8N_BIN="/usr/local/bin/n8n"
+  # Import/update n8n workflows (supports both Apple Silicon /opt/homebrew/bin and /usr/local/bin)
+  export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH
+  N8N_BIN="$(command -v n8n)"
+  if [ -z "$N8N_BIN" ]; then
+    echo "❌ n8n binary not found in PATH ($PATH)" >&2
+    exit 1
+  fi
 
-  $NODE_BIN $N8N_BIN import:workflow --input=/Users/gezahorvath/resume-ai/contact-form-workflow.json 2>/dev/null || true
-  $NODE_BIN $N8N_BIN import:workflow --input=/Users/gezahorvath/resume-ai/resume-chat-workflow.json 2>/dev/null || true
+  "$N8N_BIN" import:workflow --input=/Users/gezahorvath/resume-ai/contact-form-workflow.json
+  "$N8N_BIN" import:workflow --input=/Users/gezahorvath/resume-ai/resume-chat-workflow.json
 
   # Ensure Contact Form workflow is active (deactivate older duplicates)
   CONTACT_WF_ID=$(sqlite3 ~/.n8n/database.sqlite "SELECT id FROM workflow_entity WHERE name LIKE '%Contact%Form%' ORDER BY updatedAt DESC LIMIT 1;")
@@ -99,7 +103,7 @@ ssh "${MAC_TARGET}" 'bash -s' << 'EOF'
     echo "Publishing Contact Form Workflow ID: $CONTACT_WF_ID"
     sqlite3 ~/.n8n/database.sqlite "UPDATE workflow_entity SET active = 0 WHERE name LIKE '%Contact%Form%' AND id != '$CONTACT_WF_ID';"
     sqlite3 ~/.n8n/database.sqlite "UPDATE workflow_entity SET active = 1 WHERE id = '$CONTACT_WF_ID';"
-    $NODE_BIN $N8N_BIN publish:workflow --id="$CONTACT_WF_ID" 2>/dev/null || true
+    "$N8N_BIN" publish:workflow --id="$CONTACT_WF_ID"
     sqlite3 ~/.n8n/database.sqlite "DELETE FROM webhook_entity WHERE webhookPath = 'contact-submit';"
     sqlite3 ~/.n8n/database.sqlite "INSERT OR REPLACE INTO webhook_entity (workflowId, webhookPath, method, node, webhookId, pathLength) VALUES ('$CONTACT_WF_ID', 'contact-submit', 'POST', 'Webhook Trigger', '', 1);"
   fi
@@ -110,7 +114,7 @@ ssh "${MAC_TARGET}" 'bash -s' << 'EOF'
     echo "Publishing AI Resume Chat Workflow ID: $CHAT_WF_ID"
     sqlite3 ~/.n8n/database.sqlite "UPDATE workflow_entity SET active = 0 WHERE name LIKE '%Resume%Chat%' AND id != '$CHAT_WF_ID';"
     sqlite3 ~/.n8n/database.sqlite "UPDATE workflow_entity SET active = 1 WHERE id = '$CHAT_WF_ID';"
-    $NODE_BIN $N8N_BIN publish:workflow --id="$CHAT_WF_ID" 2>/dev/null || true
+    "$N8N_BIN" publish:workflow --id="$CHAT_WF_ID"
     sqlite3 ~/.n8n/database.sqlite "DELETE FROM webhook_entity WHERE webhookPath = 'resume-chat';"
     sqlite3 ~/.n8n/database.sqlite "INSERT OR REPLACE INTO webhook_entity (workflowId, webhookPath, method, node, webhookId, pathLength) VALUES ('$CHAT_WF_ID', 'resume-chat', 'POST', 'Webhook Trigger', '', 1);"
   fi
