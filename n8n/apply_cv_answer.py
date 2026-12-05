@@ -78,6 +78,93 @@ def find_target_question(queue: Dict[str, Any], qid: Optional[str]) -> Optional[
     return None
 
 
+def proofread_hungarian_entry(
+    en_entry: Dict[str, str],
+    hu_entry: Dict[str, str],
+    model: str = OLLAMA_MODEL,
+) -> Dict[str, str]:
+    """
+    Dedicated second pass on Mac mini M6 Ollama (qwen3.5:9b) to proofread and
+    polish Hungarian grammar (case suffixes, vowel harmony, natural HR/IT idioms)
+    against the English source while preserving all facts, dates, and emails.
+    """
+    system_prompt = (
+        "Te egy anyanyelvi magyar szakmai lektor és HR/IT szövegszerkesztő vagy.\n"
+        "Feladatod: ellenőrizd és javítsd ki az alábbi magyar CV GYIK kérdést és választ az angol eredeti alapján.\n\n"
+        "Szigorú szabályok:\n"
+        "1. Ellenőrizd a magyar esetragokat és vonzatokat (pl. 'nem ad meg bérigényt' vagy 'nem közöl bérigényt', "
+        "SOHA ne írj hibás 'nem közöl bérigénnyel' alakot; 'bérrel kapcsolatos kérdésekkel' a mesterkélt 'bérszempontú' helyett).\n"
+        "2. Ellenőrizd a magánhangzó-harmóniát, a természetes magyar szórendet és a harmadik személyű szakmai stílust ('Géza...', 'Ő...').\n"
+        "3. TARTALMI HŰSÉG: Minden dátumot, évet (pl. 2027), számot és e-mail címet pontosan tarts meg, ne adj hozzá új tényt.\n"
+        "4. A kérdés végén legyen '?' jel.\n\n"
+        'KIZÁRÓLAG érvényes JSON-t adj vissza: {"question": "...", "answer": "..."}'
+    )
+    user_prompt = (
+        f"English reference Q: {en_entry['question']}\n"
+        f"English reference A: {en_entry['answer']}\n\n"
+        f"Draft Hungarian Q: {hu_entry['question']}\n"
+        f"Draft Hungarian A: {hu_entry['answer']}\n"
+    )
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+        "stream": False,
+        "think": False,
+        "format": "json",
+        "options": {"temperature": 0.0, "num_predict": 260},
+    }
+    try:
+        req = urllib.request.Request(
+            OLLAMA_URL,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=40) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+        content = (raw.get("message", {}).get("content") or "").strip()
+        content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.DOTALL).strip()
+        parsed = json.loads(content)
+        q_str = re.sub(r"\s+", " ", str(parsed.get("question") or "")).strip()
+        a_str = re.sub(r"\s+", " ", str(parsed.get("answer") or "")).strip()
+        if q_str and a_str:
+            if not q_str.endswith("?"):
+                q_str += "?"
+            return {"question": q_str, "answer": a_str}
+    except Exception:
+        pass
+    return hu_entry
+
+
+def parse_batch_replies(message: str) -> List[Tuple[str, str]]:
+    """
+    Parse one or more `Q-xxx: <reply>` items from a single WhatsApp message.
+    Supports multi-line or single-line messages such as:
+      Q-002: Born in 1986.
+      Q-003: skip
+    """
+    pattern = re.compile(r"(?:^|[\n\r;])\s*(Q-?\d+)\s*[:\-–—]\s*", re.IGNORECASE)
+    matches = list(pattern.finditer(message or ""))
+    if not matches:
+        return []
+    results: List[Tuple[str, str]] = []
+    for idx, match in enumerate(matches):
+        qid = normalize_qid(match.group(1)) or match.group(1).upper()
+        start = match.end()
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(message)
+        body = message[start:end].strip()
+        if body:
+            results.append((qid, body))
+    return results
+
+
+def is_skip_reply(text: str) -> bool:
+    return bool(re.fullmatch(r"(?:skip|ignore|dismiss|kihagy|kihagyás|überspringen)\.?", (text or "").strip(), re.IGNORECASE))
+
+
 def generate_trilingual_faq(
     original_question: str,
     raw_answer: str,
@@ -157,6 +244,8 @@ def generate_trilingual_faq(
                 if not q_str.endswith("?"):
                     q_str += "?"
                 validated[lang] = {"question": q_str, "answer": a_str}
+            # Dedicated Hungarian grammar & case-suffix proofread pass
+            validated["hu"] = proofread_hungarian_entry(validated["en"], validated["hu"], model=model)
             return validated
         except Exception as exc:
             last_err = exc
@@ -274,6 +363,91 @@ def update_context_files(
     return updated
 
 
+def apply_single_item(
+    queue: Dict[str, Any],
+    qpath: Path,
+    qid: Optional[str],
+    raw_answer: Optional[str],
+    skip: bool,
+    model: str,
+    dry_run: bool,
+    adhoc_question: Optional[str] = None,
+) -> Tuple[int, Dict[str, Any]]:
+    target = find_target_question(queue, qid) if not adhoc_question else None
+
+    if skip or (raw_answer and is_skip_reply(raw_answer)):
+        if not target:
+            return 1, {"status": "error", "id": qid, "error": "No matching pending question found."}
+        target["status"] = "skipped"
+        target["answeredAt"] = utc_now_iso()
+        if not dry_run:
+            save_queue(queue, qpath)
+        return 0, {"status": "skipped", "id": target["id"], "question": target["question"]}
+
+    if not raw_answer or not raw_answer.strip():
+        return 1, {"status": "error", "id": qid, "error": "--answer is required unless --list or --skip is used."}
+
+    if adhoc_question:
+        orig_question = adhoc_question.strip()
+        src_lang = "en"
+        qid_label = "AD-HOC"
+    else:
+        if not target:
+            return 1, {"status": "error", "id": qid, "error": f"No pending question found (id={qid or 'latest'})."}
+        orig_question = target["question"]
+        src_lang = target.get("language", "en")
+        qid_label = target["id"]
+
+    trilingual = generate_trilingual_faq(
+        original_question=orig_question,
+        raw_answer=raw_answer.strip(),
+        source_language=src_lang,
+        model=model,
+    )
+
+    if dry_run:
+        return 0, {
+            "status": "dry_run",
+            "id": qid_label,
+            "originalQuestion": orig_question,
+            "model": model,
+            "trilingual": trilingual,
+        }
+
+    updated_files = update_context_files(
+        trilingual=trilingual,
+        combined_paths=[
+            N8N_FILES_DIR / "geza-cv-context.md",
+            RESUME_AI_DIR / "geza-cv-context.md",
+        ],
+        standalone_de_paths=[
+            N8N_FILES_DIR / "geza-cv-context.de.md",
+            RESUME_AI_DIR / "geza-cv-context.de.md",
+        ],
+        standalone_hu_paths=[
+            N8N_FILES_DIR / "geza-cv-context.hu.md",
+            RESUME_AI_DIR / "geza-cv-context.hu.md",
+        ],
+    )
+
+    if target is not None:
+        target["status"] = "answered"
+        target["answeredAt"] = utc_now_iso()
+        target["rawAnswer"] = raw_answer.strip()
+        target["formatted"] = trilingual
+        target["formatterModel"] = model
+        save_queue(queue, qpath)
+
+    return 0, {
+        "status": "updated",
+        "id": qid_label,
+        "originalQuestion": orig_question,
+        "model": model,
+        "trilingual": trilingual,
+        "updatedFiles": updated_files,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Apply Geza's answer to an unanswered CV chatbot question in EN, DE, and HU."
@@ -281,6 +455,10 @@ def main() -> int:
     parser.add_argument("--list", action="store_true", help="List pending unanswered questions")
     parser.add_argument("--id", dest="qid", help="Question ID (e.g. Q-001). Defaults to latest pending question.")
     parser.add_argument("--answer", help="Geza's raw answer text")
+    parser.add_argument(
+        "--message",
+        help="Full WhatsApp reply text containing one or more 'Q-xxx: <answer|skip>' entries (processed in one call)",
+    )
     parser.add_argument("--question", help="Ad-hoc question text (if adding a Q&A not in the queue)")
     parser.add_argument("--skip", action="store_true", help="Mark the question as skipped/dismissed")
     parser.add_argument("--queue-file", default=str(QUEUE_FILE), help="Path to unanswered_questions.json")
@@ -306,97 +484,51 @@ def main() -> int:
         print(json.dumps({"pendingCount": len(pending), "pending": pending}, indent=2, ensure_ascii=False))
         return 0
 
-    target = find_target_question(queue, args.qid) if not args.question else None
-
-    if args.skip:
-        if not target:
-            print(json.dumps({"status": "error", "error": "No matching pending question found."}))
-            return 1
-        target["status"] = "skipped"
-        target["answeredAt"] = utc_now_iso()
-        if not args.dry_run:
-            save_queue(queue, qpath)
-        print(json.dumps({"status": "skipped", "id": target["id"], "question": target["question"]}, indent=2, ensure_ascii=False))
-        return 0
-
-    if not args.answer or not args.answer.strip():
-        print(json.dumps({"status": "error", "error": "--answer is required unless --list or --skip is used."}))
-        return 1
-
-    if args.question:
-        orig_question = args.question.strip()
-        src_lang = "en"
-        qid_label = "AD-HOC"
-    else:
-        if not target:
-            print(json.dumps({"status": "error", "error": f"No pending question found (id={args.qid or 'latest'})."}))
-            return 1
-        orig_question = target["question"]
-        src_lang = target.get("language", "en")
-        qid_label = target["id"]
-
-    trilingual = generate_trilingual_faq(
-        original_question=orig_question,
-        raw_answer=args.answer.strip(),
-        source_language=src_lang,
-        model=args.model,
-    )
-
-    if args.dry_run:
-        print(
-            json.dumps(
-                {
-                    "status": "dry_run",
-                    "id": qid_label,
-                    "originalQuestion": orig_question,
-                    "model": args.model,
-                    "trilingual": trilingual,
-                },
-                indent=2,
-                ensure_ascii=False,
+    if args.message:
+        batch = parse_batch_replies(args.message)
+        if not batch:
+            # Treat entire message as a reply to the latest pending question
+            code, res = apply_single_item(
+                queue=queue,
+                qpath=qpath,
+                qid=args.qid,
+                raw_answer=args.message,
+                skip=is_skip_reply(args.message),
+                model=args.model,
+                dry_run=args.dry_run,
             )
-        )
-        return 0
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+            return code
+        results = []
+        exit_code = 0
+        for qid, body in batch:
+            code, res = apply_single_item(
+                queue=queue,
+                qpath=qpath,
+                qid=qid,
+                raw_answer=body,
+                skip=is_skip_reply(body),
+                model=args.model,
+                dry_run=args.dry_run,
+            )
+            if code != 0:
+                exit_code = code
+            results.append(res)
+        print(json.dumps({"batchCount": len(results), "results": results}, indent=2, ensure_ascii=False))
+        return exit_code
 
-    updated_files = update_context_files(
-        trilingual=trilingual,
-        combined_paths=[
-            N8N_FILES_DIR / "geza-cv-context.md",
-            RESUME_AI_DIR / "geza-cv-context.md",
-        ],
-        standalone_de_paths=[
-            N8N_FILES_DIR / "geza-cv-context.de.md",
-            RESUME_AI_DIR / "geza-cv-context.de.md",
-        ],
-        standalone_hu_paths=[
-            N8N_FILES_DIR / "geza-cv-context.hu.md",
-            RESUME_AI_DIR / "geza-cv-context.hu.md",
-        ],
+    code, res = apply_single_item(
+        queue=queue,
+        qpath=qpath,
+        qid=args.qid,
+        raw_answer=args.answer,
+        skip=args.skip,
+        model=args.model,
+        dry_run=args.dry_run,
+        adhoc_question=args.question,
     )
-
-    if target is not None:
-        target["status"] = "answered"
-        target["answeredAt"] = utc_now_iso()
-        target["rawAnswer"] = args.answer.strip()
-        target["formatted"] = trilingual
-        target["formatterModel"] = args.model
-        save_queue(queue, qpath)
-
-    print(
-        json.dumps(
-            {
-                "status": "updated",
-                "id": qid_label,
-                "originalQuestion": orig_question,
-                "model": args.model,
-                "trilingual": trilingual,
-                "updatedFiles": updated_files,
-            },
-            indent=2,
-            ensure_ascii=False,
-        )
-    )
-    return 0
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return code
 
 
 if __name__ == "__main__":

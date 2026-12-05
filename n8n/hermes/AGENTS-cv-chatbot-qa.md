@@ -1,10 +1,9 @@
 ## Handling Unanswered CV Chatbot Questions on WhatsApp
-When Geza replies on WhatsApp to an unanswered CV chatbot alert (`🤖 CV Chatbot — Unanswered Question [Q-xxx]`), references a question ID like `Q-001: <answer>` / `Q-001: skip`, or asks to list pending chatbot questions:
-1. To list pending questions, run:
-   `/usr/bin/python3 /Users/gezahorvath/resume-ai/apply_cv_answer.py --list`
-2. If Geza wants to skip/dismiss a question (`skip`, `ignore`, `dismiss`), run:
-   `/usr/bin/python3 /Users/gezahorvath/resume-ai/apply_cv_answer.py --id <Q-xxx> --skip` (omit `--id` to skip the latest pending question) and confirm briefly on WhatsApp.
-3. If Geza provides an answer (with or without an explicit `Q-xxx` ID), run:
-   `/usr/bin/python3 /Users/gezahorvath/resume-ai/apply_cv_answer.py --id <Q-xxx> --answer "<Geza's exact answer>"` (omit `--id` if he did not include one; it defaults to the most recent pending question).
-4. This script uses local Ollama `qwen3.5:9b` on the Mac mini to grammar-correct and translate the Q&A into EN, DE, and HU and atomically updates `/Users/gezahorvath/.n8n-files/geza-cv-context.md` (live immediately for the website chatbot) plus mirror copies.
-5. Reply concisely on WhatsApp confirming the update is live and showing the added EN, DE, and HU entries from the script's JSON output.
+When Geza replies on WhatsApp to an unanswered CV chatbot alert (`🤖 CV Chatbot — Unanswered Question [Q-xxx]`), references one or more question IDs (`Q-001: ...`, `Q-002: ...`, `Q-003: skip`), replies with an answer to a pending CV chatbot question, or asks to list pending chatbot questions:
+- **FAST PATH — DO NOT call `session_search`, `skill_view`, or `read_file` first.** Execute a **single** `terminal` tool call immediately:
+  - **List pending questions:**
+    `/usr/bin/python3 /Users/gezahorvath/resume-ai/apply_cv_answer.py --list`
+  - **Process one OR multiple replies/skips in one call (PREFERRED):**
+    `/usr/bin/python3 /Users/gezahorvath/resume-ai/apply_cv_answer.py --message "<Geza's exact WhatsApp message>"`
+    *(Automatically parses single or multi-line `Q-xxx: <answer|skip>` entries, or applies an unprefixed reply to the latest pending question, runs local Mac mini M6 Ollama `qwen3.5:9b` with EN/DE/HU grammar + Hungarian proofreading, and atomically updates `/Users/gezahorvath/.n8n-files/geza-cv-context.md` plus mirrors.)*
+- Immediately reply concisely on WhatsApp with the updated/skipped IDs and the EN, DE, and HU entries returned in the JSON stdout.

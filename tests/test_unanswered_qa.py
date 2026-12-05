@@ -176,5 +176,18 @@ class TestN8nWorkflowStructure(unittest.TestCase):
         self.assertIn("Analyze & Notify via Hermes WhatsApp", if_true_targets)
 
 
+class TestBatchReplyParsing(unittest.TestCase):
+    def test_parses_multiple_replies_and_skip(self):
+        msg = "Q-002: Born in 1986.\nQ-003: skip"
+        parsed = apply_cv_answer.parse_batch_replies(msg)
+        self.assertEqual(parsed, [("Q-002", "Born in 1986."), ("Q-003", "skip")])
+        self.assertFalse(apply_cv_answer.is_skip_reply(parsed[0][1]))
+        self.assertTrue(apply_cv_answer.is_skip_reply(parsed[1][1]))
+
+    def test_parses_lowercase_and_short_id(self):
+        parsed = apply_cv_answer.parse_batch_replies("q-2: My favorite food is goulash; q-3 - skip")
+        self.assertEqual(parsed, [("Q-002", "My favorite food is goulash"), ("Q-003", "skip")])
+
+
 if __name__ == "__main__":
     unittest.main()
