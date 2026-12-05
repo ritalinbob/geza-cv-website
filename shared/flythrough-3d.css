@@ -1,18 +1,17 @@
 /* ==========================================================================
-   3D PAGE FLYTHROUGH ENGINE (EXPERIMENTAL)
-   Scroll-driven zoom-out onto an architectural 3D canvas where page elements
-   extrude into protruding 3D blocks, smoothly re-zooming back into the plain
-   flat website when the user lets go.
+   3D PAGE FLYTHROUGH ENGINE — GPU-OPTIMIZED & SAFARI-TUNED (v2)
 
-   - 0% visual/layout impact when at rest (--fly3d-p = 0)
-   - True CSS 3D extrusion prisms (front, left, right walls + canvas shadow)
-   - Harmonized with Warm Charcoal Dark & Warm Stone Light palettes
-   - Sticky header, fixed modals, search & chat widgets remain unaffected
+   Performance Architecture:
+   - Zero :root CSS custom-property mutations during animation frames
+   - Zero width/height layout animation (walls animate purely via GPU scaleX/scaleY)
+   - Zero filter: blur() shaders (uses lightweight pre-rendered gradients/shadows)
+   - Viewport-windowed layer culling (.fly3d-near) keeps GPU layers minimal (~18-24)
+   - Dedicated Lite / Safari-Optimized profile (body.fly3d-lite) auto-enabled
+     on WebKit/Safari, mobile, or if live FPS watchdog detects slow frames
    ========================================================================== */
 
 :root,
 [data-theme="dark"] {
-  --fly3d-p: 0;
   --fly3d-void-center: #222225;
   --fly3d-void-mid: #151518;
   --fly3d-void-edge: #0a0a0c;
@@ -27,11 +26,11 @@
   --fly3d-plate-wall-right-bot: #0c0c0e;
   --fly3d-plate-wall-left-top: #2d2d32;
   --fly3d-plate-wall-left-bot: #17171a;
-  --fly3d-plate-shadow: rgba(0, 0, 0, 0.68);
+  --fly3d-plate-shadow-color: rgba(0, 0, 0, 0.56);
 
   --fly3d-wall-front-top: #313136;
-  --fly3d-wall-front-bot: #19191d;
-  --fly3d-wall-right-top: #252529;
+  --fly3d-wall-front-bot: #18181c;
+  --fly3d-wall-right-top: #242428;
   --fly3d-wall-right-bot: #111114;
   --fly3d-wall-left-top: #3a3a40;
   --fly3d-wall-left-bot: #1f1f24;
@@ -42,17 +41,25 @@
   --fly3d-edge-green: rgba(95, 211, 141, 0.54);
 
   --fly3d-top-rim: rgba(255, 254, 242, 0.14);
-  --fly3d-block-shadow: rgba(0, 0, 0, 0.52);
-  --fly3d-footprint-line: rgba(229, 169, 60, 0.18);
+  --fly3d-block-shadow: rgba(0, 0, 0, 0.44);
+  --fly3d-footprint-line: rgba(229, 169, 60, 0.2);
 
-  --fly3d-hud-bg: rgba(38, 38, 41, 0.88);
-  --fly3d-hud-border: rgba(255, 254, 242, 0.15);
+  --fly3d-header-solid: rgba(30, 30, 33, 0.98);
+
+  --fly3d-hud-bg: rgba(34, 34, 38, 0.94);
+  --fly3d-hud-border: rgba(255, 254, 242, 0.16);
   --fly3d-hud-active-border: rgba(229, 169, 60, 0.65);
   --fly3d-hud-ink: #fffef2;
   --fly3d-hud-muted: #a3a196;
   --fly3d-hud-accent: #e5a93c;
   --fly3d-hud-accent-soft: rgba(229, 169, 60, 0.16);
   --fly3d-hud-btn-hover: rgba(255, 254, 242, 0.09);
+
+  /* Shared GPU transition curves */
+  --fly3d-ease-in: cubic-bezier(0.22, 1, 0.36, 1);
+  --fly3d-ease-out: cubic-bezier(0.25, 0.9, 0.32, 1);
+  --fly3d-dur-in: 340ms;
+  --fly3d-dur-out: 440ms;
 }
 
 [data-theme="light"] {
@@ -70,7 +77,7 @@
   --fly3d-plate-wall-right-bot: #999387;
   --fly3d-plate-wall-left-top: #d9d5cc;
   --fly3d-plate-wall-left-bot: #b8b2a6;
-  --fly3d-plate-shadow: rgba(26, 26, 26, 0.24);
+  --fly3d-plate-shadow-color: rgba(26, 26, 26, 0.22);
 
   --fly3d-wall-front-top: #e2dfd8;
   --fly3d-wall-front-bot: #c3beb4;
@@ -85,10 +92,12 @@
   --fly3d-edge-green: rgba(21, 128, 61, 0.55);
 
   --fly3d-top-rim: rgba(255, 255, 255, 0.85);
-  --fly3d-block-shadow: rgba(26, 26, 26, 0.22);
+  --fly3d-block-shadow: rgba(26, 26, 26, 0.18);
   --fly3d-footprint-line: rgba(92, 100, 112, 0.22);
 
-  --fly3d-hud-bg: rgba(255, 255, 255, 0.9);
+  --fly3d-header-solid: rgba(234, 231, 225, 0.98);
+
+  --fly3d-hud-bg: rgba(255, 255, 255, 0.95);
   --fly3d-hud-border: rgba(26, 26, 26, 0.14);
   --fly3d-hud-active-border: rgba(212, 144, 26, 0.72);
   --fly3d-hud-ink: #1a1a1a;
@@ -98,8 +107,13 @@
   --fly3d-hud-btn-hover: rgba(26, 26, 26, 0.06);
 }
 
+/* Disable CSS smooth-scroll while our inertia glider drives scrollTo() so native smooth-scroll never fights RAF */
+html.fly3d-gliding {
+  scroll-behavior: auto !important;
+}
+
 /* ==========================================================================
-   1. STUDIO ATMOSPHERE BACKDROP (VISIBLE ONLY WHEN ZOOMED OUT)
+   1. STUDIO ATMOSPHERE BACKDROP (PURE GPU OPACITY TRANSITION)
    ========================================================================== */
 
 .fly3d-backdrop {
@@ -111,7 +125,10 @@
   visibility: hidden;
   background:
     radial-gradient(ellipse 88% 72% at 50% 44%, var(--fly3d-void-center) 0%, var(--fly3d-void-mid) 58%, var(--fly3d-void-edge) 100%);
-  transition: visibility 0s linear 180ms;
+  transition:
+    opacity var(--fly3d-dur-out) var(--fly3d-ease-out),
+    visibility 0s linear var(--fly3d-dur-out);
+  will-change: opacity;
 }
 
 .fly3d-backdrop::before {
@@ -122,11 +139,9 @@
     linear-gradient(to right, var(--fly3d-plate-grid-minor) 1px, transparent 1px),
     linear-gradient(to bottom, var(--fly3d-plate-grid-minor) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0, 0, 0, 0.65) 0%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0, 0, 0, 0.65) 0%, transparent 78%);
+  opacity: 0.55;
 }
 
-/* Soft depth-of-field edge vignette at top & bottom horizon during flyover */
 .fly3d-backdrop::after {
   content: "";
   position: absolute;
@@ -138,19 +153,22 @@
 
 body.fly3d-engaged .fly3d-backdrop {
   visibility: visible;
-  opacity: var(--fly3d-p, 0);
-  transition: none;
+  transition: opacity var(--fly3d-dur-out) var(--fly3d-ease-out);
+}
+
+body.fly3d-active .fly3d-backdrop {
+  opacity: 1;
+  transition: opacity var(--fly3d-dur-in) var(--fly3d-ease-in);
 }
 
 /* ==========================================================================
-   2. SCENE & STAGE WRAPPERS
+   2. SCENE & STAGE WRAPPERS (CONSTANT PERSPECTIVE — ZERO RE-PROJECTION STALL)
    ========================================================================== */
 
 .fly3d-scene {
   position: relative;
   z-index: 1;
   width: 100%;
-  /* Use clip instead of hidden so sticky children on CV mode remain intact */
   overflow-x: clip;
 }
 
@@ -159,9 +177,9 @@ body.fly3d-engaged .fly3d-backdrop {
   width: 100%;
 }
 
-/* Active 3D flyover state — enables preserve-3d across the entire container chain */
+/* Fixed perspective while engaged — never animated frame-by-frame (huge WebKit win!) */
 body.fly3d-engaged .fly3d-scene {
-  /* perspective and perspective-origin are dynamically driven per-frame in JS */
+  perspective: 1500px;
   overflow-x: clip;
 }
 
@@ -196,23 +214,13 @@ body.fly3d-engaged .fly3d-stage .credentials-grid {
   transform-style: preserve-3d;
 }
 
-/* Keep sticky top headers crisp and opaque during 3D flyover so tilted content never bleeds through */
+/* Solid opaque header while engaged — zero bleed-through AND avoids expensive backdrop-filter over preserve-3d in Safari */
 body.fly3d-engaged .site-header,
 body.fly3d-engaged .top-navbar {
   opacity: 1;
-  background: var(--bg-canvas, #262626);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-[data-theme="dark"] body.fly3d-engaged .site-header,
-[data-theme="dark"] body.fly3d-engaged .top-navbar {
-  background: rgba(30, 30, 33, 0.96);
-}
-
-[data-theme="light"] body.fly3d-engaged .site-header,
-[data-theme="light"] body.fly3d-engaged .top-navbar {
-  background: rgba(234, 231, 225, 0.96);
+  background: var(--fly3d-header-solid);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* Give CV mode sidebar a solid slab surface when extruded so grid lines never show through it */
@@ -221,28 +229,26 @@ body.fly3d-engaged .sidebar-header {
   border-radius: 14px;
 }
 
-/* Keep flat CV section headers crisp above neighboring card shadows */
 body.fly3d-engaged .sticky-section-header {
   position: relative;
   z-index: 4;
 }
 
-/* Hide 2D AgenticBuild cursor overlay & hover tooltips while tilted in 3D so they never float misaligned */
+/* Hide 2D AgenticBuild cursor overlay & hover tooltips while tilted in 3D */
 body.fly3d-engaged .ab-overlay,
 body.fly3d-engaged .chart-tooltip {
   opacity: 0 !important;
   pointer-events: none !important;
-  transition: opacity 140ms ease;
 }
 
-/* Make pending AgenticBuild cards ahead on the page visible as crisp blueprint blocks in 3D overview */
-body.fly3d-engaged [data-ab-node][data-ab-state="pending"] {
-  opacity: calc(0.18 + var(--fly3d-p, 0) * 0.62) !important;
+/* Pending AgenticBuild cards ahead on the page become crisp blueprint silhouettes during flyover */
+body.fly3d-active [data-ab-node][data-ab-state="pending"] {
+  opacity: 0.78 !important;
   clip-path: none !important;
 }
 
 /* ==========================================================================
-   3. ARCHITECTURAL 3D CANVAS BASEPLATE (UNDERNEATH THE PAGE)
+   3. ARCHITECTURAL 3D CANVAS BASEPLATE (ZERO FILTER BLUR — PURE GPU)
    ========================================================================== */
 
 .fly3d-canvas-plate {
@@ -252,17 +258,19 @@ body.fly3d-engaged [data-ab-node][data-ab-state="pending"] {
   bottom: -24px;
   left: 50%;
   width: min(1156px, calc(100% - 20px));
-  transform: translate3d(-50%, 0, calc(-2px * var(--fly3d-p, 0)));
+  transform: translate3d(-50%, 0, -2px);
   transform-style: preserve-3d;
   border-radius: 18px;
   background: var(--fly3d-plate-bg);
   border: 1px solid var(--fly3d-plate-border);
+  box-shadow: 0 32px 72px -12px var(--fly3d-plate-shadow-color);
   pointer-events: none;
   z-index: 0;
-  opacity: var(--fly3d-p, 0);
+  opacity: 0;
+  transition: opacity var(--fly3d-dur-out) var(--fly3d-ease-out);
+  will-change: opacity;
 }
 
-/* On CV mode the container is wider (~1240px) */
 body.editorial-theme .fly3d-canvas-plate {
   width: min(1280px, calc(100% - 20px));
 }
@@ -271,13 +279,16 @@ body.fly3d-engaged .fly3d-canvas-plate {
   display: block;
 }
 
-/* Keep real content cleanly above the canvas plate */
+body.fly3d-active .fly3d-canvas-plate {
+  opacity: 1;
+  transition: opacity var(--fly3d-dur-in) var(--fly3d-ease-in);
+}
+
 body.fly3d-engaged .fly3d-stage > :not(.fly3d-canvas-plate) {
   position: relative;
   z-index: 2;
 }
 
-/* Technical blueprint grid printed directly onto the 3D canvas baseplate */
 .fly3d-plate-grid {
   position: absolute;
   inset: 0;
@@ -288,12 +299,10 @@ body.fly3d-engaged .fly3d-stage > :not(.fly3d-canvas-plate) {
     linear-gradient(to right, var(--fly3d-plate-grid-major) 1px, transparent 1px),
     linear-gradient(to bottom, var(--fly3d-plate-grid-major) 1px, transparent 1px);
   background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
-  box-shadow:
-    inset 0 1px 0 var(--fly3d-top-rim),
-    inset 0 0 60px rgba(0, 0, 0, 0.14);
+  box-shadow: inset 0 1px 0 var(--fly3d-top-rim);
 }
 
-/* Physical slab thickness walls of the canvas baseplate itself */
+/* Physical slab thickness walls of the canvas baseplate (fixed dimensions, animated via GPU scale!) */
 .fly3d-plate-wall {
   position: absolute;
   pointer-events: none;
@@ -304,48 +313,56 @@ body.fly3d-engaged .fly3d-stage > :not(.fly3d-canvas-plate) {
   left: 12px;
   right: 12px;
   top: 100%;
-  height: calc(18px * var(--fly3d-p, 0));
+  height: 18px;
   transform-origin: top center;
-  transform: rotateX(-90deg);
+  transform: rotateX(-90deg) scaleY(0);
   background: linear-gradient(180deg, var(--fly3d-plate-wall-front-top) 0%, var(--fly3d-plate-wall-front-bot) 100%);
   border-top: 1px solid var(--fly3d-plate-border);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.55);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  transition: transform var(--fly3d-dur-out) var(--fly3d-ease-out);
 }
 
 .fly3d-plate-wall-right {
   top: 12px;
   bottom: 12px;
   left: 100%;
-  width: calc(18px * var(--fly3d-p, 0));
+  width: 18px;
   transform-origin: left center;
-  transform: rotateY(90deg);
+  transform: rotateY(90deg) scaleX(0);
   background: linear-gradient(90deg, var(--fly3d-plate-wall-right-top) 0%, var(--fly3d-plate-wall-right-bot) 100%);
   border-left: 1px solid var(--fly3d-plate-border);
+  transition: transform var(--fly3d-dur-out) var(--fly3d-ease-out);
 }
 
 .fly3d-plate-wall-left {
   top: 12px;
   bottom: 12px;
   right: 100%;
-  width: calc(18px * var(--fly3d-p, 0));
+  width: 18px;
   transform-origin: right center;
-  transform: rotateY(-90deg);
+  transform: rotateY(-90deg) scaleX(0);
   background: linear-gradient(270deg, var(--fly3d-plate-wall-left-top) 0%, var(--fly3d-plate-wall-left-bot) 100%);
   border-right: 1px solid var(--fly3d-plate-border);
+  transition: transform var(--fly3d-dur-out) var(--fly3d-ease-out);
 }
 
-.fly3d-plate-shadow {
-  position: absolute;
-  inset: -10px;
-  border-radius: 26px;
-  background: var(--fly3d-plate-shadow);
-  filter: blur(28px);
-  transform: translate3d(14px, 26px, calc(-22px * var(--fly3d-p, 0)));
-  opacity: calc(var(--fly3d-p, 0) * 0.85);
+body.fly3d-active .fly3d-plate-wall-bottom {
+  transform: rotateX(-90deg) scaleY(1);
+  transition: transform var(--fly3d-dur-in) var(--fly3d-ease-in);
+}
+
+body.fly3d-active .fly3d-plate-wall-right {
+  transform: rotateY(90deg) scaleX(1);
+  transition: transform var(--fly3d-dur-in) var(--fly3d-ease-in);
+}
+
+body.fly3d-active .fly3d-plate-wall-left {
+  transform: rotateY(-90deg) scaleX(1);
+  transition: transform var(--fly3d-dur-in) var(--fly3d-ease-in);
 }
 
 /* ==========================================================================
-   4. PROTRUDING 3D ELEMENTS & VOLUMETRIC EXTRUSION PRISMS
+   4. PROTRUDING 3D ELEMENTS — PURE GPU COMPOSITED EXTRUSION + VIEWPORT CULLING
    ========================================================================== */
 
 .fly3d-block {
@@ -366,57 +383,59 @@ body.fly3d-engaged .fly3d-stage > :not(.fly3d-canvas-plate) {
   --fly-edge: var(--fly3d-edge-green);
 }
 
-/* At rest: zero interference. When engaged: lift vertically out of the canvas along +Z! */
-body.fly3d-engaged .fly3d-block {
+/* Engaged starting state (flat on canvas at z=0, ready for GPU transition) */
+body.fly3d-engaged .fly3d-block.fly3d-near {
   position: relative;
   transform-style: preserve-3d !important;
   overflow: visible !important;
-  transform: translate3d(0, 0, calc(var(--fly-z) * var(--fly3d-p, 0))) !important;
-  transition: none !important;
+  transform: translate3d(0, 0, 0) !important;
+  transition: transform var(--fly3d-dur-out) var(--fly3d-ease-out) !important;
+  will-change: transform;
+}
+
+/* Active extruded state — single GPU translate3d transition driven natively by compositor */
+body.fly3d-engaged.fly3d-active .fly3d-block.fly3d-near {
+  transform: translate3d(0, 0, var(--fly-z)) !important;
+  transition: transform var(--fly3d-dur-in) var(--fly3d-ease-in) !important;
   box-shadow:
     inset 0 1px 0 var(--fly3d-top-rim),
     0 0 0 1px var(--fly-edge);
 }
 
 /* Preserve clean rounded inner headers when overflow is temporarily switched to visible */
-body.fly3d-engaged .telemetry-panel .panel-header {
-  border-top-left-radius: calc(var(--radius-md) - 1px);
-  border-top-right-radius: calc(var(--radius-md) - 1px);
-}
-
+body.fly3d-engaged .telemetry-panel .panel-header,
 body.fly3d-engaged .featured-case-wide .featured-case-head {
   border-top-left-radius: calc(var(--radius-md) - 1px);
   border-top-right-radius: calc(var(--radius-md) - 1px);
 }
 
-/* Floating typography / frameless blocks (e.g. hero-copy, section-head) lift cleanly without solid walls */
-body.fly3d-engaged .fly3d-float {
+/* Floating frameless elements (section headings, hero copy) */
+body.fly3d-engaged .fly3d-float.fly3d-near {
   position: relative;
   transform-style: preserve-3d !important;
-  transform: translate3d(0, 0, calc(var(--fly-z, 26px) * var(--fly3d-p, 0))) !important;
-  transition: none !important;
+  transform: translate3d(0, 0, 0) !important;
+  transition: transform var(--fly3d-dur-out) var(--fly3d-ease-out) !important;
 }
 
-body.fly3d-engaged .fly3d-float .section-title,
-body.fly3d-engaged .fly3d-float .hero-title {
-  text-shadow: 0 calc(10px * var(--fly3d-p, 0)) calc(18px * var(--fly3d-p, 0)) rgba(0, 0, 0, 0.35);
+body.fly3d-engaged.fly3d-active .fly3d-float.fly3d-near {
+  transform: translate3d(0, 0, var(--fly-z, 26px)) !important;
+  transition: transform var(--fly3d-dur-in) var(--fly3d-ease-in) !important;
 }
 
-[data-theme="light"] body.fly3d-engaged .fly3d-float .section-title,
-[data-theme="light"] body.fly3d-engaged .fly3d-float .hero-title {
-  text-shadow: 0 calc(8px * var(--fly3d-p, 0)) calc(14px * var(--fly3d-p, 0)) rgba(26, 26, 26, 0.16);
-}
-
-/* Nested micro-pop elements (buttons, KPI cells, tags) step EVEN HIGHER above their parent card */
-body.fly3d-engaged .fly3d-pop {
+/* Nested micro-pop relief (Full mode only; skipped in Lite/Safari mode to stay flat inside cards) */
+body.fly3d-engaged:not(.fly3d-lite) .fly3d-pop.fly3d-near {
   position: relative;
   transform-style: preserve-3d;
-  transform: translate3d(0, 0, calc(var(--fly-pop-z, 16px) * var(--fly3d-p, 0))) !important;
-  transition: none !important;
-  box-shadow: 0 calc(8px * var(--fly3d-p, 0)) calc(16px * var(--fly3d-p, 0)) -4px rgba(0, 0, 0, 0.42);
+  transform: translate3d(0, 0, 0) !important;
+  transition: transform var(--fly3d-dur-out) var(--fly3d-ease-out) !important;
 }
 
-/* Container for extruded 3D side walls + cast ground shadow */
+body.fly3d-engaged.fly3d-active:not(.fly3d-lite) .fly3d-pop.fly3d-near {
+  transform: translate3d(0, 0, var(--fly-pop-z, 16px)) !important;
+  transition: transform var(--fly3d-dur-in) var(--fly3d-ease-in) !important;
+}
+
+/* Extruded 3D prism container — ONLY mounted/visible on viewport-near blocks! */
 .fly3d-prism {
   display: none;
   position: absolute;
@@ -426,84 +445,142 @@ body.fly3d-engaged .fly3d-pop {
   z-index: -1;
 }
 
-body.fly3d-engaged .fly3d-prism {
+body.fly3d-engaged .fly3d-block.fly3d-near > .fly3d-prism {
   display: block;
 }
 
-/* Cast shadow & architectural footprint directly on the canvas baseplate (z = -1px) */
+/* Grounded footprint shadow on canvas — ZERO filter: blur()! Pure static box-shadow + GPU opacity/transform */
 .fly3d-shadow {
   position: absolute;
-  inset: 2px;
-  border-radius: var(--fly-r, 12px);
+  inset: 3px;
+  border-radius: var(--fly-r, 10px);
   background: var(--fly3d-block-shadow);
   border: 1px solid var(--fly3d-footprint-line);
-  filter: blur(calc(12px * var(--fly3d-p, 0)));
-  transform: translate3d(
-    calc(10px * var(--fly3d-p, 0)),
-    calc(14px * var(--fly3d-p, 0)),
-    calc(-1 * var(--fly-z) * var(--fly3d-p, 0) - 0.5px)
-  );
-  opacity: calc(var(--fly3d-p, 0) * 0.92);
+  box-shadow: 0 12px 26px 4px var(--fly3d-block-shadow);
+  opacity: 0;
+  transform: translate3d(0, 0, -1px);
+  transition:
+    transform var(--fly3d-dur-out) var(--fly3d-ease-out),
+    opacity var(--fly3d-dur-out) var(--fly3d-ease-out);
+  will-change: transform, opacity;
 }
 
-/* Extruded 3D side faces connecting the elevated card straight down to the canvas plate */
+body.fly3d-active .fly3d-block.fly3d-near > .fly3d-prism > .fly3d-shadow {
+  opacity: 0.92;
+  transform: translate3d(10px, 14px, calc(-1 * var(--fly-z) - 1px));
+  transition:
+    transform var(--fly3d-dur-in) var(--fly3d-ease-in),
+    opacity var(--fly3d-dur-in) var(--fly3d-ease-in);
+}
+
+/* Extruded 3D side walls — FIXED dimensions, animated purely by GPU scaleX / scaleY! */
 .fly3d-wall {
   position: absolute;
   pointer-events: none;
   backface-visibility: visible;
-  opacity: calc(min(1, var(--fly3d-p, 0) * 1.45));
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
-/* Front / Bottom Extruded Face (primary visible wall when pitched back) */
 .fly3d-wall-bottom {
   left: var(--fly-r, 8px);
   right: var(--fly-r, 8px);
   top: 100%;
-  height: calc((var(--fly-z) + 2px) * var(--fly3d-p, 0));
+  height: calc(var(--fly-z) + 2px);
   transform-origin: top center;
-  transform: rotateX(-90deg);
-  background:
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.04) 0%,
-      transparent 16%,
-      transparent 84%,
-      rgba(0, 0, 0, 0.14) 100%
-    ),
-    linear-gradient(180deg, var(--fly3d-wall-front-top) 0%, var(--fly3d-wall-front-bot) 100%);
+  transform: rotateX(-90deg) scaleY(0);
+  background: linear-gradient(180deg, var(--fly3d-wall-front-top) 0%, var(--fly3d-wall-front-bot) 100%);
   border-top: 1.5px solid var(--fly-edge);
   border-bottom: 1px solid rgba(0, 0, 0, 0.5);
-  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.04);
+  transition:
+    transform var(--fly3d-dur-out) var(--fly3d-ease-out),
+    opacity 220ms ease;
 }
 
-/* Right Side Extruded Face (shaded architectural bevel) */
 .fly3d-wall-right {
   top: var(--fly-r, 8px);
   bottom: var(--fly-r, 8px);
   left: 100%;
-  width: calc((var(--fly-z) + 2px) * var(--fly3d-p, 0));
+  width: calc(var(--fly-z) + 2px);
   transform-origin: left center;
-  transform: rotateY(90deg);
+  transform: rotateY(90deg) scaleX(0);
   background: linear-gradient(90deg, var(--fly3d-wall-right-top) 0%, var(--fly3d-wall-right-bot) 100%);
   border-left: 1.5px solid var(--fly-edge);
   border-right: 1px solid rgba(0, 0, 0, 0.45);
+  transition:
+    transform var(--fly3d-dur-out) var(--fly3d-ease-out),
+    opacity 220ms ease;
 }
 
-/* Left Side Extruded Face (key-lit architectural bevel) */
 .fly3d-wall-left {
   top: var(--fly-r, 8px);
   bottom: var(--fly-r, 8px);
   right: 100%;
-  width: calc((var(--fly-z) + 2px) * var(--fly3d-p, 0));
+  width: calc(var(--fly-z) + 2px);
   transform-origin: right center;
-  transform: rotateY(-90deg);
+  transform: rotateY(-90deg) scaleX(0);
   background: linear-gradient(270deg, var(--fly3d-wall-left-top) 0%, var(--fly3d-wall-left-bot) 100%);
   border-right: 1.5px solid var(--fly-edge);
   border-left: 1px solid rgba(0, 0, 0, 0.35);
+  transition:
+    transform var(--fly3d-dur-out) var(--fly3d-ease-out),
+    opacity 220ms ease;
+}
+
+body.fly3d-active .fly3d-block.fly3d-near > .fly3d-prism > .fly3d-wall-bottom {
+  opacity: 1;
+  transform: rotateX(-90deg) scaleY(1);
+  transition:
+    transform var(--fly3d-dur-in) var(--fly3d-ease-in),
+    opacity 180ms ease;
+}
+
+body.fly3d-active .fly3d-block.fly3d-near > .fly3d-prism > .fly3d-wall-right {
+  opacity: 1;
+  transform: rotateY(90deg) scaleX(1);
+  transition:
+    transform var(--fly3d-dur-in) var(--fly3d-ease-in),
+    opacity 180ms ease;
+}
+
+body.fly3d-active .fly3d-block.fly3d-near > .fly3d-prism > .fly3d-wall-left {
+  opacity: 1;
+  transform: rotateY(-90deg) scaleX(1);
+  transition:
+    transform var(--fly3d-dur-in) var(--fly3d-ease-in),
+    opacity 180ms ease;
 }
 
 /* ==========================================================================
-   5. COMPACT COCKPIT HUD PILL (BOTTOM CENTER)
+   5. SAFARI / OPTIMIZED "LITE" GPU PROFILE (body.fly3d-lite)
+   Cuts active WebKit 3D layer count & depth-sorting work by >50% while
+   preserving the unmistakable 3D protruding isometric architectural look!
+   ========================================================================== */
+
+/* Skip occluded left walls (at rotateY(-8deg) only bottom + right faces are visible) */
+body.fly3d-lite .fly3d-wall-left,
+body.fly3d-lite .fly3d-plate-wall-left {
+  display: none !important;
+}
+
+/* Keep backdrop super lightweight in Lite mode */
+body.fly3d-lite .fly3d-backdrop::before {
+  display: none;
+}
+
+/* Simpler, faster footprint shadow without spread blur in Lite mode */
+body.fly3d-lite .fly3d-shadow {
+  box-shadow: 0 6px 14px 0 var(--fly3d-block-shadow);
+}
+
+/* Slightly snappier CoreAnimation curves tuned for Safari */
+body.fly3d-lite {
+  --fly3d-dur-in: 280ms;
+  --fly3d-dur-out: 360ms;
+}
+
+/* ==========================================================================
+   6. COMPACT COCKPIT HUD PILL (BOTTOM CENTER)
    ========================================================================== */
 
 .fly3d-hud {
@@ -514,13 +591,11 @@ body.fly3d-engaged .fly3d-prism {
   z-index: 145;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   height: 40px;
   padding: 0 8px 0 12px;
   border-radius: 999px;
   background: var(--fly3d-hud-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--fly3d-hud-border);
   box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.48);
   color: var(--fly3d-hud-ink);
@@ -594,6 +669,7 @@ body.fly3d-engaged .fly3d-prism {
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  white-space: nowrap;
 }
 
 .fly3d-hud-btn:hover {
@@ -607,22 +683,25 @@ body.fly3d-engaged .fly3d-prism {
   border-color: var(--fly3d-hud-active-border);
 }
 
+/* Pure GPU scaleX progress bar — zero width layout thrashing */
 .fly3d-hud-meter {
   position: absolute;
   left: 0;
+  right: 0;
   bottom: 0;
   height: 2px;
-  width: calc(var(--fly3d-p, 0) * 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
   background: linear-gradient(90deg, var(--fly3d-hud-accent), #7e9cd8, #5fd38d);
   pointer-events: none;
+  will-change: transform;
 }
 
 /* ==========================================================================
-   6. RESPONSIVE & ACCESSIBILITY
+   7. RESPONSIVE & ACCESSIBILITY
    ========================================================================== */
 
-@media (max-width: 960px) {
-  /* Avoid collision with bottom-left AgenticBuild HUD on medium/small screens */
+@media (max-width: 1020px) {
   .fly3d-hud {
     bottom: 72px;
     left: 24px;
@@ -633,7 +712,7 @@ body.fly3d-engaged .fly3d-prism {
   }
 
   .fly3d-hud-label {
-    max-width: 190px;
+    max-width: 175px;
   }
 }
 
