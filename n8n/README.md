@@ -102,20 +102,34 @@ CREATE TABLE contacts (
 
 ---
 
-### 2. AI Career Assistant Workflow
+### 2. AI Career Assistant Workflow (with Unanswered-Question Feedback Loop)
 - **Webhook Endpoint**: `http://Gezas-Mac-mini.local:5678/webhook/resume-chat`
 - **Trigger**: Visitor or recruiter asks a question in the career assistant
 - **Process**:
   1. Webhook Trigger receives question (max 300 chars)
   2. Reads CV & Context Dossier dynamically (`~/.n8n-files/geza-cv-context.md`)
   3. Extracts text and constructs grounded system prompt
-  4. Calls Ollama (`http://localhost:11434/api/generate`) with Qwen 2.5 7B
-  5. Appends inquiry to `~/resume-ai/chat_inquiries.jsonl`
-  6. Responds with JSON answer to client
+  4. Calls local Ollama (`http://localhost:11434/api/generate`) with `qwen3.5:9b` (`think: false`)
+  5. Responds immediately with JSON answer to client AND appends inquiry to `~/resume-ai/chat_inquiries.jsonl`
+  6. **Unanswered Question Analysis**: If the response indicates missing information (EN/DE/HU), n8n invokes `~/resume-ai/process_unanswered_question.py` on the Mac mini M4:
+     - Verifies & classifies the question locally with Ollama `qwen3.5:9b` (no Fedora PC wake)
+     - Deduplicates & queues it in `~/resume-ai/unanswered_questions.json` with a short ID (`Q-001`, `Q-002`, ...)
+     - Sends a WhatsApp alert to Geza via `hermes send --to whatsapp`
+  7. **WhatsApp Reply → Trilingual CV Context Update**:
+     - Geza replies on WhatsApp (e.g. `Q-001: My notice period is 3 months.` or `Q-001: skip`, or directly replies to the latest alert)
+     - Hermes Agent (via `~/.hermes/AGENTS.md` + `~/.hermes/skills/cv-chatbot-qa/SKILL.md`) runs `~/resume-ai/apply_cv_answer.py`
+     - `apply_cv_answer.py` uses local Ollama `qwen3.5:9b` on the Mac mini to grammar-correct and translate the Q&A into **English, German, and Hungarian** (third-person CV FAQ style)
+     - Creates timestamped backups in `~/resume-ai/context_backups/` and atomically updates `~/.n8n-files/geza-cv-context.md` (live on the very next chatbot request — no restart needed) plus mirror copies
+     - To pull WhatsApp-added FAQ entries back into this git repository later:
+       ```bash
+       scp macmini:~/.n8n-files/geza-cv-context*.md n8n/
+       ```
 
 ---
 
 ## Logged Inquiries & Submissions
 - **Contact Inquiries**: `~/resume-ai/contacts.sqlite` & `~/resume-ai/contacts.jsonl`
 - **Chat Inquiries**: `~/resume-ai/chat_inquiries.jsonl`
+- **Unanswered Questions Queue**: `~/resume-ai/unanswered_questions.json`
+- **CV Context Backups**: `~/resume-ai/context_backups/`
 

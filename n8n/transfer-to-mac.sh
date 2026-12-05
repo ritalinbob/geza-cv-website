@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Deploy AI Resume Chat & Recruiter Contact Automation to Mac mini M4
-# Target: gezahorvath@Gezas-Mac-mini.local:~/resume-ai/
+# Deploy AI Resume Chat, Unanswered-Question Hermes/WhatsApp Loop & Contact
+# Automation to Mac mini M4
+# Target: macmini (or gezahorvath@Gezas-Mac-mini.local) -> ~/resume-ai/
 # ==============================================================================
 
 set -e
@@ -9,34 +10,65 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-MAC_HOST="${MAC_HOST:-Gezas-Mac-mini.local}"
-MAC_USER="${MAC_USER:-gezahorvath}"
+# Use SSH alias 'macmini' (Tailscale-routed) by default, or override with MAC_TARGET
+MAC_TARGET="${MAC_TARGET:-macmini}"
 DEST_DIR="~/resume-ai"
 
 echo "--------------------------------------------------------"
-echo "📡 Deploying AI Chat & Contact Automation to ${MAC_USER}@${MAC_HOST}..."
+echo "📡 Deploying AI Chat, Hermes Q&A Loop & Contact Automation to ${MAC_TARGET}..."
 echo "--------------------------------------------------------"
 
 # 1. Create remote directories
-ssh "${MAC_USER}@${MAC_HOST}" "mkdir -p ${DEST_DIR} ~/.n8n-files"
+ssh "${MAC_TARGET}" "mkdir -p ${DEST_DIR} ${DEST_DIR}/context_backups ~/.n8n-files ~/.hermes/skills/cv-chatbot-qa"
 
-# 2. Transfer workflows, scripts, context files, and knowledge base
+# 2. Back up live CV context file on Mac mini before syncing (preserves WhatsApp-added entries)
+ssh "${MAC_TARGET}" 'bash -s' << 'EOF'
+  set -e
+  if [ -f ~/.n8n-files/geza-cv-context.md ]; then
+    STAMP=$(date +%Y%m%d-%H%M%S)
+    cp ~/.n8n-files/geza-cv-context.md ~/resume-ai/context_backups/geza-cv-context.md.pre-deploy.${STAMP}.bak
+  fi
+EOF
+
+# 3. Transfer workflows, scripts, context files, Hermes skill, and knowledge base
 scp "${SCRIPT_DIR}/resume-chat-workflow.json" \
     "${SCRIPT_DIR}/contact-form-workflow.json" \
     "${SCRIPT_DIR}/save_contact.js" \
+    "${SCRIPT_DIR}/process_unanswered_question.py" \
+    "${SCRIPT_DIR}/apply_cv_answer.py" \
     "${SCRIPT_DIR}/geza-cv-context.md" \
     "${SCRIPT_DIR}/geza-cv-context.de.md" \
     "${SCRIPT_DIR}/geza-cv-context.hu.md" \
     "${SCRIPT_DIR}/setup-mac-mini.sh" \
     "${SCRIPT_DIR}/README.md" \
     "${REPO_ROOT}/shared/knowledge-base.json" \
-    "${MAC_USER}@${MAC_HOST}:${DEST_DIR}/"
+    "${MAC_TARGET}:${DEST_DIR}/"
 
-# 3. Configure permissions and sandbox files
-ssh "${MAC_USER}@${MAC_HOST}" 'bash -s' << 'EOF'
+scp "${SCRIPT_DIR}/hermes/cv-chatbot-qa/SKILL.md" \
+    "${MAC_TARGET}:~/.hermes/skills/cv-chatbot-qa/SKILL.md"
+
+scp "${SCRIPT_DIR}/hermes/AGENTS-cv-chatbot-qa.md" \
+    "${MAC_TARGET}:${DEST_DIR}/AGENTS-cv-chatbot-qa.md"
+
+# 4. Configure permissions, sandbox files, Hermes AGENTS.md rule, and n8n workflows
+ssh "${MAC_TARGET}" 'bash -s' << 'EOF'
   set -e
   cp ~/resume-ai/geza-cv-context*.md ~/.n8n-files/
-  chmod +x ~/resume-ai/setup-mac-mini.sh ~/resume-ai/save_contact.js
+  chmod +x ~/resume-ai/setup-mac-mini.sh \
+           ~/resume-ai/save_contact.js \
+           ~/resume-ai/process_unanswered_question.py \
+           ~/resume-ai/apply_cv_answer.py
+
+  # Idempotently append CV Chatbot WhatsApp reply handler to ~/.hermes/AGENTS.md
+  if [ -f ~/.hermes/AGENTS.md ]; then
+    if ! grep -q "Handling Unanswered CV Chatbot Questions on WhatsApp" ~/.hermes/AGENTS.md; then
+      printf "\n" >> ~/.hermes/AGENTS.md
+      cat ~/resume-ai/AGENTS-cv-chatbot-qa.md >> ~/.hermes/AGENTS.md
+      echo "✅ Added CV Chatbot WhatsApp handler to ~/.hermes/AGENTS.md"
+    else
+      echo "ℹ️ ~/.hermes/AGENTS.md already contains CV Chatbot WhatsApp handler"
+    fi
+  fi
 
   # Ensure contacts SQLite schema exists
   sqlite3 ~/resume-ai/contacts.sqlite 'CREATE TABLE IF NOT EXISTS contacts (
@@ -83,26 +115,26 @@ ssh "${MAC_USER}@${MAC_HOST}" 'bash -s' << 'EOF'
     sqlite3 ~/.n8n/database.sqlite "INSERT OR REPLACE INTO webhook_entity (workflowId, webhookPath, method, node, webhookId, pathLength) VALUES ('$CHAT_WF_ID', 'resume-chat', 'POST', 'Webhook Trigger', '', 1);"
   fi
 
-  # Restart via PM2
+  # Restart n8n via PM2
   export PATH=/usr/local/bin:/opt/homebrew/bin:$PATH
   pm2 restart n8n-server --update-env
   pm2 save
 
-  # Pre-warm Ollama models and KV caches for EN (qwen2.5:7b) and HU (hermes3:8b) via n8n webhook
-  echo "🔥 Waiting for n8n webhook registration and pre-warming EN/HU KV caches..."
+  # Wait for n8n webhook registration and pre-warm local qwen3.5:9b KV cache
+  echo "🔥 Waiting for n8n webhook registration and pre-warming local qwen3.5:9b..."
   for i in {1..20}; do
-    if curl -sf -X POST http://localhost:5678/webhook/resume-chat -H "Content-Type: application/json" -d '{"question":"Hi","language":"en","sessionId":"warmup_en"}' > /dev/null 2>&1; then
+    if curl -sf -X POST http://localhost:5678/webhook/resume-chat -H "Content-Type: application/json" -d '{"question":"How many years of ServiceNow experience does Geza have?","language":"en","sessionId":"warmup_en"}' > /dev/null 2>&1; then
       break
     fi
     sleep 2
   done
-  curl -sf -X POST http://localhost:5678/webhook/resume-chat -H "Content-Type: application/json" -d '{"question":"Szia","language":"hu","sessionId":"warmup_hu"}' > /dev/null 2>&1 || true
 EOF
 
 echo "--------------------------------------------------------"
-echo "✅ All workflows and scripts successfully deployed & live on ${MAC_HOST}!"
+echo "✅ All workflows, Hermes skill & scripts deployed & live on ${MAC_TARGET}!"
 echo "Endpoints:"
-echo " - AI Assistant:  http://${MAC_HOST}:5678/webhook/resume-chat"
-echo " - Recruiter Form: http://${MAC_HOST}:5678/webhook/contact-submit"
-echo "Database: ~/resume-ai/contacts.sqlite"
+echo " - AI Assistant:   http://Gezas-Mac-mini.local:5678/webhook/resume-chat"
+echo " - Recruiter Form: http://Gezas-Mac-mini.local:5678/webhook/contact-submit"
+echo "Unanswered Queue:  ~/resume-ai/unanswered_questions.json"
+echo "Hermes Skill:      ~/.hermes/skills/cv-chatbot-qa/SKILL.md"
 echo "--------------------------------------------------------"
