@@ -23,7 +23,7 @@ const TRANSLATIONS = {
     // Sidebar Bio & Identity
     author_role: "Lead ServiceNow Architect & Technical Lead",
     author_lead: "Platform Governance, Architecture & Agentic Engineering",
-    status_pill: "Available for Opportunities (Hybrid / On-Site)",
+    status_pill: "Open to Work (Remote · Hybrid · On-Site)",
     location_text: "Vienna Area (Pressbaum), Austria",
 
     // Resume Download (Respective to selected viewing language)
@@ -58,7 +58,8 @@ const TRANSLATIONS = {
     section_about: "About",
     section_about_subtitle: "Platform Architecture & Agentic Automation",
     about_p1: "<strong>Lead ServiceNow Architect &amp; Technical Lead with 8+ years</strong> driving platform architecture, enterprise integrations, and modern workflow automation. Configured and provisioned a 6-instance ServiceNow estate, focusing architectural ownership on the primary production and sub-production IT Service Desk environments while establishing Azure SSO and access baselines across remaining instances. Core platform governance spans <strong>ITSM, CMDB/Discovery, HAM, and Vulnerability Response</strong>.",
-    about_p2: "Engineered local VS Code development workflows and custom Model Context Protocol (MCP) integrations, enabling direct extraction and analysis of ServiceNow instance context with LLMs for streamlined development. Also built automated <strong>n8n LLM workflows</strong> to reduce manual operational overhead. Based in the Vienna area (Pressbaum) with valid Austrian work status, ready for hybrid or on-site engagement.",
+    about_p2: "Engineered local VS Code development workflows and custom Model Context Protocol (MCP) integrations, enabling direct extraction and analysis of ServiceNow instance context with LLMs for streamlined development. Also built automated <strong>n8n LLM workflows</strong> to reduce manual operational overhead. Based in the Vienna area (Pressbaum) with valid Austrian/EU work status, ready for remote (EU / international), hybrid, or on-site engagement.",
+    about_p3: "<strong>Remote &amp; Advisory Services:</strong> Available for full-time remote roles, fractional architecture, and project consulting across Europe and worldwide (CET/CEST) — covering multi-instance governance, ITSM-to-CSM migrations, CMDB/Discovery/HAM/SecOps, enterprise REST integrations, and custom MCP / n8n AI workflows.",
 
     // Section 2: Experience
     section_experience: "Experience",
@@ -123,9 +124,9 @@ const TRANSLATIONS = {
 
     // Section 5: Contact
     section_contact: "Contact",
-    contact_badge: "Direct Inquiries · Open to Opportunities",
+    contact_badge: "Direct Inquiries · Open to Work (Remote & Vienna)",
     contact_title: "Let's Connect & Build",
-    contact_subtitle: "Whether you are evaluating a senior ServiceNow architecture mandate, a greenfield platform setup, enterprise integration program, or consulting advisory, leave your details below and I'll get back to you promptly.",
+    contact_subtitle: "Whether you are hiring a remote Lead ServiceNow Architect, planning a greenfield setup or ITSM-to-CSM migration, or looking for enterprise integration and AI/MCP consulting, leave your details below and I'll get back to you promptly.",
     label_name: "Your Name",
     ph_name: "e.g. Sarah Jenkins",
     label_email: "Work / Direct Email",
@@ -174,7 +175,7 @@ const TRANSLATIONS = {
     // Seitenleiste Bio & Identität
     author_role: "Lead ServiceNow Architect & Technical Lead",
     author_lead: "Plattform-Governance, Architektur & Agentic Engineering",
-    status_pill: "Verfügbar für Einsätze (Hybrid / Vor-Ort)",
+    status_pill: "Verfügbar für Einsätze (Remote · Hybrid · Vor-Ort)",
     location_text: "Raum Wien (Pressbaum), Österreich",
 
     // Lebenslauf-Download (Entsprechend der gewählten Sprache)
@@ -209,7 +210,8 @@ const TRANSLATIONS = {
     section_about: "Über mich",
     section_about_subtitle: "Plattformarchitektur & Agentic Automation",
     about_p1: "<strong>Lead ServiceNow Architect &amp; Technical Lead mit über 8 Jahren Erfahrung</strong> in Plattformarchitektur, Enterprise-Integrationen und moderner Prozessautomatisierung. Konfiguration und Bereitstellung einer 6-Instanzen-ServiceNow-Landschaft mit architektonischem Fokus auf die produktiven und Sub-Produktions-IT-Service-Desk-Umgebungen sowie Baseline-Einrichtung von Azure-SSO und Gruppenberechtigungen für weitere Instanzen. Die Plattform-Governance umfasst <strong>ITSM-, CMDB/Discovery-, HAM- und Vulnerability-Response-Umgebungen</strong>.",
-    about_p2: "Entwicklung lokaler VS-Code-Entwicklungs-Pipelines und MCP-Integrationen (Model Context Protocol), um ServiceNow-Instanzkontexte direkt für LLM-gestützte Analysen und Entwicklungen bereitzustellen. Ergänzend Umsetzung automatisierter <strong>n8n-LLM-Workflows</strong> zur Reduktion des operativen Aufwands. Wohnhaft im Raum Wien (Pressbaum) mit uneingeschränkter Arbeitserlaubnis für Österreich; verfügbar für hybride oder Vor-Ort-Einsätze.",
+    about_p2: "Entwicklung lokaler VS-Code-Entwicklungs-Pipelines und MCP-Integrationen (Model Context Protocol), um ServiceNow-Instanzkontexte direkt für LLM-gestützte Analysen und Entwicklungen bereitzustellen. Ergänzend Umsetzung automatisierter <strong>n8n-LLM-Workflows</strong> zur Reduktion des operativen Aufwands. Wohnhaft im Raum Wien (Pressbaum) mit uneingeschränkter Arbeitserlaubnis für Österreich/EU; verfügbar für Remote-Einsätze (EU / international) sowie hybride oder Vor-Ort-Einsätze im Raum Wien.",
+    about_p3: "<strong>Remote- &amp; Beratungsleistungen:</strong> Verfügbar für Remote-Festanstellungen, Fractional Architecture und Projektberatung in Europa und weltweit (MEZ/MESZ) — inklusive Multi-Instanz-Governance, ITSM-zu-CSM-Migrationen, CMDB/Discovery/HAM/SecOps, Enterprise-REST-Integrationen und eigenen MCP- / n8n-KI-Workflows.",
 
     // Abschnitt 2: Berufserfahrung
     section_experience: "Berufserfahrung",
@@ -274,9 +276,9 @@ const TRANSLATIONS = {
 
     // Abschnitt 5: Kontakt
     section_contact: "Kontakt",
-    contact_badge: "Direkte Anfragen · Offen für neue Möglichkeiten",
+    contact_badge: "Direkte Anfragen · Offen für Remote & Wien",
     contact_title: "Lassen Sie uns sprechen & aufbauen",
-    contact_subtitle: "Ob Sie ein ServiceNow-Architekturmandat, einen Greenfield-Plattformaufbau, ein Integrationsprogramm oder eine strategische Beratung planen – hinterlassen Sie gerne Ihre Daten, und ich melde mich zeitnah bei Ihnen.",
+    contact_subtitle: "Ob Sie einen Remote Lead ServiceNow Architect suchen, einen Greenfield-Plattformaufbau bzw. eine ITSM-zu-CSM-Migration planen oder Beratung für Enterprise-Integrationen und KI/MCP benötigen – hinterlassen Sie gerne Ihre Daten.",
     label_name: "Ihr Name",
     ph_name: "z. B. Dr. Michael Weber",
     label_email: "Geschäftliche / Direkte E-Mail",
@@ -325,7 +327,7 @@ const TRANSLATIONS = {
     // Oldalsáv Bio & Identitás
     author_role: "Lead ServiceNow Architekt & Technical Lead",
     author_lead: "Platform-governance, Architektúra & Agentic AI",
-    status_pill: "Nyitott új lehetőségekre (Hibrid / Helyszíni)",
+    status_pill: "Nyitott új lehetőségekre (Remote · Hibrid · Helyszíni)",
     location_text: "Bécs környéke (Pressbaum), Ausztria",
 
     // Önéletrajz letöltése (A kiválasztott nyelvnek megfelelően)
@@ -360,7 +362,8 @@ const TRANSLATIONS = {
     section_about: "Rólam",
     section_about_subtitle: "Platformarchitektúra & Agentic Automatizáció",
     about_p1: "<strong>Lead ServiceNow Architekt &amp; Technikai Vezető több mint 8 év tapasztalattal</strong> a platformarchitektúra, vállalati integrációk és modern munkafolyamat-automatizálás területén. Egy 6 példányos ServiceNow környezet konfigurálása és kiépítése, architekturális fókusszal az éles és alárendelt (sub-prod) IT Service Desk környezetekre, miközben a többi példányon Azure SSO és jogosultsági alapbeállítások kerültek kialakításra. A platform-governance kiterjed az <strong>ITSM, CMDB/Discovery, HAM és Vulnerability Response</strong> modulokra.",
-    about_p2: "Helyi VS Code fejlesztési munkafolyamatok és egyedi Model Context Protocol (MCP) integrációk kialakítása, lehetővé téve a ServiceNow példánykontextusok közvetlen kinyerését és LLM-alapú elemzését a hatékonyabb fejlesztés érdekében. Emellett automatizált <strong>n8n LLM munkafolyamatok</strong> megvalósítása az operatív adminisztrációs terhek csökkentésére. Bécs környékén (Pressbaum) él érvényes osztrák munkavállalási státusszal, készen hibrid vagy helyszíni munkavégzésre.",
+    about_p2: "Helyi VS Code fejlesztési munkafolyamatok és egyedi Model Context Protocol (MCP) integrációk kialakítása, lehetővé téve a ServiceNow példánykontextusok közvetlen kinyerését és LLM-alapú elemzését a hatékonyabb fejlesztés érdekében. Emellett automatizált <strong>n8n LLM munkafolyamatok</strong> megvalósítása az operatív adminisztrációs terhek csökkentésére. Bécs környékén (Pressbaum) él érvényes osztrák/EU munkavállalási státusszal; elérhető távmunkára (EU / nemzetközi), valamint hibrid vagy helyszíni munkavégzésre a bécsi régióban.",
+    about_p3: "<strong>Remote &amp; Tanácsadói Szolgáltatások:</strong> Elérhető teljes munkaidős távmunkára, fractional architektúrára és projektalapú tanácsadásra Európában és világszerte (CET/CEST) — többpéldányos governance, ITSM–CSM migrációk, CMDB/Discovery/HAM/SecOps, vállalati REST integrációk és egyedi MCP / n8n AI munkafolyamatok terén.",
 
     // 2. szakasz: Szakmai tapasztalat
     section_experience: "Szakmai Tapasztalat",
@@ -425,9 +428,9 @@ const TRANSLATIONS = {
 
     // 5. szakasz: Kapcsolat
     section_contact: "Kapcsolat",
-    contact_badge: "Közvetlen megkeresések · Nyitott új lehetőségekre",
+    contact_badge: "Közvetlen megkeresések · Remote & Bécs",
     contact_title: "Lépjünk kapcsolatba & építsünk együtt",
-    contact_subtitle: "Akár szenior ServiceNow platformarchitektúrát, zöldmezős környezet felépítését, integrációs programot vagy tanácsadói szerepkört tervez, adja meg adatait, és hamarosan jelentkezem.",
+    contact_subtitle: "Akár remote Lead ServiceNow Architekt pozícióra keres szakembert, zöldmezős környezetet vagy ITSM–CSM migrációt tervez, illetve vállalati integrációs és AI/MCP tanácsadást keres, adja meg adatait, és hamarosan jelentkezem.",
     label_name: "Az Ön Neve",
     ph_name: "pl. Kovács Péter",
     label_email: "Munkahelyi / Közvetlen E-mail",

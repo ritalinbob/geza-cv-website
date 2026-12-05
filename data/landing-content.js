@@ -38,19 +38,19 @@ window.LANDING_CONTENT = {
       themeToDark: "Switch to dark gray theme",
       themeToLight: "Switch to light theme",
 
-      heroEyebrow: "Lead ServiceNow Architect · Vienna, Austria",
-      heroHeadline: "ServiceNow architecture, enterprise integrations, and grounded AI workflows.",
-      heroSub: "8+ years owning multi-instance platforms, standalone instance migrations, and automated operations across ITSM, CMDB, HAM, and MCP tooling.",
+      heroEyebrow: "Remote Lead ServiceNow Architect · Vienna / EU",
+      heroHeadline: "Remote ServiceNow architecture, enterprise integrations, and grounded AI workflows.",
+      heroSub: "8+ years owning multi-instance platforms, standalone instance migrations, and automated operations across ITSM, CSM, CMDB, HAM, and MCP tooling — open to remote (EU / global) and Vienna roles.",
       heroMeta: [
-        "Valid AT work status",
-        "Hybrid / On-Site (Vienna) / Remote",
+        "Open to Work · Remote (EU / Global)",
+        "Hybrid / On-Site (Vienna) · Valid AT Work Status",
         "EN · DE · HU"
       ],
       ctaCv: "Full CV",
       ctaContact: "Contact",
       ctaMcp: "Live MCP",
       telemetryTitle: "Telemetry",
-      telemetryLive: "Available",
+      telemetryLive: "Open to Work · Remote & Vienna",
       focusChartTitle: "KPI Breakdown",
       focusChartSub: "Verified counts across tenure, automation, integrations & live MCP",
 
@@ -113,7 +113,7 @@ window.LANDING_CONTENT = {
 
       secContactEyebrow: "06 · Contact",
       secContactTitle: "Get in Touch",
-      secContactSub: "Open to Lead ServiceNow Architect roles, platform migrations, and advisory.",
+      secContactSub: "Open to remote (EU / global) & Vienna Lead ServiceNow Architect roles, platform migrations, and consulting.",
       labelName: "Name",
       labelEmail: "Email",
       labelCompany: "Company",
@@ -162,19 +162,19 @@ window.LANDING_CONTENT = {
       themeToDark: "Dunkles Grau aktivieren",
       themeToLight: "Helles Design aktivieren",
 
-      heroEyebrow: "Lead ServiceNow Architect · Raum Wien, Österreich",
-      heroHeadline: "ServiceNow-Architektur, Enterprise-Integrationen und faktenbasierte KI-Workflows.",
-      heroSub: "8+ Jahre Verantwortung für Multi-Instanz-Landschaften, Plattform-Migrationen und Automatisierung in ITSM, CMDB, HAM und MCP-Tooling.",
+      heroEyebrow: "Remote Lead ServiceNow Architect · Wien / EU",
+      heroHeadline: "Remote ServiceNow-Architektur, Enterprise-Integrationen und faktenbasierte KI-Workflows.",
+      heroSub: "8+ Jahre Verantwortung für Multi-Instanz-Landschaften, Plattform-Migrationen und Automatisierung in ITSM, CSM, CMDB, HAM und MCP-Tooling — verfügbar für Remote (EU / weltweit) und Wien.",
       heroMeta: [
-        "Gültige Arbeitserlaubnis AT",
-        "Hybrid / Vor-Ort (Wien) / Remote",
+        "Offen für Projekte · Remote (EU / Global)",
+        "Hybrid / Vor-Ort (Wien) · AT-Arbeitserlaubnis",
         "EN · DE · HU"
       ],
       ctaCv: "Vollständiger CV",
       ctaContact: "Kontakt",
       ctaMcp: "Live MCP",
       telemetryTitle: "Telemetrie",
-      telemetryLive: "Verfügbar",
+      telemetryLive: "Verfügbar · Remote & Wien",
       focusChartTitle: "KPI-Aufschlüsselung",
       focusChartSub: "Konkrete Werte zu Erfahrung, Automatisierung, Integrationen & Live MCP",
 
@@ -237,7 +237,7 @@ window.LANDING_CONTENT = {
 
       secContactEyebrow: "06 · Kontakt",
       secContactTitle: "Kontakt aufnehmen",
-      secContactSub: "Offen für Lead ServiceNow Architect Rollen, Plattform-Migrationen und Beratung.",
+      secContactSub: "Offen für Remote- (EU / global) & Wiener Lead-ServiceNow-Architect-Rollen, Plattform-Migrationen und Beratung.",
       labelName: "Name",
       labelEmail: "E-Mail",
       labelCompany: "Unternehmen",
@@ -286,19 +286,19 @@ window.LANDING_CONTENT = {
       themeToDark: "Sötétszürke téma",
       themeToLight: "Világos téma",
 
-      heroEyebrow: "Lead ServiceNow Architekt · Bécs környéke, Ausztria",
-      heroHeadline: "ServiceNow architektúra, vállalati integrációk és tényalapú AI munkafolyamatok.",
-      heroSub: "8+ év többpéldányos platformok, önálló példánymigrációk és ITSM, CMDB, HAM, valamint MCP automatizálások irányításában.",
+      heroEyebrow: "Remote Lead ServiceNow Architekt · Bécs / EU",
+      heroHeadline: "Remote ServiceNow architektúra, vállalati integrációk és tényalapú AI munkafolyamatok.",
+      heroSub: "8+ év többpéldányos platformok, önálló példánymigrációk és ITSM, CSM, CMDB, HAM, valamint MCP automatizálások irányításában — elérhető távmunkára (EU / globális) és bécsi szerepkörökre.",
       heroMeta: [
-        "Érvényes AT munkavállalás",
-        "Hibrid / Helyszíni (Bécs) / Távmunka",
+        "Elérhető · Remote (EU / Globális)",
+        "Hibrid / Helyszíni (Bécs) · Érvényes AT státusz",
         "EN · DE · HU"
       ],
       ctaCv: "Teljes CV",
       ctaContact: "Kapcsolat",
       ctaMcp: "Élő MCP",
       telemetryTitle: "Telemetria",
-      telemetryLive: "Elérhető",
+      telemetryLive: "Elérhető · Remote & Bécs",
       focusChartTitle: "KPI-bontás",
       focusChartSub: "Konkrét mutatók: tapasztalat, automatizálás, integrációk és élő MCP",
 
@@ -361,7 +361,7 @@ window.LANDING_CONTENT = {
 
       secContactEyebrow: "06 · Kapcsolat",
       secContactTitle: "Kapcsolatfelvétel",
-      secContactSub: "Nyitott Lead ServiceNow Architekt pozíciókra és tanácsadásra.",
+      secContactSub: "Nyitott távmunkás (EU / globális) és bécsi Lead ServiceNow Architekt pozíciókra, migrációkra és tanácsadásra.",
       labelName: "Név",
       labelEmail: "E-mail",
       labelCompany: "Cég",
