@@ -1,7 +1,7 @@
 {
   "name": "geza-horvath-cv",
-  "title": "Geza Horvath — Lead ServiceNow Architect & Technical Lead (CV MCP Server)",
-  "description": "Public read-only + inquiry Model Context Protocol (MCP) server providing verified resume data, ServiceNow architecture experience, availability, and recruiter Q&A for Géza Horváth.",
+  "title": "Geza Horvath — Remote Lead ServiceNow Architect & Technical Lead (CV MCP Server)",
+  "description": "Public read-only + inquiry Model Context Protocol (MCP) server providing verified resume data, remote ServiceNow architecture & consulting services, availability (Open to Work: Remote/Hybrid/On-Site), and recruiter Q&A for Géza Horváth.",
   "version": "1.0.0",
   "transport": "streamable-http",
   "endpoint": "https://gezahorvath.dev/mcp",

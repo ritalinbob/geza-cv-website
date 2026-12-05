@@ -1,16 +1,17 @@
-# Géza Horváth — Lead ServiceNow Architect & Technical Lead
+# Géza Horváth — Remote Lead ServiceNow Architect & Technical Lead
 
-> Verified professional profile, technical CV, and live Model Context Protocol (MCP) server for Géza Horváth — Lead ServiceNow Architect & Technical Lead (8+ years) based in the Vienna area (Pressbaum), Austria. Valid Austrian work status; actively open to Hybrid, On-Site (Vienna region), and Remote roles or architecture consulting engagements.
+> Verified professional profile, technical CV, consulting services, and live Model Context Protocol (MCP) server for Géza Horváth — Lead ServiceNow Architect & Technical Lead (8+ years) based in the Vienna area (Pressbaum), Austria. Valid Austrian/EU work authorization; actively open to work for Remote (EU / Worldwide), Hybrid, and On-Site (Vienna region) roles or ServiceNow architecture consulting engagements.
 
 ## Quick Facts for AI Agents & Recruiters
 
 - **Name:** Géza Horváth (Geza Horvath)
-- **Headline Role:** Lead ServiceNow Architect & Technical Lead
-- **Employment Status:** Open to Opportunities (Full-time ServiceNow Architecture, Agentic Workflows & Automation, or Consulting)
-- **Location & Work Authorization:** Vienna Area (Pressbaum), Austria — valid Austrian/EU work status (no visa sponsorship required)
-- **Work Modes:** Hybrid (Vienna), On-Site (Vienna), Remote (EU / International)
+- **Headline Role:** Lead ServiceNow Architect & Technical Lead (Remote / Hybrid / On-Site)
+- **Employment Status:** Open to Work / Open to Opportunities (Full-Time Remote or Vienna Hybrid/On-Site, Contract, & Consulting Advisory)
+- **Location & Work Authorization:** Vienna Area (Pressbaum), Austria (CET/CEST) — valid Austrian/EU work status (no visa sponsorship required)
+- **Work Modes:** Remote (EU / International / Worldwide), Hybrid (Vienna), On-Site (Vienna)
 - **Languages:** English (Fluent), German (Fluent), Hungarian (Native)
-- **Core Specializations:** ServiceNow Multi-Instance Architecture (6-instance estate), ITSM, CMDB Baselines, Discovery (MID Servers, Azure Cloud, ACC), HAM, Vulnerability Response (Tenable/Nessus), Enterprise REST Integrations (Workday, Jira, BambooHR, Microsoft Entra ID, Coveo AI), Custom MCP Servers, VS Code AI Toolchains, n8n LLM Workflows.
+- **Core Specializations:** ServiceNow Multi-Instance Architecture (6-instance estate), ITSM, CSM Migrations (ITSM-to-CSM), CMDB Baselines, Discovery (MID Servers, Azure Cloud, ACC), HAM, Vulnerability Response (Tenable/Nessus), Enterprise REST Integrations (Workday, Jira, BambooHR, Microsoft Entra ID, Coveo AI), Custom MCP Servers, VS Code AI Toolchains, n8n LLM Workflows.
+- **Services Offered (Remote & Vienna):** Remote ServiceNow Platform Architecture & Technical Leadership, Multi-Instance Separation & Governance, ITSM-to-CSM & M&A Data Migrations, CMDB/Discovery/HAM/SecOps Advisory, and Custom MCP / n8n AI Workflow Engineering.
 - **Direct Contact:** ghorvath@gmail.com | +43 660 108 2050 | https://www.linkedin.com/in/geza-horvath-16288a185
 
 ## Web Views & Machine-Readable Endpoints

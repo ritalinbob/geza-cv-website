@@ -3,7 +3,7 @@
 - **Title:** Lead ServiceNow Architect & Technical Lead
 - **Location:** Vienna Area (Pressbaum), Austria
 - **Work Authorization:** Valid Austrian work status (ready for Hybrid / On-Site in Vienna region or Remote across EU/International)
-- **Availability:** Open to Opportunities (Full-time ServiceNow Architecture, Agentic Automation, Contract / Consulting Advisory)
+- **Availability:** Open to Work / Open to Opportunities (Full-time Remote or Vienna Hybrid/On-Site, ServiceNow Architecture, Agentic Automation, Contract / Consulting Advisory)
 - **Languages:** English (Fluent), German (Fluent), Hungarian (Native)
 - **Website:** https://gezahorvath.dev
 - **Live MCP Endpoint:** https://gezahorvath.dev/mcp
@@ -17,7 +17,18 @@
 
 Lead ServiceNow Architect & Technical Lead with 8+ years driving platform architecture, enterprise integrations, and modern workflow automation. Configured and provisioned a 6-instance ServiceNow estate, focusing architectural ownership on the primary production and sub-production IT Service Desk environments while establishing Azure SSO and access baselines across remaining instances. Core platform governance spans ITSM, CMDB/Discovery, HAM, and Vulnerability Response.
 
-Engineered local VS Code development workflows and custom Model Context Protocol (MCP) integrations, enabling direct extraction and analysis of ServiceNow instance context with LLMs for streamlined development, alongside automated n8n LLM workflows to reduce manual operational overhead. Based in the Vienna area (Pressbaum) with valid Austrian work status, ready for hybrid or on-site engagement.
+Engineered local VS Code development workflows and custom Model Context Protocol (MCP) integrations, enabling direct extraction and analysis of ServiceNow instance context with LLMs for streamlined development, alongside automated n8n LLM workflows to reduce manual operational overhead. Based in the Vienna area (Pressbaum) with valid Austrian/EU work status, ready for remote (EU / international), hybrid, or on-site engagement.
+
+---
+
+## Services & Remote Engagement Models
+
+Available for **remote full-time roles**, **fractional/contract architecture**, and **project-based consulting** across Europe (DACH/EU) and internationally (CET/CEST timezone):
+
+1. **Remote ServiceNow Platform Architecture & Technical Leadership:** Multi-instance topology design, release governance, OOB-first architectural standards, upgrade & skipped-record remediation, and mentoring internal/partner engineering teams.
+2. **Instance Separation, Greenfield Setup & Schema Migrations:** Standalone multi-instance provisioning (Azure SSO, RBAC, cloning runbooks), corporate carve-out separations, ITSM-to-CSM migrations, and M&A data consolidations.
+3. **CMDB, Discovery, HAM & Vulnerability Response Governance:** CMDB baselines, MID Servers, Azure Cloud Discovery, Agent Client Collector (ACC), Service Graph Connectors, Hardware Asset Management, and Tenable/Nessus Vulnerability Response pipelines.
+4. **Enterprise Integrations & Agentic AI / MCP Engineering:** Bi-directional Scripted REST APIs (Workday, Jira, BambooHR, Microsoft Entra ID, Coveo AI, Jitterbit, Cloudomation), custom Model Context Protocol (MCP) servers, VS Code LLM toolchains, and n8n LLM workflow automation.
 
 ---
 

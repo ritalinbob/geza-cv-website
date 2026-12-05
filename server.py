@@ -73,7 +73,12 @@ class ProxyHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Cache-Control", "public, max-age=300")
         elif path in ("/", "/index.html", "/cv", "/cv/", "/cv.html"):
-            self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+            self.send_header("Cache-Control", "public, max-age=300, must-revalidate")
+            self.send_header(
+                "Link",
+                '<https://gezahorvath.dev/llms.txt>; rel="alternate"; type="text/markdown"',
+            )
+            self.send_header("X-Robots-Tag", "index, follow")
         super().end_headers()
 
     def do_OPTIONS(self):
