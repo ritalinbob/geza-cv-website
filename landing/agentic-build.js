@@ -80,24 +80,32 @@
     return {
       x: x,
       y: y,
+      z: 0,
       tx: x,
       ty: y,
+      tz: 0,
       visible: false,
       lastX: -9999,
       lastY: -9999,
+      lastZ: -9999,
       sel: {
         x: 0,
         y: 0,
+        z: 0,
+        tz: 0,
         w: 0,
         h: 0,
         lastX: -9999,
         lastY: -9999,
+        lastZ: -9999,
         lastW: -1,
         lastH: -1,
         lastDims: '',
         lastFlipped: false,
         visible: false,
         targetEl: null,
+        cachedBox: null,
+        cachedTs: 0,
         snapped: false,
         streamingCaret: false
       }
@@ -176,10 +184,101 @@
     return document.getElementById(sectionId);
   }
 
+  function getStageContainer() {
+    return overlay.stageEl || document.getElementById('fly3d-stage') || null;
+  }
+
+  // Computes layout-accurate box in stage-local coordinates (immune to 3D perspective distortion!)
+  function getStageBox(el) {
+    if (!el) return null;
+    var stage = getStageContainer();
+    if (stage && stage.contains(el)) {
+      var left = 0;
+      var top = 0;
+      var cur = el;
+      while (cur && cur !== stage && cur !== document.body && cur !== document.documentElement) {
+        left += cur.offsetLeft || 0;
+        top += cur.offsetTop || 0;
+        cur = cur.offsetParent;
+      }
+      var w = el.offsetWidth || 0;
+      var h = el.offsetHeight || 0;
+      var stageTop = stage.offsetTop || 0;
+      var viewTop = stageTop + top - window.scrollY;
+      return {
+        left: left,
+        top: top,
+        width: w,
+        height: h,
+        bottom: top + h,
+        viewTop: viewTop,
+        viewBottom: viewTop + h,
+        inStage: true
+      };
+    }
+    var r = el.getBoundingClientRect();
+    return {
+      left: r.left,
+      top: r.top,
+      width: r.width,
+      height: r.height,
+      bottom: r.bottom,
+      viewTop: r.top,
+      viewBottom: r.bottom,
+      inStage: false
+    };
+  }
+
+  function getTargetElevationZ(el) {
+    if (!el || !document.body.classList.contains('fly3d-active')) return 0;
+    var z = 6;
+    var block = el.closest ? el.closest('.fly3d-block, .fly3d-float') : null;
+    if (block) {
+      var abState = block.getAttribute('data-ab-state');
+      var raw = parseFloat(block.style.getPropertyValue('--fly-z'));
+      var fullZ = isNaN(raw) ? 40 : raw;
+      if (abState === 'pending') {
+        z = 3;
+      } else if (abState === 'selecting') {
+        z = fullZ * 0.45;
+      } else {
+        z = fullZ;
+      }
+    }
+    if (!document.body.classList.contains('fly3d-lite') && el.closest) {
+      var pop = el.closest('.fly3d-pop');
+      if (pop && pop !== block) {
+        var popZ = parseFloat(pop.style.getPropertyValue('--fly-pop-z'));
+        if (!isNaN(popZ)) z += popZ;
+      }
+    }
+    return z;
+  }
+
   function isElementInViewport(el) {
     if (!el) return false;
-    var r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.bottom > 28 && r.top < window.innerHeight - 10;
+    var b = getStageBox(el);
+    if (!b || b.width <= 0 || b.height <= 0) return false;
+    var pad = document.body.classList.contains('fly3d-engaged') ? 260 : 0;
+    return b.viewBottom > 24 - pad && b.viewTop < window.innerHeight - 10 + pad;
+  }
+
+  function attachToStage(stageEl) {
+    if (!stageEl) return;
+    overlay.stageEl = stageEl;
+    if (overlay.root && overlay.root.parentNode !== stageEl) {
+      stageEl.appendChild(overlay.root);
+      overlay.root.classList.add('ab-overlay-stage');
+      // Reset cached coords so active cursors snap cleanly into stage-local space
+      for (var i = 0; i < AGENT_IDS.length; i++) {
+        var m = motion[AGENT_IDS[i]];
+        m.sel.cachedBox = null;
+        m.sel.snapped = false;
+        m.lastX = -9999;
+        m.lastY = -9999;
+        m.lastZ = -9999;
+      }
+    }
   }
 
   function countActiveAgents() {
@@ -242,7 +341,14 @@
       overlay.agents[id].pill = cursor.querySelector('.ab-cursor-label');
     });
 
-    document.body.appendChild(root);
+    var stage = document.getElementById('fly3d-stage');
+    if (stage) {
+      overlay.stageEl = stage;
+      root.classList.add('ab-overlay-stage');
+      stage.appendChild(root);
+    } else {
+      document.body.appendChild(root);
+    }
 
     var hud = document.createElement('div');
     hud.className = 'ab-hud';
@@ -380,18 +486,27 @@
 
     var vw = window.innerWidth;
     var vh = window.innerHeight;
+    var is3D = document.body.classList.contains('fly3d-active');
+    var stage = getStageContainer();
+    var stageW = stage ? (stage.clientWidth || vw) : vw;
 
-    // PHASE 1: READ ONLY — batch all DOM geometry reads before any style write
+    // PHASE 1: READ ONLY — use cached stage-local boxes (re-measure at most every ~320ms, zero per-frame layout thrash!)
     var rects = { a: null, b: null, c: null };
+    var targetZs = { a: 0, b: 0, c: 0 };
     for (var i = 0; i < AGENT_IDS.length; i++) {
       var id = AGENT_IDS[i];
       var sel = motion[id].sel;
       if (sel.visible && sel.targetEl) {
-        rects[id] = sel.targetEl.getBoundingClientRect();
+        if (!sel.cachedBox || now - sel.cachedTs > 320) {
+          sel.cachedBox = getStageBox(sel.targetEl);
+          sel.cachedTs = now;
+        }
+        rects[id] = sel.cachedBox;
+        targetZs[id] = is3D ? getTargetElevationZ(sel.targetEl) : 0;
       }
     }
 
-    // PHASE 2: WRITE ONLY — zero layout reads from here down
+    // PHASE 2: WRITE ONLY — pure GPU translate3d(x, y, z) updates
     for (var j = 0; j < AGENT_IDS.length; j++) {
       var aid = AGENT_IDS[j];
       var m = motion[aid];
@@ -401,32 +516,41 @@
 
       var s = m.sel;
       var r = rects[aid];
+      var elemZ = targetZs[aid];
       if (s.visible && r && dom.selBox) {
-        if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < vh) {
+        if (r.width > 0 && r.height > 0) {
           var pad = 4;
-          var tx = clamp(r.left - pad, 4, vw - 20);
+          var tx = clamp(r.left - pad, 4, stageW - 20);
           var ty = r.top - pad;
-          var tw = Math.min(r.width + pad * 2, vw - tx - 4);
+          var tw = Math.min(r.width + pad * 2, stageW - tx - 4);
           var th = r.height + pad * 2;
+          s.tz = is3D ? elemZ + 2 : 0;
 
           if (!s.snapped) {
             s.x = tx;
             s.y = ty;
+            s.z = s.tz;
             s.w = tw;
             s.h = th;
             s.snapped = true;
           } else {
             s.x += (tx - s.x) * boxFactor;
             s.y += (ty - s.y) * boxFactor;
+            s.z += (s.tz - s.z) * boxFactor;
             s.w += (tw - s.w) * boxFactor;
             s.h += (th - s.h) * boxFactor;
           }
 
-          if (Math.abs(s.x - s.lastX) > 0.2 || Math.abs(s.y - s.lastY) > 0.2) {
+          if (
+            Math.abs(s.x - s.lastX) > 0.2 ||
+            Math.abs(s.y - s.lastY) > 0.2 ||
+            Math.abs(s.z - s.lastZ) > 0.2
+          ) {
             s.lastX = s.x;
             s.lastY = s.y;
+            s.lastZ = s.z;
             dom.selBox.style.transform =
-              'translate3d(' + s.x.toFixed(1) + 'px,' + s.y.toFixed(1) + 'px,0)';
+              'translate3d(' + s.x.toFixed(1) + 'px,' + s.y.toFixed(1) + 'px,' + s.z.toFixed(1) + 'px)';
           }
           if (Math.abs(s.w - s.lastW) > 0.3) {
             s.lastW = s.w;
@@ -437,7 +561,7 @@
             dom.selBox.style.height = Math.max(0, s.h).toFixed(1) + 'px';
           }
 
-          var flipped = s.y < 76;
+          var flipped = r.viewTop < 76;
           if (dom.selTag && flipped !== s.lastFlipped) {
             s.lastFlipped = flipped;
             dom.selTag.classList.toggle('is-flipped', flipped);
@@ -455,25 +579,30 @@
             m.tx = clamp(
               r.left + Math.min(r.width * meta.anchorX, Math.max(20, r.width - 28)),
               14,
-              vw - 118
+              stageW - 118
             );
-            m.ty = clamp(
-              r.top + Math.min(r.height * meta.anchorY, Math.max(14, r.height - 16)),
-              58,
-              vh - 62
-            );
+            m.ty = r.top + Math.min(r.height * meta.anchorY, Math.max(14, r.height - 16));
+            m.tz = is3D ? elemZ + 22 : 0;
           }
         }
+      } else if (!is3D && m.tz !== 0) {
+        m.tz = 0;
       }
 
       if (m.visible && dom.cursor) {
         m.x += (m.tx - m.x) * cursorFactor;
         m.y += (m.ty - m.y) * cursorFactor;
-        if (Math.abs(m.x - m.lastX) > 0.15 || Math.abs(m.y - m.lastY) > 0.15) {
+        m.z += (m.tz - m.z) * cursorFactor;
+        if (
+          Math.abs(m.x - m.lastX) > 0.15 ||
+          Math.abs(m.y - m.lastY) > 0.15 ||
+          Math.abs(m.z - m.lastZ) > 0.2
+        ) {
           m.lastX = m.x;
           m.lastY = m.y;
+          m.lastZ = m.z;
           dom.cursor.style.transform =
-            'translate3d(' + m.x.toFixed(1) + 'px,' + m.y.toFixed(1) + 'px,0)';
+            'translate3d(' + m.x.toFixed(1) + 'px,' + m.y.toFixed(1) + 'px,' + m.z.toFixed(1) + 'px)';
         }
       }
     }
@@ -533,29 +662,32 @@
 
   function moveAgentToElement(id, el, verbText) {
     if (!el || !isElementInViewport(el)) return;
-    var r = el.getBoundingClientRect();
+    var r = getStageBox(el);
+    if (!r) return;
+    var stage = getStageContainer();
+    var stageW = stage ? (stage.clientWidth || window.innerWidth) : window.innerWidth;
     var meta = AGENT_META[id];
     var tx = clamp(
       r.left + Math.min(r.width * meta.anchorX, Math.max(20, r.width - 28)),
       14,
-      window.innerWidth - 118
+      stageW - 118
     );
-    var ty = clamp(
-      r.top + Math.min(r.height * meta.anchorY, Math.max(14, r.height - 16)),
-      58,
-      window.innerHeight - 62
-    );
+    var ty = r.top + Math.min(r.height * meta.anchorY, Math.max(14, r.height - 16));
+    var tz = document.body.classList.contains('fly3d-active') ? getTargetElevationZ(el) + 26 : 0;
     var m = motion[id];
     if (!m.visible) {
       var entryDx = id === 'a' ? -56 : (id === 'b' ? 62 : 24);
       var entryDy = id === 'c' ? 48 : -34;
-      m.x = clamp(tx + entryDx, 8, window.innerWidth - 40);
-      m.y = clamp(ty + entryDy, 56, window.innerHeight - 40);
+      m.x = clamp(tx + entryDx, 8, stageW - 40);
+      m.y = Math.max(12, ty + entryDy);
+      m.z = tz;
       m.lastX = -9999;
       m.lastY = -9999;
+      m.lastZ = -9999;
     }
     m.tx = tx;
     m.ty = ty;
+    m.tz = tz;
     showAgentCursor(id, verbText);
   }
 
@@ -567,6 +699,8 @@
       return;
     }
     sel.targetEl = el;
+    sel.cachedBox = getStageBox(el);
+    sel.cachedTs = performance.now();
     sel.visible = true;
     if (dom.selTag && dom.selTag.textContent !== (tagText || '<node>')) {
       dom.selTag.textContent = tagText || '<node>';
@@ -580,6 +714,7 @@
     var sel = motion[id].sel;
     sel.visible = false;
     sel.targetEl = null;
+    sel.cachedBox = null;
     sel.snapped = false;
     sel.streamingCaret = false;
     if (dom && dom.selBox) dom.selBox.classList.remove('is-visible');
@@ -613,9 +748,11 @@
       .trim();
     if (!fullText || fullText.length < 4) return Promise.resolve();
 
-    // Measure rect ONCE before mutating DOM — zero mid-stream layout reads!
-    var rect = el.getBoundingClientRect();
-    if (rect.height > 0) {
+    // Measure un-transformed stage-local box ONCE before mutating DOM — immune to 3D tilt!
+    var rect = getStageBox(el);
+    var stage = getStageContainer();
+    var stageW = stage ? (stage.clientWidth || window.innerWidth) : window.innerWidth;
+    if (rect && rect.height > 0) {
       el.style.minHeight = Math.ceil(rect.height) + 'px';
     }
 
@@ -677,10 +814,11 @@
         var count = Math.max(1, Math.round(eased * totalChars));
         textNode.nodeValue = fullText.slice(0, count);
 
-        // Smooth analytical cursor glide across heading — ZERO layout read!
-        if (rect.width > 0 && rect.bottom > 28 && rect.top < window.innerHeight - 10) {
-          m.tx = clamp(rect.left + eased * Math.min(rect.width * 0.78, 360) + 12, 20, window.innerWidth - 118);
-          m.ty = clamp(rect.top + rect.height * 0.48, 62, window.innerHeight - 64);
+        // Smooth analytical cursor glide across heading in stage-local 3D space — ZERO layout read!
+        if (rect && rect.width > 0) {
+          m.tx = clamp(rect.left + eased * Math.min(rect.width * 0.78, 360) + 12, 20, stageW - 118);
+          m.ty = rect.top + rect.height * 0.48;
+          m.tz = document.body.classList.contains('fly3d-active') ? getTargetElevationZ(el) + 26 : 0;
         }
 
         if (progress < 1) {
@@ -1320,16 +1458,18 @@
       }
       var el = getSectionElement(sid);
       if (!el) continue;
-      var r = el.getBoundingClientRect();
+      var r = getStageBox(el);
+      if (!r) continue;
+      var in3D = document.body.classList.contains('fly3d-engaged');
 
-      if (r.bottom < 40) {
+      if (r.viewBottom < (in3D ? -140 : 40)) {
         revealSectionInstantly(sid, false);
         updateHud(null, isQueueBusy());
         continue;
       }
 
-      var enterLine = sid === 'footer' || atBottom ? vh + 4 : vh * 0.78;
-      if (r.top < enterLine && r.bottom > 24) {
+      var enterLine = sid === 'footer' || atBottom ? vh + 40 : (in3D ? vh * 1.05 : vh * 0.78);
+      if (r.viewTop < enterLine && r.viewBottom > (in3D ? -140 : 24)) {
         enqueueSection(sid);
       }
     }
@@ -1558,6 +1698,7 @@
 
   window.AgenticBuild = {
     init: init,
+    attachToStage: attachToStage,
     replay: replayBuild,
     completeAll: completeAllInstantly,
     refreshSection: refreshSection,

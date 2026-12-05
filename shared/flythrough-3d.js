@@ -290,6 +290,11 @@
     state.backdropEl = backdrop;
     state.sceneEl = scene;
     state.stageEl = stage;
+
+    // Mount AgenticBuild overlay inside the 3D stage so AI agent cursors & selection boxes fly in true 3D!
+    if (window.AgenticBuild && typeof window.AgenticBuild.attachToStage === 'function') {
+      window.AgenticBuild.attachToStage(stage);
+    }
     return true;
   }
 

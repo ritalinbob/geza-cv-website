@@ -234,17 +234,101 @@ body.fly3d-engaged .sticky-section-header {
   z-index: 4;
 }
 
-/* Hide 2D AgenticBuild cursor overlay & hover tooltips while tilted in 3D */
-body.fly3d-engaged .ab-overlay,
+/* Hide 2D hover tooltips while tilted in 3D */
 body.fly3d-engaged .chart-tooltip {
   opacity: 0 !important;
   pointer-events: none !important;
 }
 
-/* Pending AgenticBuild cards ahead on the page become crisp blueprint silhouettes during flyover */
-body.fly3d-active [data-ab-node][data-ab-state="pending"] {
-  opacity: 0.78 !important;
+/* ==========================================================================
+   3D STAGE-MOUNTED AGENTIC BUILD OVERLAY (LIVE AI AGENTS IN 3D SPACE!)
+   ========================================================================== */
+
+.ab-overlay.ab-overlay-stage {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  z-index: 40;
+  pointer-events: none;
+  contain: none;
+}
+
+.ab-overlay.ab-overlay-stage .ab-selection-box,
+.ab-overlay.ab-overlay-stage .ab-cursor {
+  position: absolute;
+}
+
+body.fly3d-engaged .fly3d-stage > .ab-overlay.ab-overlay-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  transform-style: preserve-3d;
+  opacity: 1 !important;
+}
+
+/* Disable 2D overflow-dependent sheen bar during 3D extrusion (cards get crisp agent border glow + 3D rise) */
+body.fly3d-engaged [data-ab-node][data-ab-state="building"]::after {
+  display: none !important;
+}
+
+/* Pending unbuilt cards rest flat on the blueprint canvas — then physically extrude upward as AI agents craft them! */
+body.fly3d-engaged.fly3d-active .fly3d-block.fly3d-near[data-ab-state="pending"] {
+  opacity: 0.52 !important;
+  transform: translate3d(0, 0, 3px) !important;
+  box-shadow: none;
+}
+
+body.fly3d-engaged.fly3d-active .fly3d-block.fly3d-near[data-ab-state="pending"] > .fly3d-prism > .fly3d-shadow {
+  opacity: 0.25;
+  transform: translate3d(2px, 3px, -3px);
+}
+
+body.fly3d-engaged.fly3d-active .fly3d-block.fly3d-near[data-ab-state="pending"] > .fly3d-prism > .fly3d-wall-bottom {
+  transform: rotateX(-90deg) scaleY(0.05);
+  opacity: 0.35;
+}
+
+body.fly3d-engaged.fly3d-active .fly3d-block.fly3d-near[data-ab-state="pending"] > .fly3d-prism > .fly3d-wall-right {
+  transform: rotateY(90deg) scaleX(0.05);
+  opacity: 0.35;
+}
+
+body.fly3d-engaged.fly3d-active .fly3d-block.fly3d-near[data-ab-state="pending"] > .fly3d-prism > .fly3d-wall-left {
+  transform: rotateY(-90deg) scaleX(0.05);
+  opacity: 0.35;
+}
+
+/* Pending headings & text remain softly legible as drafting blueprints in 3D overview */
+body.fly3d-active [data-ab-node][data-ab-kind="heading"][data-ab-state="pending"],
+body.fly3d-active [data-ab-node][data-ab-kind="inline"][data-ab-state="pending"] {
+  opacity: 0.36 !important;
   clip-path: none !important;
+}
+
+/* Selecting beat: card begins rising halfway off the blueprint canvas as the agent locks on */
+body.fly3d-engaged.fly3d-active .fly3d-block.fly3d-near[data-ab-state="selecting"] {
+  opacity: 0.88 !important;
+  transform: translate3d(0, 0, calc(var(--fly-z) * 0.45)) !important;
+}
+
+body.fly3d-engaged.fly3d-active .fly3d-block.fly3d-near[data-ab-state="selecting"] > .fly3d-prism > .fly3d-wall-bottom {
+  transform: rotateX(-90deg) scaleY(0.45);
+  opacity: 0.72;
+}
+
+body.fly3d-engaged.fly3d-active .fly3d-block.fly3d-near[data-ab-state="selecting"] > .fly3d-prism > .fly3d-wall-right {
+  transform: rotateY(90deg) scaleX(0.45);
+  opacity: 0.72;
+}
+
+body.fly3d-engaged.fly3d-active .fly3d-block.fly3d-near[data-ab-state="selecting"] > .fly3d-prism > .fly3d-wall-left {
+  transform: rotateY(-90deg) scaleX(0.45);
+  opacity: 0.72;
+}
+
+/* Safari / Lite optimization: remove SVG drop-shadow filter on agent cursors so they stay 100% GPU compositor-only */
+body.fly3d-lite .ab-cursor-svg {
+  filter: none !important;
 }
 
 /* ==========================================================================
@@ -284,7 +368,7 @@ body.fly3d-active .fly3d-canvas-plate {
   transition: opacity var(--fly3d-dur-in) var(--fly3d-ease-in);
 }
 
-body.fly3d-engaged .fly3d-stage > :not(.fly3d-canvas-plate) {
+body.fly3d-engaged .fly3d-stage > :not(.fly3d-canvas-plate):not(.ab-overlay) {
   position: relative;
   z-index: 2;
 }
