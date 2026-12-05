@@ -169,6 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const observer = new IntersectionObserver((entries) => {
+    if (document.body.classList.contains("fly3d-engaged")) return;
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const currentId = entry.target.getAttribute("id");

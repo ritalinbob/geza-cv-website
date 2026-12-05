@@ -727,6 +727,7 @@
     var sections = document.querySelectorAll('main section[id]');
     if ('IntersectionObserver' in window && anchors.length) {
       var obs = new IntersectionObserver(function (entries) {
+        if (document.body.classList.contains('fly3d-engaged')) return;
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             var id = entry.target.getAttribute('id');
