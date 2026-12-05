@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# AI Resume Chat Assistant - Mac mini M4 Setup Script
+# AI Resume Chat Assistant - Mac mini M6 Setup Script
 # Host: Gezas-Mac-mini.local
 # User: gezahorvath
 # ==============================================================================
@@ -8,7 +8,7 @@
 set -e
 
 echo "--------------------------------------------------------"
-echo "🚀 Initializing AI Resume Assistant on Mac mini M4..."
+echo "🚀 Initializing AI Resume Assistant on Mac mini M6..."
 echo "--------------------------------------------------------"
 
 # 1. Create target data directory
@@ -28,7 +28,7 @@ else
   echo "✅ Ollama is installed."
 fi
 
-# 3. Ensure Ollama is running with optimized M4 unified memory settings
+# 3. Ensure Ollama is running with optimized M6 unified memory settings
 export OLLAMA_HOST="0.0.0.0"
 export OLLAMA_KEEP_ALIVE="-1"
 export OLLAMA_MAX_LOADED_MODELS="2"

@@ -2,7 +2,7 @@
 """
 Process Geza's WhatsApp reply to an unanswered CV chatbot question:
   1. Looks up the pending question by ID (e.g. Q-001) or defaults to the latest pending one.
-  2. Uses local Ollama qwen3.5:9b on Mac mini M4 (no Fedora PC wake) to produce
+  2. Uses local Ollama qwen3.5:9b on Mac mini M6 (no Fedora PC wake) to produce
      grammatically polished, recruiter-ready third-person Q&A entries in EN, DE, and HU.
   3. Atomically updates the live CV AI context file (~/.n8n-files/geza-cv-context.md)
      plus mirror copies (~/resume-ai/geza-cv-context*.md) with timestamped backups.

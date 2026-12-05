@@ -598,9 +598,9 @@ window.LANDING_CONTENT = {
         hu: "Saját AI Asszisztens & Nyilvános MCP Szerver"
       },
       summary: {
-        en: "Live Streamable HTTP MCP server paired with a private Mac mini M4 LLM pipeline.",
-        de: "Produktiver Streamable-HTTP-MCP-Server gekoppelt mit lokalem Mac-mini-M4-LLM.",
-        hu: "Élő Streamable HTTP MCP szerver saját Mac mini M4 lokális LLM háttérrel."
+        en: "Live Streamable HTTP MCP server paired with a private Mac mini M6 LLM pipeline.",
+        de: "Produktiver Streamable-HTTP-MCP-Server gekoppelt mit lokalem Mac-mini-M6-LLM.",
+        hu: "Élő Streamable HTTP MCP szerver saját Mac mini M6 lokális LLM háttérrel."
       },
       rows: [
         {
@@ -614,9 +614,9 @@ window.LANDING_CONTENT = {
         {
           labelKey: "labelArchitecture",
           text: {
-            en: "Python /mcp JSON-RPC 2.0 server (6 tools) + Mac mini M4 running Ollama and n8n behind Tailscale.",
-            de: "Python /mcp JSON-RPC-Server (6 Tools) + Mac mini M4 mit Ollama und n8n über Tailscale.",
-            hu: "Python /mcp JSON-RPC szerver (6 eszköz) + Mac mini M4 (Ollama + n8n) Tailscale-en."
+            en: "Python /mcp JSON-RPC 2.0 server (6 tools) + Mac mini M6 running Ollama and n8n behind Tailscale.",
+            de: "Python /mcp JSON-RPC-Server (6 Tools) + Mac mini M6 mit Ollama und n8n über Tailscale.",
+            hu: "Python /mcp JSON-RPC szerver (6 eszköz) + Mac mini M6 (Ollama + n8n) Tailscale-en."
           }
         },
         {

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Analyze unanswered AI Resume Chatbot questions on Mac mini M4 and notify Geza
+Analyze unanswered AI Resume Chatbot questions on Mac mini M6 and notify Geza
 on WhatsApp via Hermes Agent (using local Ollama qwen3.5:9b — no Fedora PC wake).
 
 Invoked automatically by the n8n Resume Chat workflow after responding to the

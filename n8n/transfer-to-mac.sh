@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Deploy AI Resume Chat, Unanswered-Question Hermes/WhatsApp Loop & Contact
-# Automation to Mac mini M4
+# Automation to Mac mini M6
 # Target: macmini (or gezahorvath@Gezas-Mac-mini.local) -> ~/resume-ai/
 # ==============================================================================
 

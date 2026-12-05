@@ -1,7 +1,7 @@
 # Architektur-Dokumentation: KI-Karriereassistent
 
 **Inhaber:** Géza Horváth — Lead ServiceNow Architect & Technical Lead  
-**Host-Architektur:** Mac mini M4 (16 GB Unified Memory, Gezas-Mac-mini.local)  
+**Host-Architektur:** Mac mini M6 (16 GB Unified Memory, Gezas-Mac-mini.local)  
 **Gewählter Produktions-Ingress:** Option A — Tailscale Funnel (`https://<node>.<tailnet>.ts.net`)  
 **Aktueller Testmodus:** Lokales Netzwerk Multi-Device (`http://192.168.1.155:3000`)  
 **Orchestrierung:** n8n Workflow  
@@ -14,7 +14,7 @@
 ## Bereitstellungsstrategie: Option A (Tailscale Funnel)
 
 Option A ist die standardmäßige Produktionsbereitstellung:
-- **Mac mini M4** führt `tailscale funnel --bg 5678` aus.
+- **Mac mini M6** führt `tailscale funnel --bg 5678` aus.
 - Tailscale vergibt einen öffentlichen HTTPS-Endpunkt (z. B. `https://gezas-mac-mini.<tailnet>.ts.net/webhook/resume-chat`) mit automatisierter SSL/TLS-Terminierung und DDoS-Schutz.
 - Die Portfolio-Website kann statisch gehostet werden (GitHub Pages, Vercel, Netlify oder beliebiger Webserver), ohne dass Besucher oder der Hosting-Server im Tailscale-Netzwerk sein müssen.
 - Für lokale Entwicklung und Multi-Device-Tests wird mDNS (`Gezas-Mac-mini.local`) sowie der integrierte Python Reverse-Proxy (`/api/chat` und `/api/contact`) genutzt.
@@ -48,7 +48,7 @@ Option A ist die standardmäßige Produktionsbereitstellung:
                                       │ Weiterleitung an Port 5678
                                       ▼
 +─────────────────────────────────────────────────────────────────────────+
-│               ALWAYS-ON HOST: MAC MINI M4 (16GB UNIFIED RAM)             │
+│               ALWAYS-ON HOST: MAC MINI M6 (16GB UNIFIED RAM)             │
 │                     Hostname: Gezas-Mac-mini.local                      │
 │                                                                         │
 │  ┌───────────────────────────────────────────────────────────────────┐  │
@@ -80,7 +80,7 @@ Option A ist die standardmäßige Produktionsbereitstellung:
 
 ---
 
-## 2. Mehrsprachige Modellanalyse für Mac mini M4 (16 GB RAM)
+## 2. Mehrsprachige Modellanalyse für Mac mini M6 (16 GB RAM)
 
 Aufgrund der Hardware-Rahmenbedingungen (16 GB Unified Memory, davon ~9.5 GB sicher für LLM-Modelle nutzbar ohne Swap) wurden Praxistests durchgeführt:
 
@@ -120,7 +120,7 @@ Projects/
 │   ├── geza-cv-context.hu.md   # Ungarisches Profildossier
 │   ├── resume-chat-workflow.json # n8n-Workflow mit Sprach- & Modellrouting
 │   ├── contact-form-workflow.json # Kontaktformular-Workflow
-│   ├── setup-mac-mini.sh       # Initialisierungsskript für Mac mini M4
+│   ├── setup-mac-mini.sh       # Initialisierungsskript für Mac mini M6
 │   └── README.md               # Bereitstellungsdokumentation
 ├── docs/
 │   ├── AI-CHAT-ARCHITECTURE.md    # Englische Dokumentation

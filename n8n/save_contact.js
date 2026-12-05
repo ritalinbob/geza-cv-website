@@ -1,7 +1,7 @@
 #!/usr/local/bin/node
 /**
  * Persist contact submission into local SQLite database
- * Host: Mac mini M4
+ * Host: Mac mini M6
  * Path: ~/resume-ai/contacts.sqlite
  */
 

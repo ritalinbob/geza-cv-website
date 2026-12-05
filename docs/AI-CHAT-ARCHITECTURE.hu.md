@@ -1,7 +1,7 @@
 # Architektúra Dokumentáció: AI Karrier Asszisztens
 
 **Tulajdonos:** Horváth Géza — Lead ServiceNow Architekt & Technikai Vezető  
-**Kiszolgáló architektúra:** Mac mini M4 (16 GB Egyesített Memória, Gezas-Mac-mini.local)  
+**Kiszolgáló architektúra:** Mac mini M6 (16 GB Egyesített Memória, Gezas-Mac-mini.local)  
 **Kiválasztott éles hozzáférés:** A opció — Tailscale Funnel (`https://<node>.<tailnet>.ts.net`)  
 **Jelenlegi tesztkörnyezet:** Helyi hálózati többeszközös tesztelés (`http://192.168.1.155:3000`)  
 **Munkafolyamat-vezérlés:** n8n Workflow  
@@ -14,7 +14,7 @@
 ## Élesítési Stratégia: A Opció (Tailscale Funnel)
 
 Az A opció került elfogadásra hivatalos éles működési modellként:
-- A **Mac mini M4** futtatja a `tailscale funnel --bg 5678` parancsot.
+- A **Mac mini M6** futtatja a `tailscale funnel --bg 5678` parancsot.
 - A Tailscale automatikus, publikus HTTPS címet biztosít (pl. `https://gezas-mac-mini.<tailnet>.ts.net/webhook/resume-chat`) beépített SSL/TLS titkosítással és DDoS védelemmel.
 - A portfólió weboldal tetszőleges statikus tárhelyen futhat (GitHub Pages, Vercel, Netlify vagy saját szerver) anélkül, hogy a látogatóknak vagy a tárhelynek a Tailscale hálózaton kellene lenniük.
 - Helyi fejlesztéshez az mDNS (`Gezas-Mac-mini.local`) és a beépített Python fordított proxy (`/api/chat` és `/api/contact`) szolgál.
@@ -48,7 +48,7 @@ Az A opció került elfogadásra hivatalos éles működési modellként:
                                       │ Továbbítás az 5678-as portra
                                       ▼
 +─────────────────────────────────────────────────────────────────────────+
-│               FOLYTONOSAN FUTÓ SZERVER: MAC MINI M4 (16GB RAM)          │
+│               FOLYTONOSAN FUTÓ SZERVER: MAC MINI M6 (16GB RAM)          │
 │                     Hálózatnév: Gezas-Mac-mini.local                    │
 │                                                                         │
 │  ┌───────────────────────────────────────────────────────────────────┐  │
@@ -80,9 +80,9 @@ Az A opció került elfogadásra hivatalos éles működési modellként:
 
 ---
 
-## 2. Modellvizsgálat a Mac mini M4 (16 GB RAM) Hardveren
+## 2. Modellvizsgálat a Mac mini M6 (16 GB RAM) Hardveren
 
-A Mac mini M4 hardverkorlátai (16 GB egyesített memória, melyből ~9.5 GB használható fel biztonságosan LLM futtatásra lapozófájl használata nélkül) alapján valós teszteket végeztünk mindhárom nyelven:
+A Mac mini M6 hardverkorlátai (16 GB egyesített memória, melyből ~9.5 GB használható fel biztonságosan LLM futtatásra lapozófájl használata nélkül) alapján valós teszteket végeztünk mindhárom nyelven:
 
 | Modell | Paraméterméret | Német Minőség | Magyar Minőség | RAM Igény | Értékelés |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -120,7 +120,7 @@ Projects/
 │   ├── geza-cv-context.hu.md   # Magyar szakmai dosszié
 │   ├── resume-chat-workflow.json # n8n munkafolyamat nyelvi és modell-irányítással
 │   ├── contact-form-workflow.json # Kapcsolatfelvételi munkafolyamat
-│   ├── setup-mac-mini.sh       # Telepítő szkript Mac mini M4-re
+│   ├── setup-mac-mini.sh       # Telepítő szkript Mac mini M6-re
 │   └── README.md               # Telepítési és üzemeltetési útmutató
 ├── docs/
 │   ├── AI-CHAT-ARCHITECTURE.md    # Angol nyelvű leírás

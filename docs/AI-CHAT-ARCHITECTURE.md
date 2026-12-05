@@ -1,20 +1,21 @@
 # Architecture Documentation: AI Resume Chat Assistant
 
 **Owner:** Géza Horváth — Lead ServiceNow Architect & Technical Lead  
-**Host Architecture:** Mac mini M4 (16GB Unified Memory, Gezas-Mac-mini.local)  
+**Host Architecture:** Mac mini M6 (16GB Unified Memory, Gezas-Mac-mini.local — migrated from earlier Mac mini M4)  
 **Selected Production Ingress:** Option A — Tailscale Funnel (`https://<node>.<tailnet>.ts.net`)  
 **Current Testing Mode:** Local Network Multi-Device Testing (`http://192.168.1.155:3000`)  
 **Orchestration:** n8n Workflow  
-**Inference Engine:** Ollama with `qwen2.5:7b-instruct`  
-**Persistence:** Append-only JSONL (`chat_inquiries.jsonl`)  
-**Frontends:** Original (Cream), Editorial (`/v3-mavrk/`), 21st.dev (`/v5-sidebar/`)
+**Inference Engine:** Ollama with `qwen3.5:9b` (`think: false`, local on Mac mini M6)  
+**Persistence:** Append-only JSONL (`chat_inquiries.jsonl`) + Unanswered Questions Queue (`unanswered_questions.json`)  
+**Feedback Loop:** Local Mac mini M6 analysis → Hermes WhatsApp alert → Reply processed into EN/DE/HU `geza-cv-context.md`  
+**Frontends:** Editorial Hybrid (`index.html`), Standalone CV (`cv.html`), plus archived variants (`/v3-mavrk/`, `/v5-sidebar/`)
 
 ---
 
 ## Deployment Strategy: Option A (Tailscale Funnel)
 
 Option A was confirmed as the target production deployment pattern:
-- **Mac mini M4** runs `tailscale funnel --bg 5678`.
+- **Mac mini M6** runs `tailscale funnel --bg 5678`.
 - Tailscale assigns a public HTTPS vanity endpoint (e.g. `https://gezas-mac-mini.<tailnet>.ts.net/webhook/resume-chat`) with automated SSL/TLS termination and DDoS mitigation.
 - The website can be deployed statically anywhere (GitHub Pages, Vercel, Netlify, or standard web server) without requiring the hosting server or visitors to be on Tailscale.
 - For current development, local network testing uses mDNS (`Gezas-Mac-mini.local`) and the local dev server reverse proxy (`/api/chat`).
@@ -49,7 +50,7 @@ Option A was confirmed as the target production deployment pattern:
                                       │ Forward to port 5678
                                       ▼
 +─────────────────────────────────────────────────────────────────────────+
-│               ALWAYS-ON HOST: MAC MINI M4 (16GB UNIFIED RAM)             │
+│               ALWAYS-ON HOST: MAC MINI M6 (16GB UNIFIED RAM)             │
 │                     Hostname: Gezas-Mac-mini.local                      │
 │                                                                         │
 │  ┌───────────────────────────────────────────────────────────────────┐  │
@@ -78,7 +79,7 @@ Option A was confirmed as the target production deployment pattern:
 
 ---
 
-## 2. Multilingual Model Benchmarks on Mac mini M4 (16GB RAM)
+## 2. Multilingual Model Benchmarks on Mac mini M6 (16GB RAM)
 
 With 16GB of Unified Memory, macOS and basic daemon processes reserve ~5-6 GB, leaving **~9-10 GB safely available for LLM weights and KV cache** without triggering memory swapping.
 

@@ -1,6 +1,6 @@
-# AI Resume Chat Assistant — Mac mini M4 Deployment Guide
+# AI Resume Chat Assistant — Mac mini M6 Deployment Guide
 
-This directory contains the self-contained backend package for running Géza Horváth's recruiter-facing AI Chat Assistant on his **Mac mini M4** (`Gezas-Mac-mini.local`).
+This directory contains the self-contained backend package for running Géza Horváth's recruiter-facing AI Chat Assistant on his **Mac mini M6** (`Gezas-Mac-mini.local`).
 
 ---
 
@@ -13,7 +13,7 @@ Client Browser (Website)
 Tailscale Funnel (https://your-mac-name.ts.net/webhook/resume-chat)
    │
    ▼
-Mac mini M4: n8n Workflow (Port 5678)
+Mac mini M6: n8n Workflow (Port 5678)
    ├── 1. Webhook Trigger receives question (max 300 chars)
    ├── 2. Reads CV & Context Dossier dynamically (~/.n8n-files/geza-cv-context.md)
    ├── 3. Extracts text and constructs grounded system prompt
@@ -24,7 +24,7 @@ Mac mini M4: n8n Workflow (Port 5678)
 
 ---
 
-## Quick-Start on Mac mini M4
+## Quick-Start on Mac mini M6
 
 ### Step 1: Deploy files to Mac mini
 From this machine, run the automated transfer script:
@@ -111,7 +111,7 @@ CREATE TABLE contacts (
   3. Extracts text and constructs grounded system prompt
   4. Calls local Ollama (`http://localhost:11434/api/generate`) with `qwen3.5:9b` (`think: false`)
   5. Responds immediately with JSON answer to client AND appends inquiry to `~/resume-ai/chat_inquiries.jsonl`
-  6. **Unanswered Question Analysis**: If the response indicates missing information (EN/DE/HU), n8n invokes `~/resume-ai/process_unanswered_question.py` on the Mac mini M4:
+  6. **Unanswered Question Analysis**: If the response indicates missing information (EN/DE/HU), n8n invokes `~/resume-ai/process_unanswered_question.py` on the Mac mini M6:
      - Verifies & classifies the question locally with Ollama `qwen3.5:9b` (no Fedora PC wake)
      - Deduplicates & queues it in `~/resume-ai/unanswered_questions.json` with a short ID (`Q-001`, `Q-002`, ...)
      - Sends a WhatsApp alert to Geza via `hermes send --to whatsapp`

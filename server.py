@@ -3,7 +3,7 @@
 Lightweight Web Server with AI Chat Reverse Proxy & Live Remote MCP Endpoint.
 
 - Serves static portfolio files (including /llms.txt, /llms-full.txt, /.well-known/agent.json)
-- Proxies /api/chat and /api/contact to Mac mini M4 (n8n on port 5678)
+- Proxies /api/chat and /api/contact to Mac mini M6 (n8n on port 5678)
 - Exposes a live Model Context Protocol (MCP) Streamable HTTP server at /mcp
 """
 
