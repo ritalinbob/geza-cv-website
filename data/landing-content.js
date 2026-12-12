@@ -12,9 +12,9 @@ window.LANDING_CONTENT = {
     linkedin: "https://www.linkedin.com/in/geza-horvath-16288a185",
     github: "https://github.com/ritalinbob",
     mcpUrl: "https://gezahorvath.dev/mcp",
-    resumeEnUrl: "docs/Geza%20Horvath%20-%20Resume%20(English).pdf?v=factual1",
+    resumeEnUrl: "docs/Geza%20Horvath%20-%20Resume%20(English).pdf?v=factual2",
     resumeEnFile: "Geza Horvath - Resume (English).pdf",
-    resumeDeUrl: "docs/Geza%20Horvath%20-%20Lebenslauf.pdf?v=factual1",
+    resumeDeUrl: "docs/Geza%20Horvath%20-%20Lebenslauf.pdf?v=factual2",
     resumeDeFile: "Geza Horvath - Lebenslauf.pdf"
   },
 
