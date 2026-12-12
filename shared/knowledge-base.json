@@ -6,6 +6,7 @@
     "email": "ghorvath@gmail.com",
     "phone": "+43 660 108 2050",
     "linkedin": "https://www.linkedin.com/in/geza-horvath-16288a185",
+    "github": "https://github.com/ritalinbob",
     "summary": "Lead ServiceNow Architect & Technical Lead with 8+ years driving platform architecture, enterprise integrations, and modern workflow automation. Configured and provisioned a 6-instance ServiceNow estate, focusing architectural ownership on the primary production and sub-production IT Service Desk environments while establishing Azure SSO and access baselines across remaining instances. Engineered local VS Code development workflows and custom Model Context Protocol (MCP) integrations, enabling direct extraction and analysis of ServiceNow instance context with LLMs for streamlined development, alongside automated n8n LLM workflows to reduce operational overhead. Based in the Vienna area (Pressbaum) with valid Austrian work status, ready for hybrid or on-site engagement.",
     "years_experience_servicenow": "8+ years (since 2018 in core ServiceNow development, technical leadership, and architecture)",
     "title_correction_note": "Accurate headline title is Lead ServiceNow Architect & Technical Lead. Current role at Ontinue is ServiceNow Architect & Tech Lead.",
@@ -23,6 +24,7 @@
       "Principal / Senior ServiceNow Architect",
       "ServiceNow Technical Lead",
       "Enterprise Platform Architect (ServiceNow & Agentic AI Automation)",
+      "AI Engineer / AI Platform Engineer (LLM Gateways, RBAC Context Layers, Agentic Workflows)",
       "Contract / Consulting Advisory (Greenfield Setup, Platform Migrations, Integrations, AI Workflows)"
     ],
     "languages": [
@@ -166,6 +168,10 @@
     {
       "q": "Is he open to hybrid, on-site, or remote positions?",
       "a": "Yes, Géza is based in the Vienna area (Pressbaum), Austria, with valid Austrian work status, and is ready for hybrid or on-site engagement in the Vienna region, as well as remote opportunities."
+    },
+    {
+      "q": "What production AI engineering projects has he built?",
+      "a": "Géza built and deployed ContextGate AI (https://github.com/ritalinbob/contextgate-ai, live on Google Cloud Run at https://contextgate-ai-393841624805.europe-west3.run.app) — a model-agnostic FastAPI gateway routing across Google, Anthropic, and OpenAI via OpenRouter with deterministic pre-retrieval RBAC, human-in-the-loop (HITL) approval workflows, 47 CI-gated tests (16 golden evals), and live 3-model latency/cost benchmarks."
     }
   ],
   "translations": {

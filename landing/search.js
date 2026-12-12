@@ -109,14 +109,18 @@
         run: function () { scrollToSection('#built'); }
       });
     });
-    var feat = content.builtOwnTime.featured;
-    items.push({
-      group: groupBuilt,
-      title: feat.title[lang] || feat.title.en,
-      sub: feat.summary[lang] || feat.summary.en,
-      badge: feat.tag,
-      keywords: feat.keywords || '',
-      run: function () { scrollToSection('#built'); }
+    var featList = (content.builtOwnTime.featuredCases && content.builtOwnTime.featuredCases.length)
+      ? content.builtOwnTime.featuredCases
+      : (content.builtOwnTime.featured ? [content.builtOwnTime.featured] : []);
+    featList.forEach(function (feat) {
+      items.push({
+        group: groupBuilt,
+        title: feat.title[lang] || feat.title.en,
+        sub: feat.summary[lang] || feat.summary.en,
+        badge: feat.tag,
+        keywords: feat.keywords || '',
+        run: function () { scrollToSection('#built'); }
+      });
     });
     content.builtOwnTime.items.forEach(function (item) {
       items.push({

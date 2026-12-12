@@ -16,6 +16,7 @@
 ## Web Views & Machine-Readable Endpoints
 
 - [Interactive Overview & Live MCP Playground](https://gezahorvath.dev/): Product-style portfolio overview, career telemetry, projects, search, and interactive MCP playground.
+- [ContextGate AI — Live Cloud Run Demo](https://contextgate-ai-393841624805.europe-west3.run.app): Model-agnostic FastAPI AI gateway with pre-retrieval RBAC, HITL approvals, 47 CI evals, and live multi-model benchmarks ([GitHub](https://github.com/ritalinbob/contextgate-ai), [5-Slide Case Study](https://github.com/ritalinbob/contextgate-ai/blob/main/docs/case-study.md)).
 - [Full Editorial CV](https://gezahorvath.dev/cv): Structured resume page with downloadable PDFs and AI Career Assistant.
 - [Live Remote MCP Server (Streamable HTTP)](https://gezahorvath.dev/mcp): Connect Claude, ChatGPT, Gemini CLI, Cursor, or custom AI agents directly via JSON-RPC 2.0 (`get_profile`, `get_experience`, `get_skills`, `check_availability`, `ask_about_geza`, `send_inquiry`).
 - [Full Markdown Resume for LLMs](https://gezahorvath.dev/llms-full.txt): Complete career history, achievements, competencies, certifications, education, and recruiter FAQs.

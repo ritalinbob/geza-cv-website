@@ -207,28 +207,65 @@
     }
 
     var featWrap = document.getElementById('built-own-featured');
-    var feat = c.builtOwnTime.featured;
-    if (featWrap && feat) {
-      featWrap.innerHTML =
-        '<article class="featured-case-wide" id="' + escapeHtml(feat.id) + '">' +
-          '<div class="featured-case-head">' +
-            '<div>' +
-              '<h4 class="featured-title">' + escapeHtml(loc(feat.title)) + '</h4>' +
-              '<p class="featured-summary">' + escapeHtml(loc(feat.summary)) + '</p>' +
+    var featuredList = (c.builtOwnTime.featuredCases && c.builtOwnTime.featuredCases.length)
+      ? c.builtOwnTime.featuredCases
+      : (c.builtOwnTime.featured ? [c.builtOwnTime.featured] : []);
+    if (featWrap && featuredList.length) {
+      featWrap.innerHTML = featuredList.map(function (feat) {
+        var linksHtml = (feat.links && feat.links.length)
+          ? '<div class="featured-actions">' + feat.links.map(function (lnk) {
+              var cls = lnk.primary ? 'featured-action-btn is-primary' : 'featured-action-btn';
+              return '<a class="' + cls + '" href="' + escapeHtml(lnk.url) + '" target="_blank" rel="noreferrer noopener">' +
+                escapeHtml(loc(lnk.label)) + '</a>';
+            }).join('') + '</div>'
+          : '';
+
+        var flowHtml = (feat.archFlow && feat.archFlow.length)
+          ? '<div class="arch-flow-strip" aria-label="Architecture data flow">' +
+              feat.archFlow.map(function (step, idx) {
+                var arrow = idx < feat.archFlow.length - 1 ? '<span class="arch-arrow" aria-hidden="true">→</span>' : '';
+                return '<span class="arch-node">' + escapeHtml(step) + '</span>' + arrow;
+              }).join('') +
+            '</div>'
+          : '';
+
+        var evalHtml = (feat.evalSummary && feat.evalSummary.rows && feat.evalSummary.rows.length)
+          ? '<div class="eval-mini-block">' +
+              '<div class="eval-mini-title">' + escapeHtml(loc(feat.evalSummary.title)) + '</div>' +
+              '<div class="table-scroll"><table class="eval-mini-table">' +
+                '<thead><tr><th scope="col">Model</th><th scope="col">Checks</th><th scope="col">RBAC</th><th scope="col">Avg</th><th scope="col">p95</th><th scope="col">Cost</th></tr></thead>' +
+                '<tbody>' + feat.evalSummary.rows.map(function (row) {
+                  return '<tr><td><code>' + escapeHtml(row.model) + '</code></td><td>' + escapeHtml(row.pass) +
+                    '</td><td>' + escapeHtml(row.rbac) + '</td><td>' + escapeHtml(row.avgMs) +
+                    '</td><td>' + escapeHtml(row.p95Ms) + '</td><td>' + escapeHtml(row.cost) + '</td></tr>';
+                }).join('') + '</tbody></table></div></div>'
+          : '';
+
+        return (
+          '<article class="featured-case-wide" id="' + escapeHtml(feat.id) + '">' +
+            '<div class="featured-case-head">' +
+              '<div>' +
+                '<h4 class="featured-title">' + escapeHtml(loc(feat.title)) + '</h4>' +
+                '<p class="featured-summary">' + escapeHtml(loc(feat.summary)) + '</p>' +
+                linksHtml +
+              '</div>' +
+              '<span class="featured-tag">' + escapeHtml(feat.tag) + '</span>' +
             '</div>' +
-            '<span class="featured-tag">' + escapeHtml(feat.tag) + '</span>' +
-          '</div>' +
-          '<div class="featured-case-cols">' +
-            feat.rows.map(function (r) {
-              return (
-                '<div class="case-col">' +
-                  '<span class="case-detail-label">' + escapeHtml(strings[r.labelKey] || '') + '</span>' +
-                  '<p class="case-detail-text">' + escapeHtml(loc(r.text)) + '</p>' +
-                '</div>'
-              );
-            }).join('') +
-          '</div>' +
-        '</article>';
+            flowHtml +
+            '<div class="featured-case-cols">' +
+              feat.rows.map(function (r) {
+                return (
+                  '<div class="case-col">' +
+                    '<span class="case-detail-label">' + escapeHtml(strings[r.labelKey] || '') + '</span>' +
+                    '<p class="case-detail-text">' + escapeHtml(loc(r.text)) + '</p>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>' +
+            evalHtml +
+          '</article>'
+        );
+      }).join('');
     }
 
     var ownList = document.getElementById('built-own-list');

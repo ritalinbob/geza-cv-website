@@ -61,7 +61,8 @@
         "email": "mailto:ghorvath@gmail.com",
         "telephone": "+43 660 108 2050",
         "sameAs": [
-          "https://www.linkedin.com/in/geza-horvath-16288a185"
+          "https://www.linkedin.com/in/geza-horvath-16288a185",
+          "https://github.com/ritalinbob"
         ],
         "address": {
           "@type": "PostalAddress",
@@ -632,6 +633,49 @@
         </div>
       </section>
 
+      <!-- SECTION 2B: FEATURED AI PLATFORM BUILD -->
+      <section id="ai-platform-project" class="content-section" aria-label="Featured AI Platform Project">
+        <div class="sticky-section-header">
+          <h2 class="section-label" data-i18n="section_ai_project">AI Platform Project</h2>
+        </div>
+
+        <article class="card-item experience-card">
+          <div class="card-grid">
+            <header class="card-period" data-i18n-html="proj_cg_period">2026 &middot; Live</header>
+            <div class="card-content">
+              <h3 class="card-headline">
+                <a href="https://contextgate-ai-393841624805.europe-west3.run.app" target="_blank" rel="noreferrer noopener">
+                  <span data-i18n="proj_cg_title">ContextGate AI &middot; Model-Agnostic Gateway, RBAC Context &amp; HITL Platform</span>
+                  <svg class="arrow-icon" viewBox="0 0 20 20">
+                    <path
+                      d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" />
+                  </svg>
+                </a>
+              </h3>
+              <div class="card-company">
+                <a href="https://contextgate-ai-393841624805.europe-west3.run.app" target="_blank" rel="noreferrer noopener">Live Demo</a> &middot;
+                <a href="https://github.com/ritalinbob/contextgate-ai" target="_blank" rel="noreferrer noopener">GitHub</a> &middot;
+                <a href="https://contextgate-ai-393841624805.europe-west3.run.app/docs" target="_blank" rel="noreferrer noopener">OpenAPI /docs</a> &middot;
+                <a href="https://github.com/ritalinbob/contextgate-ai/blob/main/docs/case-study.md" target="_blank" rel="noreferrer noopener">5-Slide Case Study</a>
+              </div>
+              <ul class="bullet-list">
+                <li data-i18n-html="proj_cg_b1"><strong>Model-Agnostic Gateway &amp; Cloud Run:</strong> Built a FastAPI gateway deployed on Google Cloud Run (<code>europe-west3</code>) with GCP Secret Manager, routing across Google, Anthropic, and OpenAI via OpenRouter with automatic <code>429</code>/<code>5xx</code>/timeout fallback and token/cost metering.</li>
+                <li data-i18n-html="proj_cg_b2"><strong>Deterministic Pre-Retrieval RBAC:</strong> Enforces JWT role-based document ACL filtering before hybrid BM25/bigram scoring and prompt assembly, short-circuiting unauthorized or prompt-injection queries with <code>0</code> chunks and <code>$0.00</code> LLM spend.</li>
+                <li data-i18n-html="proj_cg_b3"><strong>HITL Policy Gates &amp; CI Evals:</strong> Enforces Pydantic triage schemas with human approval gates (<code>403</code>/<code>409</code> protected), 47 automated tests (16 golden evals) in GitHub Actions CI, and a live 3-model benchmark showing 66&times; lower routine Q&amp;A cost on <code>gemini-2.5-flash-lite</code> (723 ms avg, 8/8) vs. <code>claude-sonnet-5.5</code>.</li>
+              </ul>
+              <div class="tag-cloud" aria-label="Technologies used in ContextGate AI">
+                <span class="tag-badge accent">FastAPI &amp; Python</span>
+                <span class="tag-badge">Google Cloud Run</span>
+                <span class="tag-badge">OpenRouter Multi-Model</span>
+                <span class="tag-badge">Pre-Retrieval RBAC</span>
+                <span class="tag-badge">HITL Workflows</span>
+                <span class="tag-badge">47 CI Evals</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
       <!-- SECTION 3: COMPETENCIES -->
       <section id="competencies" class="content-section" aria-label="Core Competencies">
         <div class="sticky-section-header">
@@ -656,9 +700,7 @@
 
           <div class="card-item competency-section-box">
             <h3 class="competency-title" data-i18n="comp_title_3">AI &amp; Agentic Engineering</h3>
-            <p class="competency-desc" data-i18n="comp_desc_3">Custom Model Context Protocol (MCP) Server Wrappers,
-              In-IDE VS Code Agent Toolchains, n8n LLM Workflows, Context Parsing, Code Review Automation, Prompt
-              Engineering.</p>
+            <p class="competency-desc" data-i18n="comp_desc_3">FastAPI AI Gateways, Pre-Retrieval RBAC RAG, Automated LLM Evals &amp; CI Gates, Google Cloud Run, Custom Model Context Protocol (MCP) Servers, In-IDE VS Code Toolchains, n8n LLM Workflows.</p>
           </div>
 
           <div class="card-item competency-section-box">

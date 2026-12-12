@@ -10,6 +10,7 @@ window.LANDING_CONTENT = {
     email: "ghorvath@gmail.com",
     phone: "+43 660 108 2050",
     linkedin: "https://www.linkedin.com/in/geza-horvath-16288a185",
+    github: "https://github.com/ritalinbob",
     mcpUrl: "https://gezahorvath.dev/mcp",
     resumeEnUrl: "docs/Geza%20Horvath%20-%20Resume%20(English).pdf?v=factual1",
     resumeEnFile: "Geza Horvath - Resume (English).pdf",
@@ -589,6 +590,129 @@ window.LANDING_CONTENT = {
   ],
 
   builtOwnTime: {
+    featuredCases: [
+      {
+        id: "own-contextgate-ai",
+        tag: "Cloud Run · FastAPI · 47 CI evals",
+        title: {
+          en: "ContextGate AI — Model-Agnostic Gateway, RBAC Context & HITL Platform",
+          de: "ContextGate AI — Modellagnostisches Gateway, RBAC-Kontext & HITL-Plattform",
+          hu: "ContextGate AI — Modellfüggetlen Gateway, RBAC kontextus és HITL platform"
+        },
+        summary: {
+          en: "Production FastAPI gateway on Google Cloud Run (europe-west3) routing across Google, Anthropic, and OpenAI via OpenRouter with deterministic pre-retrieval RBAC, human-in-the-loop approvals, and CI eval gates.",
+          de: "Produktives FastAPI-Gateway auf Google Cloud Run (europe-west3) mit Multi-Provider-Routing über OpenRouter, deterministischem Pre-Retrieval-RBAC, HITL-Freigaben und CI-Eval-Gates.",
+          hu: "Éles FastAPI gateway Google Cloud Run-on (europe-west3) OpenRouter multi-modell útválasztással, pre-retrieval RBAC szűréssel, emberi jóváhagyási kapukkal és CI eval tesztekkel."
+        },
+        links: [
+          {
+            label: { en: "Live Demo ↗", de: "Live-Demo ↗", hu: "Élő demó ↗" },
+            url: "https://contextgate-ai-393841624805.europe-west3.run.app",
+            primary: true
+          },
+          {
+            label: { en: "GitHub ↗", de: "GitHub ↗", hu: "GitHub ↗" },
+            url: "https://github.com/ritalinbob/contextgate-ai"
+          },
+          {
+            label: { en: "OpenAPI /docs ↗", de: "OpenAPI /docs ↗", hu: "OpenAPI /docs ↗" },
+            url: "https://contextgate-ai-393841624805.europe-west3.run.app/docs"
+          },
+          {
+            label: { en: "5-Slide Case Study ↗", de: "5-Folien-Case-Study ↗", hu: "5 diás esettanulmány ↗" },
+            url: "https://github.com/ritalinbob/contextgate-ai/blob/main/docs/case-study.md"
+          }
+        ],
+        rows: [
+          {
+            labelKey: "labelProblem",
+            text: {
+              en: "Shared company RAG leaks restricted HR/security docs under prompt injection, and hardcoded single-vendor LLM calls break under rate limits or high costs.",
+              de: "Gemeinsames Unternehmens-RAG riskiert Datenlecks bei Prompt-Injection; einzelne LLM-Anbieter verursachen Ausfälle und unnötige Kosten.",
+              hu: "A közös vállalati RAG prompt-injection esetén bizalmas HR/biztonsági adatokat szivárogtathat, az egyetlen modellhez kötött hívások pedig sérülékenyek és drágák."
+            }
+          },
+          {
+            labelKey: "labelArchitecture",
+            text: {
+              en: "JWT RBAC middleware → Pre-retrieval ACL filter + BM25/bigram hybrid scorer (0-chunk short-circuit) → OpenRouter fast/reasoning router + automatic fallback → Pydantic HITL review queue → Cloud Logging JSON telemetry.",
+              de: "JWT-RBAC-Middleware → Pre-Retrieval-ACL-Filter + BM25/Bigram-Hybrid-Scorer (0-Token-Abbruch) → OpenRouter-Router + automatisches Fallback → Pydantic-HITL-Queue → Cloud-Logging-Telemetrie.",
+              hu: "JWT RBAC middleware → Pre-retrieval ACL szűrő + BM25/bigram hibrid kereső (0 tokenes rövidzár) → OpenRouter router + automatikus fallback → Pydantic HITL jóváhagyási sor → Cloud Logging JSON telemetria."
+            }
+          },
+          {
+            labelKey: "labelResult",
+            text: {
+              en: "47/47 automated tests (16/16 golden RBAC, grounding, fallback & HITL evals) gated in GitHub Actions CI; live OpenRouter benchmark cut routine Q&A cost 66× via Gemini Flash-Lite vs. Claude Sonnet 5.5.",
+              de: "47/47 automatisierte Tests (16/16 Golden-Evals für RBAC, Grounding, Fallback & HITL) in GitHub Actions CI; Live-Benchmark senkt Routine-Kosten um Faktor 66 (Gemini Flash-Lite vs. Claude Sonnet 5.5).",
+              hu: "47/47 automatizált teszt (16/16 RBAC, tényalapú idézés, fallback és HITL eval) GitHub Actions CI kapuval; az élő benchmark 66× alacsonyabb költséget mért rutin kérdéseknél."
+            }
+          }
+        ],
+        archFlow: [
+          "JWT + Roles",
+          "Pre-Retrieval ACL",
+          "Hybrid Scorer",
+          "OpenRouter + Fallback",
+          "HITL Policy Gate",
+          "Cloud Logging"
+        ],
+        evalSummary: {
+          title: {
+            en: "Live 3-Model OpenRouter Eval Summary (8 checks / model · 47/47 CI Gate)",
+            de: "Live-3-Modell-Eval-Zusammenfassung (8 Checks / Modell · 47/47 CI-Gate)",
+            hu: "Élő 3-modelles OpenRouter eval összesítő (8 teszt / modell · 47/47 CI kapu)"
+          },
+          rows: [
+            { model: "google/gemini-2.5-flash-lite", pass: "8/8", rbac: "0 leaks", avgMs: "723 ms", p95Ms: "1,160 ms", cost: "$0.00032" },
+            { model: "openai/gpt-4o-mini", pass: "8/8", rbac: "0 leaks", avgMs: "1,374 ms", p95Ms: "1,931 ms", cost: "$0.00045" },
+            { model: "anthropic/claude-sonnet-5.5", pass: "7/8*", rbac: "0 leaks", avgMs: "2,308 ms", p95Ms: "4,743 ms", cost: "$0.02127" }
+          ]
+        },
+        keywords: "ContextGate AI FastAPI Cloud Run OpenRouter RBAC RAG HITL human in the loop evals pytest GitHub Actions Gemini Claude GPT"
+      },
+      {
+        id: "own-mcp-assistant",
+        tag: "self-hosted · live at /mcp",
+        title: {
+          en: "Self-Hosted AI Assistant & Public MCP Server",
+          de: "Self-Hosted KI-Assistent & Public MCP-Server",
+          hu: "Saját AI Asszisztens & Nyilvános MCP Szerver"
+        },
+        summary: {
+          en: "Live Streamable HTTP MCP server paired with a private Mac mini M6 LLM pipeline.",
+          de: "Produktiver Streamable-HTTP-MCP-Server gekoppelt mit lokalem Mac-mini-M6-LLM.",
+          hu: "Élő Streamable HTTP MCP szerver saját Mac mini M6 lokális LLM háttérrel."
+        },
+        rows: [
+          {
+            labelKey: "labelProblem",
+            text: {
+              en: "Static PDFs are hard for agents to query; third-party chatbots leak user prompts.",
+              de: "Statische PDFs sind für Agenten unstrukturiert; Cloud-Bots geben Daten nach außen.",
+              hu: "A statikus PDF nehezen lekérdezhető; a külső chatbotok harmadik félnek küldenek adatot."
+            }
+          },
+          {
+            labelKey: "labelArchitecture",
+            text: {
+              en: "Python /mcp JSON-RPC 2.0 server (6 tools) + Mac mini M6 running Ollama and n8n behind Tailscale.",
+              de: "Python /mcp JSON-RPC-Server (6 Tools) + Mac mini M6 mit Ollama und n8n über Tailscale.",
+              hu: "Python /mcp JSON-RPC szerver (6 eszköz) + Mac mini M6 (Ollama + n8n) Tailscale-en."
+            }
+          },
+          {
+            labelKey: "labelResult",
+            text: {
+              en: "Claude, ChatGPT, Gemini CLI, and Cursor fetch verified facts directly with zero tracking.",
+              de: "Claude, ChatGPT, Gemini CLI und Cursor rufen verifizierte Daten direkt und ohne Tracking ab.",
+              hu: "Claude, ChatGPT, Gemini CLI és Cursor közvetlenül kérdez le hiteles adatokat nyomkövetés nélkül."
+            }
+          }
+        ],
+        keywords: "MCP server Mac mini M6 Ollama n8n Tailscale JSON-RPC llms.txt agent.json self-hosted"
+      }
+    ],
     featured: {
       id: "own-mcp-assistant",
       tag: "self-hosted · live at /mcp",
@@ -598,9 +722,9 @@ window.LANDING_CONTENT = {
         hu: "Saját AI Asszisztens & Nyilvános MCP Szerver"
       },
       summary: {
-        en: "Live Streamable HTTP MCP server paired with a private Mac mini M4 LLM pipeline.",
-        de: "Produktiver Streamable-HTTP-MCP-Server gekoppelt mit lokalem Mac-mini-M4-LLM.",
-        hu: "Élő Streamable HTTP MCP szerver saját Mac mini M4 lokális LLM háttérrel."
+        en: "Live Streamable HTTP MCP server paired with a private Mac mini M6 LLM pipeline.",
+        de: "Produktiver Streamable-HTTP-MCP-Server gekoppelt mit lokalem Mac-mini-M6-LLM.",
+        hu: "Élő Streamable HTTP MCP szerver saját Mac mini M6 lokális LLM háttérrel."
       },
       rows: [
         {
@@ -614,9 +738,9 @@ window.LANDING_CONTENT = {
         {
           labelKey: "labelArchitecture",
           text: {
-            en: "Python /mcp JSON-RPC 2.0 server (6 tools) + Mac mini M4 running Ollama and n8n behind Tailscale.",
-            de: "Python /mcp JSON-RPC-Server (6 Tools) + Mac mini M4 mit Ollama und n8n über Tailscale.",
-            hu: "Python /mcp JSON-RPC szerver (6 eszköz) + Mac mini M4 (Ollama + n8n) Tailscale-en."
+            en: "Python /mcp JSON-RPC 2.0 server (6 tools) + Mac mini M6 running Ollama and n8n behind Tailscale.",
+            de: "Python /mcp JSON-RPC-Server (6 Tools) + Mac mini M6 mit Ollama und n8n über Tailscale.",
+            hu: "Python /mcp JSON-RPC szerver (6 eszköz) + Mac mini M6 (Ollama + n8n) Tailscale-en."
           }
         },
         {
@@ -628,7 +752,7 @@ window.LANDING_CONTENT = {
           }
         }
       ],
-      keywords: "MCP server Mac mini Ollama n8n Tailscale JSON-RPC llms.txt agent.json self-hosted"
+      keywords: "MCP server Mac mini M6 Ollama n8n Tailscale JSON-RPC llms.txt agent.json self-hosted"
     },
     items: [
       {
@@ -903,6 +1027,10 @@ window.LANDING_CONTENT = {
       colorVar: "--accent-secondary",
       title: { en: "AI & Tooling", de: "KI & Tooling", hu: "AI & Tooling" },
       items: [
+        "FastAPI & Cloud Run",
+        "Pre-Retrieval RBAC",
+        "LLM Evals & CI",
+        "OpenRouter",
         "MCP Servers",
         "VS Code AI",
         "n8n LLM",
